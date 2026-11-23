@@ -165,8 +165,7 @@ Security checks the same day: none of the 13 secret values in `.env` appear anyw
  │                                  └──► Gemini API (outside the network, via LiteLLM)    │
  │  frontend :3000 (nginx) ──/api──► agent :8000; login with Supabase Auth                │
  │  demo profile only:  internet ──► tunnel (Tailscale Funnel, on demo-net) ──► agent     │
- │                      publisher ──► Netlify site, pointed at the Funnel address         │
- └──────────────────────────────────────────────────────────────────────────────────────┘
+  └──────────────────────────────────────────────────────────────────────────────────────┘
    host ports (127.0.0.1 only): agent 8000, mock-erp 8001→8000, frontend 3000, qdrant 6333 (redis and adk-agents have no host port, and only the agent can reach them)
 ```
 
@@ -179,11 +178,10 @@ Security checks the same day: none of the 13 secret values in `.env` appear anyw
 | adk-agents | `aiinvoiceauditor/adk-agents:1.0` | Google ADK `translation_agent` and `reporting_agent` served over A2A on port 8002; stateless, on `adk-net` shared only with the agent |
 | redis | `redis:7.4.12` | Disposable cache (no persistence) |
 | tunnel (demo profile) | `tailscale/tailscale:v1.104.4` | Tailscale Funnel: a fixed public HTTPS address that proxies to `agent:8000` only |
-| publisher (demo profile) | `aiinvoiceauditor/publisher:1.0` | Builds the frontend and deploys it to Netlify, pointed at the Funnel address |
 
 The six core services are agent, mock-erp, frontend, qdrant, adk-agents and redis. Networks are `invoice-net`, `cache-net` (internal), `adk-net` and `demo-net`.
 
-**Public demo:** the optional `demo` Compose profile adds the two extra services above. `tunnel` is a Tailscale Funnel that gives the agent a fixed public HTTPS address and reconnects by itself, and `publisher` deploys the built frontend to Netlify pointing at that address. The API is reachable only while the demo runs, and login is still required. The tunnel runs without extra privileges and can reach only the agent.
+**Public demo:** the optional `demo` Compose profile adds one extra service. `tunnel` is a Tailscale Funnel that gives the agent a fixed public HTTPS address and reconnects by itself. Netlify builds the frontend from GitHub, with its `BACKEND_URL` variable set to that address. The API is reachable only while the demo runs, and login is still required. The tunnel runs without extra privileges and can reach only the agent.
 
 ### Boundaries are enforced by database privileges, not convention
 
@@ -416,14 +414,12 @@ The LangFuse keys (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, optional `LANGF
 
 ### Optional public demo
 
-Set these in `.env`, then `docker compose up -d` starts the extra services. Stopping the project closes the public address.
+Set these in `.env`, then `docker compose up -d` starts the tunnel. Stopping the project closes the public address.
 
 | Variable | Purpose |
 |---|---|
-| `COMPOSE_PROFILES=demo` | Turns on the `tunnel` and `publisher` services |
+| `COMPOSE_PROFILES=demo` | Turns on the `tunnel` service |
 | `TS_AUTHKEY`, `TS_HOSTNAME` | Tailscale auth key, and the machine name that forms the address |
-| `DEMO_BACKEND_URL` | The Funnel address, like `https://invoice-auditor.tail1234.ts.net` |
-| `NETLIFY_SITE_ID`, `NETLIFY_AUTH_TOKEN` | The Netlify site to publish to. The token can reach every site on the account |
 
 In Tailscale, turn on MagicDNS and HTTPS certificates under DNS, and give the node the `funnel` attribute in the access policy. Login is still required on the public address.
 
@@ -501,7 +497,7 @@ backend/
   ADK-Agents/                adk-agents image (Google ADK translation and reporting agents over A2A)
   Mock-ERP/                  mock-erp image (FastAPI over erp schema) and its tests
   certs/                     Supabase CA, for verifying database connections
-frontend/                    React + Vite + TypeScript auditor UI, nginx config, Netlify config, demo publishing script
+frontend/                    React + Vite + TypeScript auditor UI, nginx config, Netlify config
 data/incoming/               sample invoices (watched folder)
 docs/                        demo video
 PRODUCT.md, DESIGN.md        product context and design decisions
