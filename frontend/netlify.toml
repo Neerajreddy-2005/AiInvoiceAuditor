@@ -9,6 +9,10 @@
   command = "npm ci && npm run build && node scripts/write-redirects.mjs"
   publish = "dist"
 
+# Same Node as the Dockerfile; Vite 8 refuses older versions.
+[build.environment]
+  NODE_VERSION = "22.21.1"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
