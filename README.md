@@ -80,7 +80,7 @@ Numbers were last checked on 2026-11-18. Every claim below points to the code th
 | **Works end to end** | [Demo video](docs/demo.mp4), [expected sample results](#expected-results-on-the-sample-invoices) | Live checks on 2026-11-18 (below); sample invoices and a mock ERP only |
 | **No secret values leaked** | `.env` is git-ignored and passed only at runtime | Checked 2026-11-18: none of the 13 `.env` secret values appear in git history, Netlify files, Docker layers or container logs |
 
-**What this doesn't prove:** this is a prototype that hasn't been used in production. The automated tests use stand-ins for the database, ERP and Gemini, so SQL and real AI replies aren't covered by them. There's no CI on this repository, so the tests are run by hand, and there's no measured accuracy figure for the question answering. See [known limitations](#12-known-limitations).
+**What this doesn't prove:** this is a prototype that hasn't been used in production. The automated tests use stand-ins for the database, ERP and Gemini, so SQL and real AI replies aren't covered by them. GitHub Actions runs the tests and the frontend build on every push ([`ci.yml`](.github/workflows/ci.yml)). There's no measured accuracy figure for the question answering. See [known limitations](#12-known-limitations).
 
 ## How it was tested
 
