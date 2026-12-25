@@ -148,7 +148,9 @@ def ask_all(questions):
 def without_router(q):
     """The answer the keyword router leads to when Gemini can't be reached."""
     routed = keyword_route(q["question"])
-    return graph.sql_answer({"question": q["question"], **routed})["final"] if routed else {"route": "rag", "answer": ""}
+    if routed.get("route") != "sql":
+        return {"route": "unsure", "answer": ""}
+    return graph.sql_answer({"question": q["question"], **routed})["final"]
 
 
 def main(mode, *options):
@@ -206,11 +208,14 @@ def main(mode, *options):
         print(f"    {name}: {count[kind]}/{asked[kind]}")
     print(f"  cited the right file: {count['source']}/{asked['source']}   shown as low confidence: {count['low confidence']}")
     database = [q for q in questions if q["route"] == "sql"]
-    print(f"  database questions right when the router model is down: {sum(grade(q, f)[0] for q, f in zip(database, fallback))}/{len(database)}")
-    if "-v" in options:
-        for q, final in zip(database, fallback):
-            if not grade(q, final)[0]:
-                print(f"- router down: {q['question']} -> {final['answer'][:120]!r}")
+    answered = [(q, final) for q, final in zip(database, fallback) if final["route"] == "sql"]
+    wrong = [(q, final) for q, final in answered if not grade(q, final)[0]]
+    print(f"  database questions when the router model is down: {len(answered) - len(wrong)} right, {len(wrong)} wrong, "
+          f"{len(database) - len(answered)} not answered, and it says so")
+    for q, final in wrong:
+        print(f"- router down: {q['question']} -> {final['answer'][:120]!r}")
+    if wrong:
+        sys.exit("the keyword router gave a wrong answer")
     if part is None and any(count[k] < least for k, least in MINIMUM.items()):
         sys.exit(f"below the minimum {MINIMUM}")
 

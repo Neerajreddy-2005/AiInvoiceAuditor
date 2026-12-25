@@ -9,7 +9,8 @@
 Questions pass a guardrail first (app.guardrails), and IBANs and card
 numbers are masked in what is returned. retrieve, augment, generate and
 reflect call their MCP tools. If the router model is unavailable, a
-keyword router still sends obvious count / list / total questions to SQL.
+keyword router still sends obvious count / list / total questions to SQL,
+and says so when it doesn't understand the whole question.
 
 A repeated question is answered from Redis (rag:{sha256}) without
 calling the model; the key includes the index size and the latest
@@ -29,6 +30,9 @@ from .keyword_router import keyword_route
 
 log = logging.getLogger(__name__)
 SQL_INTENTS = {"list_invoices", "count_invoices", "sum_totals", "invoice_discrepancies"}
+UNSURE_ANSWER = ("The AI that reads questions isn't available right now, and I can't answer this reliably without it. "
+                 "Please try again later, or use the filters on the invoice list. Simple questions still work, such as "
+                 "\"How many invoices were rejected?\" or \"Total invoiced per currency\".")
 ANSWER_FORMAT = 2  # raise when the shape of a stored answer changes, so old ones aren't served
 
 
@@ -65,7 +69,10 @@ def route_question(state: RAGState) -> dict:
                                      task="query_router", max_tokens=300)
     except llm.LLMError as exc:
         decision = keyword_route(state["question"])
-        log.warning("Router unavailable (%s); keyword route: %s", exc, decision.get("intent") or "rag")
+        log.warning("Router unavailable (%s); keyword route: %s", exc, decision.get("intent") or decision.get("route") or "rag")
+        if decision.get("route") == "unsure":
+            return {**base, "route": "unsure", "final": {"route": "unsure", "answer": UNSURE_ANSWER, "passed": False,
+                                                         "scores": None, "attempts": [], "sources": []}}
     if decision.get("route") == "sql" and decision.get("intent") in SQL_INTENTS:
         also_asked = decision.get("also_asked")
         return {**base, "route": "sql", "intent": decision["intent"], "filters": decision.get("filters") or {},
@@ -191,8 +198,8 @@ def build_graph():
     g.add_node("finalize", finalize)
 
     g.add_edge(START, "route_question")
-    g.add_conditional_edges("route_question", lambda s: "sql_answer" if s["route"] == "sql" else "retrieve",
-                            ["sql_answer", "retrieve"])
+    g.add_conditional_edges("route_question", lambda s: END if s.get("final") else "sql_answer" if s["route"] == "sql" else "retrieve",
+                            [END, "sql_answer", "retrieve"])
     g.add_conditional_edges("sql_answer", lambda s: END if s.get("final") else "retrieve", [END, "retrieve"])
     g.add_edge("retrieve", "augment")
     g.add_edge("augment", "generate")
