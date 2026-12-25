@@ -1,8 +1,9 @@
 """Raw invoice text -> structured fields (deterministic, no LLM).
 
-Handles the label vocabularies, date formats and table layouts found in
-the dataset (English, Spanish, German; pipe tables, whitespace tables
-from OCR, and single-item key/value invoices).
+Handles the label vocabularies, date formats and table layouts of English,
+Spanish and German invoices: pipe tables, whitespace tables from OCR in any
+column order, side-by-side columns merged into one line, and single-item
+key/value invoices.
 
 Rules:
   * a value is only recorded if it is printed in the text; otherwise NULL
@@ -42,26 +43,54 @@ I = re.IGNORECASE
 FIELD_RULES = [
     ("invoice_date", re.compile(
         r"^(?:invoice\s*date|date\s*of\s*invoice|date|fecha(?:\s+de\s+(?:la\s+)?(?:factura|emisi[oó]n))?"
-        r"|rechnungsdatum|datum)\s*[:.]?\s*(?P<v>.+)$", I)),
+        r"|(?:rechnungs?|beleg)\s*-?\s*datum|datum)\s*[:.]?\s*(?P<v>.+)$", I)),
     ("invoice_number", re.compile(
-        # [il1|] tolerates OCR confusions such as "lnvoice" / "InvoLce"
-        r"^(?:[il1|]nvo[il1|]ce\s*(?:no|number|nr|num|#)?|factura\s*(?:no|n[º°o]|n[uú]m(?:ero)?|#)?"
-        r"|rechnungs?\s*-?\s*(?:nummer|nr)|bill\s*(?:no|number))\s*[.:#]?\s*[:#]?\s*"
+        # [il1|] tolerates OCR confusions such as "lnvoice" / "InvoLce" / "1D"
+        r"^(?:[il1|]nvo[il1|]ce\s*(?:no|number|nr|num|[il1|]d\b|#)?|factura\s*(?:no|n[º°o]|n[uú]m(?:ero)?|#)?"
+        r"|(?:rechnungs?|beleg)\s*-?\s*(?:nummer|nr)|bill\s*(?:no|number))\s*[.:#]?\s*[:#]?\s*"
         r"(?P<v>[A-Z0-9][A-Z0-9\-/_.]*)\s*$", I)),
     ("po_number", re.compile(
         r"^(?:p\.?\s?o\.?(?:\s*(?:reference|ref|no|number|nr|#))?|purchase\s*order(?:\s*(?:no|number|ref))?"
-        r"|referencia\s*de\s*pedido|n[º°o]?\s*(?:de\s*)?pedido|pedido|bestell(?:nummer|nr|ung))"
+        r"|referencia\s*de\s*pedido|n[º°o]?\s*(?:de\s*)?pedido|pedido|bestell\s*-?\s*(?:nummer|nr|ung))"
         r"\s*[.:#]?\s*[:#]?\s*(?P<v>[A-Z0-9][A-Z0-9\-/_]*)\s*$", I)),
     ("subtotal_amount", re.compile(
-        r"^(?:sub\s*-?\s*total|zwischensumme|nettobetrag|base\s*imponible|net\s*amount)\s*[:]?\s*(?P<v>.+)$", I)),
+        r"^(?:sub[\s_-]*total|zwischensumme|nettobetrag|rechnungssumme\s*ohne\s*ust\.?|base\s*imponible|net\s*amount)\s*[:]?\s*(?P<v>.+)$", I)),
     ("tax", re.compile(
-        r"^(?:tax|vat|gst|iva|mwst|ust|igv)\b\.?\s*(?:\(\s*(?P<rate>\d+(?:[.,]\d+)?)\s*%\s*\))?"
+        r"^(?:tax|vat|gst|iva|mwst|ust|igv|umsatzsteuer|steuerbetrag(?:\s*in\s*[A-Z]{3})?)\b\.?(?:\s*:\s*vat)?"
+        r"\s*(?:\(?\s*(?P<rate>\d+(?:[.,]\d+)?)\s*%\s*\)?)?"
         r"\s*[:]?\s*(?P<v>.+)$", I)),
     ("total_amount", re.compile(
         r"^(?P<label>total\s*amount\s*due|amount\s*due|grand\s*total|total\s*due|invoice\s*total"
-        r"|total\s*amount|gesamtbetrag|rechnungsbetrag|gesamtsumme|importe\s*total|total\s*a\s*pagar|total)"
+        r"|total\s*amount|gesamtbetrag|rechnungsbetrag|gesamtsumme|bruttosumme|importe\s*total"
+        r"|total\s*a\s*pagar|balance[\s_]*due|due[\s_]*amount|zahlbetrag|total)"
         r"\s*[:]?\s*(?P<v>.+)$", I)),
 ]
+
+# What is left to pay can be less than the invoice total, so it only counts when no total is printed.
+TOTAL_PRIORITY = {"total": 1, "balance due": 0, "due amount": 0, "zahlbetrag": 0}
+
+# "Handelsrechnung (380) Nr. 471102 vom 05.03.2018"
+TITLE_WITH_NUMBER = re.compile(
+    r"^\w*(?:rechnung|gutschrift|korrektur)\s*(?:\(\d+\)\s*)?nr\.?\s*(?P<number>[A-Z0-9][A-Z0-9\-/_.]*)"
+    r"\s+vom\s+(?P<date>\S.*)$", I)
+
+# OCR joins side-by-side blocks into one line ("Buyer: Ana Ruiz Date: 26-Feb-2020"), so a line is cut before each of these.
+LABEL_START = re.compile(
+    r"\b(?:invoice\s*(?:date|number|no|[il1|]d)\b|invoice\s*#|p\.?o\.?\s*number\b|due\s*date\b|sub[\s_]*total\b"
+    r"|balance[\s_]*due\b|due[\s_]*amount\b|bill[\s_]*to\s*:|ship[\s_]*to\s*:|gstin\b|tax\s*:\s*vat\b"
+    r"|factura\s*n(?:o|[º°]|[uú]m(?:ero)?)\b|fecha(?:\s+de\s+(?:la\s+)?(?:factura|emisi[oó]n))?\s*:|referencia\s*de\s*pedido\b"
+    r"|(?:rechnungs?|beleg|bestell)\s*-?\s*(?:nummer|nr|datum)\b|datum\s*:"
+    r"|(?:gst|vat|tax|discount)\s*\(\s*\d|(?:buyer|address|tel|e-?mail|site|date|total|tax)\s*:)", I)
+# "Delivery Date:" or "Original Invoice No:" is a different field, not this one.
+QUALIFIED = re.compile(
+    r"\b(?:due|delivery|ship\w*|order|payment|service|start|end|expiry|value|tax|print\w*|period|supply|original|related"
+    r"|previous|your|the|credit|line|net|sub|discount|group|page|of|bank|reference)[\s_.-]*$", I)
+
+SELLER_LABEL = re.compile(r"^(?:seller|vendor|supplier|sold\s*by|verk[äa]ufer|lieferant|proveedor|vendedor)"
+                          r"(?:\s*:\s*(?P<v>.*))?$", I)
+BUYER_LABEL = re.compile(r"^(?:(?:bill|ship|sold)[\s_]*to|buyer|customer|client|k[äa]ufer|cliente|kunde)\b[^:]*:?\s*(?P<v>.*)$", I)
+TITLE_WORDS = re.compile(r"\b(?:tax|commercial|proforma)\s+inv\w*|\binvoice\b|\brechnung\b|\bfactura\b", I)
+NOT_A_VENDOR = re.compile(r"\b(?:thank|terms|bank|branch|please|contact|page|seite|payment|stylesheet|www|https?)\b|@|^\d+\s", I)
 
 GENERIC_LABEL = re.compile(r"^(?P<k>[A-Za-zÀ-ÿ][\wÀ-ÿ .()/'#-]{1,40}?)\s*:{1,2}\s*(?P<v>\S.*)$")
 PO_PATTERN = re.compile(r"\bPO[-\s]?(\d{3,})\b", I)
@@ -69,7 +98,7 @@ PO_PATTERN = re.compile(r"\bPO[-\s]?(\d{3,})\b", I)
 AMOUNT_RE = re.compile(
     r"^\s*(?:(?P<pre>[A-Z]{3}|[$€£₹])\s*)?(?P<num>-?\d[\d.,']*)\s*(?P<post>[A-Z]{3}|[$€£₹])?\s*$")
 
-# Single-item invoices written as key/value pairs (e.g. INV_EN_002)
+# Single-item invoices written as key/value pairs
 KV_ITEM_RULES = {
     "item_code": re.compile(r"^(?:item\s*code|sku|c[oó]digo|artikel(?:code|nummer|-nr))\s*[:]\s*(?P<v>.+)$", I),
     "description": re.compile(r"^(?:description|descripci[oó]n|beschreibung|bezeichnung|item)\s*[:]\s*(?P<v>.+)$", I),
@@ -80,19 +109,28 @@ KV_ITEM_RULES = {
 
 HEADER_CELLS = {
     "item_code": {"item code", "code", "codigo", "artikelcode", "artikelnummer", "artikel-nr", "art.-nr",
-                  "sku", "item no", "item #"},
+                  "sku", "item no", "item #", "id"},
     "description": {"description", "descripcion", "beschreibung", "bezeichnung", "item", "articulo",
-                    "concepto", "leistung", "charge description"},
+                    "concepto", "leistung", "charge description", "item name", "items"},
     "quantity": {"qty", "quantity", "cantidad", "cant", "menge", "anzahl"},
-    "unit_price": {"unit price", "unit", "price", "precio", "precio unitario", "preis", "einzelpreis", "rate"},
-    "line_total": {"total", "line total", "amount", "importe", "gesamt", "betrag", "gesamtpreis"},
+    "unit_price": {"unit price", "unit", "price", "precio", "precio unitario", "preis", "einzelpreis", "nettopreis",
+                   "rate"},
+    "line_total": {"total", "line total", "amount", "importe", "gesamt", "betrag", "gesamtpreis",
+                   "nettobetrag"},
+    # Recognised so that the other columns keep their places; not stored.
+    "position": {"#", "pos"},
+    "tax": {"tax", "vat", "gst", "iva", "mwst", "steuersatz", "ust."},
 }
+HEADER_NAMES = {name: field for field, names in HEADER_CELLS.items() for name in names}
+HEADER_WORD = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(n) for n in sorted(HEADER_NAMES, key=len, reverse=True))
+                         + r")(?!\w)")
 
 MAX_ROW_CHARS = 500
 MAX_LINE_CHARS = 2000
-WS_ROW = re.compile(
-    r"^(?:(?P<code>[A-Z]{2,}[-_]\d+)\s+)?(?P<desc>.*?[A-Za-zÀ-ÿ].*?)\s+(?P<qty>\d+(?:[.,]\d+)?)\s+"
-    r"(?P<unit>[$€£₹]?\s?\d[\d.,]*)\s+(?P<total>[$€£₹]?\s?\d[\d.,]*)\s*$")
+ROW_NOISE = " .,;:_|'\"`„“‚‘"
+ROW_NUMBER = re.compile(r"[$€£₹]?-?\d[\d.,]*(?:[$€£₹]|%)?")
+ROW_CODE = re.compile(r"(?=\S*\d)[A-Z0-9][\w/-]*", I)
+UNIT_WORDS = {"stk", "st", "std", "kwh", "kg", "pcs", "pc", "units", "unit", "hrs", "h"}
 
 
 def _fold(text: str) -> str:
@@ -124,7 +162,9 @@ def parse_number(raw: str) -> Decimal | None:
             s = s.replace(",", "")
     elif "," in s:
         parts = s.split(",")
-        s = s.replace(",", ".") if len(parts) == 2 and len(parts[1]) in (1, 2) else s.replace(",", "")
+        # Only a group of three can be thousands: 86,5500 is a price with four decimals.
+        decimal = len(parts) == 2 and (len(parts[1]) != 3 or _dot_groups_thousands.get())
+        s = s.replace(",", ".") if decimal else s.replace(",", "")
     elif s.count(".") > 1 or (_dot_groups_thousands.get() and re.fullmatch(r"-?\d{1,3}\.\d{3}", s)):
         s = s.replace(".", "")
     try:
@@ -267,27 +307,102 @@ def _make_item(row: dict, raw_line: str, symbol_map: dict) -> dict:
     }
 
 
+def _header_columns(line: str) -> list[str] | None:
+    """The column order printed in a table heading, or None if the line isn't one."""
+    columns = list(dict.fromkeys(HEADER_NAMES[name] for name in HEADER_WORD.findall(_fold(line))))
+    if "quantity" not in columns or not {"unit_price", "line_total"} & set(columns):
+        return None
+    if "description" not in columns or "item_code" in columns[columns.index("description"):]:
+        # OCR often misreads "Item", so the description's place is assumed; the numbers keep their printed order.
+        return ["item_code", "description"] + [c for c in columns if c in ("quantity", "unit_price", "line_total", "tax")]
+    return columns
+
+
+def _split_row(line: str) -> tuple[list[str], list[str]]:
+    """Words, then the numbers that end the row ("2 Stk" counts as the number 2)."""
+    line = re.sub(r"(\d)\s+%", r"\1%", line.replace("|", " ")).rstrip(ROW_NOISE)
+    # "164,90 € 1.319,20 €" and "€ 164.90 € 1,319.20" differ only in where the row ends.
+    line = re.sub(r"(\d)\s+([$€£₹])", r"\1\2", line) if line[-1:] in SYMBOLS else re.sub(r"([$€£₹])\s+(?=\d)", r"\1", line)
+    words, numbers = [w for w in line.split() if w.strip(ROW_NOISE)], []
+    if words:
+        words[0] = words[0].lstrip(ROW_NOISE)
+    while words:
+        last = words[-1].strip(ROW_NOISE)
+        if len(words) > 1 and last.lower() in UNIT_WORDS and ROW_NUMBER.fullmatch(words[-2].strip(ROW_NOISE)):
+            words.pop()
+            last = words[-1].strip(ROW_NOISE)
+        if not ROW_NUMBER.fullmatch(last):
+            break
+        numbers.insert(0, last)
+        words.pop()
+    return words, numbers
+
+
+def _is_product(quantity: str, price: str, total: str) -> bool:
+    count, each, amount = parse_number(quantity), parse_amount(price)[0], parse_amount(total)[0]
+    return None not in (count, each, amount) and amount != 0 and abs(count * each - amount) <= Decimal("0.01")
+
+
+def _row_by_columns(line: str, columns: list[str]) -> dict | None:
+    """Reads a row in the order of the table's heading. A row with too few numbers is left out, not guessed."""
+    split = columns.index("description")
+    before, after = columns[:split], columns[split + 1:]
+    words, numbers = _split_row(line)
+    if "line_total" not in after and len(numbers) == len(after) + 1:
+        # A wrapped heading can hide the total's name; the arithmetic shows that the last number is one.
+        named = dict(zip(after, numbers))
+        if _is_product(named.get("quantity", ""), named.get("unit_price", ""), numbers[-1]):
+            after = [*after, "line_total"]
+    if len(numbers) < len(after):
+        return None
+    extra = len(numbers) - len(after)  # numbers that belong to the description, such as a size
+    words, numbers = words + numbers[:extra], numbers[extra:]
+    row = dict(zip(after, numbers))
+    if any("%" in value for column, value in row.items() if column != "tax"):
+        return None
+    for column in before:
+        if len(words) > 1 and (ROW_NUMBER if column == "quantity" else ROW_CODE).fullmatch(words[0]):
+            row[column] = words.pop(0)
+        elif column == "quantity":
+            return None
+    row["description"] = " ".join(words).strip(ROW_NOISE)
+    return row if re.search(r"[A-Za-zÀ-ÿ]", row["description"]) else None
+
+
+def _row_by_arithmetic(line: str) -> dict | None:
+    """Reads a row whose table heading is unreadable, only when quantity x price = total leaves one reading."""
+    words, numbers = _split_row(line)
+    if len(numbers) < 2 or not words:
+        return None
+    if ROW_NUMBER.fullmatch(words[0]):
+        quantity, price, words = words[0], numbers[-2], words[1:]
+    elif len(numbers) >= 3 and (numbers[-3][0] in SYMBOLS) != (numbers[-2][0] in SYMBOLS):
+        price, quantity = sorted(numbers[-3:-1], key=lambda n: n[0] not in SYMBOLS)
+    else:
+        return None
+    if not _is_product(quantity, price, numbers[-1]):
+        return None
+    row = {"quantity": quantity, "unit_price": price, "line_total": numbers[-1]}
+    if len(words) > 1 and re.fullmatch(r"\d{4,}", words[0]):
+        row["item_code"] = words.pop(0)
+    row["description"] = " ".join(words).strip(ROW_NOISE)
+    return row if re.search(r"[A-Za-zÀ-ÿ]{2}", row["description"]) else None
+
+
 def _whitespace_items(lines: list[str], symbol_map: dict) -> list[dict]:
     """Column tables without separators (typical OCR output)."""
+    start, columns = next(((i, c) for i, ln in enumerate(lines) if (c := _header_columns(ln))), (-1, None))
     items: list[dict] = []
-    in_table = False
-    for line in lines:
-        folded = _fold(line)
-        words = set(re.findall(r"[a-z]+", folded))
-        if not in_table:
-            has_qty = bool(words & HEADER_CELLS["quantity"])
-            has_money = bool(words & {"total", "unit", "price", "precio", "preis", "amount", "importe", "gesamt"})
-            if has_qty and has_money and "|" not in line:
-                in_table = True
-            continue
+    for line in lines[start + 1:]:
         if any(rule.match(line) for name, rule in FIELD_RULES if name in ("subtotal_amount", "tax", "total_amount")):
-            break
-        # WS_ROW backtracks quadratically, and no real table row is this long.
-        m = WS_ROW.match(line.strip()) if len(line) <= MAX_ROW_CHARS else None
-        if m:
-            items.append(_make_item({"item_code": m.group("code"), "description": m.group("desc"),
-                                     "quantity": m.group("qty"), "unit_price": m.group("unit"),
-                                     "line_total": m.group("total")}, line, symbol_map))
+            if columns:
+                break
+            continue
+        if len(line) > MAX_ROW_CHARS:
+            continue
+        row = _row_by_columns(line, columns) if columns else _row_by_arithmetic(line)
+        if row:
+            items.append(_make_item(row, line, symbol_map))
     return items
 
 
@@ -309,6 +424,50 @@ def _key_value_item(lines: list[str], symbol_map: dict) -> tuple[dict | None, se
 
 # ---------------------------------------------------------------- invoice
 
+def _split_labels(line: str) -> list[str]:
+    """Cuts a line that holds several labelled values into one piece per label."""
+    if line.count("|") >= 2:  # a table row
+        return [line]
+    cuts = [m.start() for m in LABEL_START.finditer(line) if m.start() and not QUALIFIED.search(line[:m.start()])]
+    return [piece for a, b in zip([0, *cuts], [*cuts, None]) if (piece := line[a:b].strip())]
+
+
+def _find_vendor(lines: list[str], consumed: set[int]) -> tuple[int, str] | None:
+    """The name under a "Seller" label, else the letterhead: the first line that reads like a name, above the table."""
+    for idx, line in enumerate(lines):
+        m = SELLER_LABEL.match(line)
+        if not m:
+            continue
+        for offset, text in enumerate([m.group("v") or "", *lines[idx + 1: idx + 5]]):
+            text = re.sub(r"^name\s*:\s*", "", text, flags=I)
+            if BUYER_LABEL.match(text):
+                break
+            if ":" not in text and "|" not in text and len(re.findall(r"[A-Za-zÀ-ÿ]", text)) >= 3:
+                return idx + offset, text
+    skip = 0
+    for idx, line in enumerate(lines):
+        if _header_columns(line):
+            break
+        buyer = BUYER_LABEL.match(line)
+        if buyer:
+            skip = 2 if buyer.group("v") else 3  # the buyer's name and address lines
+            continue
+        if idx in consumed or ":" in line or "|" in line:
+            continue
+        if skip:
+            skip -= 1
+            continue
+        name = TITLE_WORDS.sub(" ", line).strip(" -–>=.*")
+        letters = len(re.findall(r"[A-Za-zÀ-ÿ]", name))
+        # A word of four letters: OCR turns logos into short scraps, and a blank name is better than a wrong one.
+        if (re.search(r"[A-Za-zÀ-ÿ]{4}", name) and re.match(r"[A-ZÀ-Þ0-9]", name) and letters >= 0.75 * len(name.replace(" ", ""))
+                and sum(word[0].islower() for word in name.split()) <= len(name.split()) / 3  # a sentence isn't a name
+                and not NOT_A_VENDOR.search(name)):
+            # The printed line itself when it holds nothing else, so "S.A." keeps its last dot.
+            return idx, re.sub(r"\s+", " ", name) if TITLE_WORDS.search(line) else line.strip(" >=*")
+    return None
+
+
 def parse_invoice(text: str, symbol_map: dict | None = None) -> dict:
     """Returns {"fields": {...}, "line_items": [...], "extras": {...}}; all values are strings or None."""
     number_style = _dot_groups_thousands.set(_uses_decimal_comma(text))
@@ -322,7 +481,7 @@ def _read_invoice(text: str, symbol_map: dict | None) -> dict:
     symbol_map = symbol_map or DEFAULT_SYMBOL_MAP
     # The field rules backtrack badly on long runs of spaces, so collapse them and cap each line first.
     lines = [re.sub(r"\s+", " ", ln).strip()[:MAX_LINE_CHARS] for ln in text.splitlines()]
-    lines = [ln for ln in lines if ln and not re.fullmatch(r"[-=_*\s]+", ln)]
+    lines = [piece for ln in lines if ln and not re.fullmatch(r"[-=_*\s]+", ln) for piece in _split_labels(ln)]
 
     fields: dict = {k: None for k in ("invoice_number", "invoice_date", "vendor_name", "po_number", "currency",
                                       "subtotal_amount", "tax_rate_pct", "tax_amount", "total_amount")}
@@ -333,6 +492,12 @@ def _read_invoice(text: str, symbol_map: dict | None) -> dict:
 
     for idx, line in enumerate(lines):
         if "|" in line:
+            continue
+        title = TITLE_WITH_NUMBER.match(line)
+        if title and fields["invoice_number"] is None and re.search(r"\d", title.group("number")):
+            fields["invoice_number"] = title.group("number")
+            fields["invoice_date"] = fields["invoice_date"] or _s(parse_date(title.group("date")))
+            consumed.add(idx)
             continue
         for name, rule in FIELD_RULES:
             m = rule.match(line)
@@ -371,7 +536,7 @@ def _read_invoice(text: str, symbol_map: dict | None) -> dict:
             elif name == "total_amount":
                 amount, cur = parse_amount(value, symbol_map)
                 if amount is not None:
-                    priority = 1 if _fold(m.group("label")) == "total" else 2
+                    priority = TOTAL_PRIORITY.get(re.sub(r"[\s_]+", " ", _fold(m.group("label"))), 2)
                     total_candidates.append((priority, idx, amount, cur))
                     consumed.add(idx)
                     break
@@ -398,21 +563,17 @@ def _read_invoice(text: str, symbol_map: dict | None) -> dict:
             if len(hints) > 1:
                 extras["currency_hints"] = dict(hints)
 
-    # Vendor: the first unlabeled line containing words (letterhead).
-    for idx, line in enumerate(lines):
-        if idx in consumed or ":" in line or "|" in line:
-            continue
-        if len(re.findall(r"[A-Za-zÀ-ÿ]", line)) >= 3:
-            fields["vendor_name"] = line
-            consumed.add(idx)
-            address = []
-            for follow in lines[idx + 1: idx + 4]:
-                if ":" in follow or "|" in follow or any(r.match(follow) for _, r in FIELD_RULES):
-                    break
-                address.append(follow)
-            if address:
-                extras["vendor_address"] = ", ".join(address)
-            break
+    vendor = _find_vendor(lines, consumed)
+    if vendor:
+        idx, fields["vendor_name"] = vendor
+        consumed.add(idx)
+        address = []
+        for follow in lines[idx + 1: idx + 4]:
+            if ":" in follow or "|" in follow or any(r.match(follow) for _, r in FIELD_RULES):
+                break
+            address.append(follow)
+        if address:
+            extras["vendor_address"] = ", ".join(address)
 
     # Line items: pipe table, else whitespace table, else key/value single item.
     items = _pipe_items(lines, symbol_map)
