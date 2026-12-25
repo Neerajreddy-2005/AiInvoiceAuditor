@@ -44,3 +44,17 @@ decide run /decisions dev && decide report /decisions dev -v        # 120 invoic
 ```
 
 To go faster, run parts at the same time: `decide run /decisions holdout 0/3`, then `1/3` and `2/3`, then the report.
+
+# Question answering
+
+48 questions about the ten sample invoices, with answers written from the documents before the system was asked. Results are in the [main README](../README.md#question-answering-on-48-questions).
+
+```bash
+docker build -t aiinvoiceauditor/agent:1.0 ./backend/Agent
+bash evaluation/ask.sh score -v                         # replays Gemini's saved replies: no key, no network. CI runs this
+GEMINI_API_KEY=your-key bash evaluation/ask.sh record   # asks Gemini for the replies that are missing
+```
+
+`ask_replies.json` holds Gemini's replies and embeddings. The replay shows whether the code still turns the same replies into the right answers. It can't show that Gemini itself changed: for that, empty the file to `{}` and record again. A changed prompt, model, question or ranking needs new replies, and the score says so.
+
+When tuning a prompt, use `record tune` and `score tune -v`, and leave the 34 unseen questions for the final figure.

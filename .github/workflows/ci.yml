@@ -24,6 +24,9 @@ jobs:
         run: |
           docker run --rm --network none -w /mock -v "$PWD/backend/Mock-ERP/app:/mock/app:ro" \
             -v "$PWD/backend/Mock-ERP/tests:/mock/tests:ro" aiinvoiceauditor/agent:1.0 python -m unittest discover -s tests
+      # 48 questions on a throwaway database, with Gemini's saved replies. Fails if fewer are answered right.
+      - name: Question answering
+        run: bash evaluation/ask.sh score -v
 
   frontend:
     runs-on: ubuntu-latest
