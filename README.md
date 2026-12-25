@@ -6,6 +6,8 @@ An AI-assisted accounts-payable system that reads invoices in several languages,
 
 **Live demo: [ai-invoice-auditor.netlify.app](https://ai-invoice-auditor.netlify.app).** Choose **Try the demo**: no account needed. It shows results the real system recorded for 10 made-up invoices, and your decisions stay in your browser. Uploads, corrections, re-checks and free questions need the live system, which runs from my own computer and needs an approved account.
 
+[![Watch the 28-second demo](docs/demo.jpg)](docs/demo.mp4)
+
 > **Status: working prototype.** It works end to end on sample invoices, a mock ERP and free-tier services. It has not been used in production. See [from prototype to full scale](#9-from-prototype-to-full-scale) for what would change.
 
 ## Problems it solves
