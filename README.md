@@ -1,5 +1,7 @@
 # AI Invoice Auditor
 
+[![CI](https://github.com/Neerajreddy-2005/AiInvoiceAuditor/actions/workflows/ci.yml/badge.svg)](https://github.com/Neerajreddy-2005/AiInvoiceAuditor/actions/workflows/ci.yml)
+
 An AI-assisted accounts-payable system that reads invoices in several languages, checks them against an ERP and business rules, and recommends approve, review or reject. A person always makes the final decision, and every recommendation can be traced to the evidence behind it.
 
 [![Watch the 23-second demo](docs/demo.jpg)](docs/demo.mp4)
