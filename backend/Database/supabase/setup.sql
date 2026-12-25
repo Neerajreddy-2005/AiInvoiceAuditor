@@ -51,47 +51,72 @@ CREATE TABLE erp.po_line_items (
 
 CREATE INDEX idx_po_vendor ON erp.purchase_orders(vendor_id);
 
+-- Invented companies and orders that match the sample invoices (data/make_samples.py).
 INSERT INTO erp.vendors (vendor_id, vendor_name, country, currency) VALUES
-    ('VEND-001', 'Example Vendor 1',      'UK',      'USD'),
-    ('VEND-002', 'Example Vendor 2',   'USA',     'USD'),
-    ('VEND-003', 'Example Vendor 3',   'Spain',   'EUR'),
-    ('VEND-004', 'Example Vendor 4',        'Germany', 'EUR'),
-    ('VEND-005', 'Example Vendor 5',        'USA',     'USD'),
-    ('VEND-006', 'Example Vendor 6',      'India',   'INR');
+    ('VEND-001', 'Thornbury Office Supply Ltd', 'UK', 'GBP'),
+    ('VEND-002', 'Cedar Ridge Electronics Inc.', 'USA', 'USD'),
+    ('VEND-003', 'Papelería Montalvo S.L.', 'Spain', 'EUR'),
+    ('VEND-004', 'Brückner Werkzeuge GmbH', 'Germany', 'EUR'),
+    ('VEND-005', 'Harbour Lane Catering', 'UK', 'GBP'),
+    ('VEND-006', 'Sahyadri Print Works', 'India', 'INR'),
+    ('VEND-007', 'Northgate Cleaning Services Ltd', 'UK', 'GBP'),
+    ('VEND-008', 'Pinecrest Safety Gear LLC', 'USA', 'USD'),
+    ('VEND-009', 'Lakeshore Packaging Inc.', 'USA', 'USD');
 
 INSERT INTO erp.sku_master (item_code, category, uom, gst_rate) VALUES
-    ('SKU-001', 'Packaging', 'roll',    10),
-    ('SKU-002', 'Safety',    'pair',    10),
-    ('SKU-003', 'Safety',    'piece',   10),
-    ('SKU-101', 'Logistics', 'piece',   10),
-    ('SKU-201', 'Packaging', 'box',     10),
-    ('SKU-202', 'Packaging', 'label',   10),
-    ('SKU-301', 'Transport', 'crate',   10),
-    ('SKU-302', 'Safety',    'vest',    10),
-    ('SKU-401', 'Charges',   'service', 10),
-    ('SKU-402', 'Packaging', 'box',     10),
-    ('SKU-501', 'Transport', 'service', 10);
+    ('OFF-110', 'Furniture', 'piece', 20),
+    ('OFF-125', 'Furniture', 'piece', 20),
+    ('OFF-140', 'Furniture', 'piece', 20),
+    ('NET-210', 'IT', 'piece', 8),
+    ('NET-225', 'IT', 'piece', 8),
+    ('PAP-310', 'Stationery', 'box', 21),
+    ('PAP-325', 'Stationery', 'piece', 21),
+    ('WZG-410', 'Tools', 'piece', 19),
+    ('WZG-425', 'Tools', 'set', 19),
+    ('WZG-430', 'Tools', 'piece', 19),
+    ('CAT-510', 'Catering', 'platter', 20),
+    ('CAT-525', 'Catering', 'service', 20),
+    ('PRT-610', 'Printing', 'piece', 18),
+    ('PRT-625', 'Printing', 'piece', 18),
+    ('CLN-710', 'Services', 'visit', 20),
+    ('CLN-725', 'Services', 'visit', 20),
+    ('SAF-810', 'Safety', 'pair', 8),
+    ('SAF-825', 'Safety', 'piece', 8),
+    ('PKG-910', 'Packaging', 'piece', 8),
+    ('PKG-925', 'Packaging', 'roll', 8);
 
 INSERT INTO erp.purchase_orders (po_number, vendor_id, currency) VALUES
-    ('PO-1001', 'VEND-001', 'USD'),
-    ('PO-1002', 'VEND-002', 'USD'),
-    ('PO-1003', 'VEND-003', 'EUR'),
-    ('PO-1004', 'VEND-004', 'EUR'),
-    ('PO-1005', 'VEND-005', 'USD'),
-    ('PO-1006', 'VEND-006', 'INR');
+    ('PO-2401', 'VEND-001', 'GBP'),
+    ('PO-2402', 'VEND-002', 'USD'),
+    ('PO-2403', 'VEND-003', 'EUR'),
+    ('PO-2404', 'VEND-004', 'EUR'),
+    ('PO-2405', 'VEND-005', 'GBP'),
+    ('PO-2406', 'VEND-006', 'INR'),
+    ('PO-2407', 'VEND-007', 'GBP'),
+    ('PO-2408', 'VEND-008', 'USD'),
+    ('PO-2409', 'VEND-009', 'USD');
 
 INSERT INTO erp.po_line_items (po_number, line_number, item_code, description, quantity, unit_price, currency) VALUES
-    ('PO-1001', 1, 'SKU-001', 'Pallet Wrapping Film',   50,   12.00, 'USD'),
-    ('PO-1001', 2, 'SKU-002', 'Industrial Gloves',      120,   3.00, 'USD'),
-    ('PO-1001', 3, 'SKU-003', 'Safety Helmets',         30,   15.00, 'USD'),
-    ('PO-1002', 1, 'SKU-101', 'Container Seals',        200,   1.25, 'USD'),
-    ('PO-1003', 1, 'SKU-201', 'Cajas de carton',        100,   2.50, 'EUR'),
-    ('PO-1003', 2, 'SKU-202', 'Etiquetas adhesivas',    300,   0.30, 'EUR'),
-    ('PO-1004', 1, 'SKU-301', 'Transportkisten',        40,   25.00, 'EUR'),
-    ('PO-1004', 2, 'SKU-302', 'Sicherheitswesten',      60,   10.00, 'EUR'),
-    ('PO-1005', 1, 'SKU-401', 'Fuel Surcharge',         1,   120.00, 'USD'),
-    ('PO-1005', 2, 'SKU-402', 'Express Delivery Boxes', 25,    4.50, 'USD'),
-    ('PO-1006', 1, 'SKU-501', 'Container Transport',    5,  8000.00, 'INR');
+    ('PO-2401', 1, 'OFF-110', 'Mesh office chair', 12, 145.00, 'GBP'),
+    ('PO-2401', 2, 'OFF-125', 'Height-adjustable desk', 6, 310.00, 'GBP'),
+    ('PO-2401', 3, 'OFF-140', 'Monitor arm', 12, 48.00, 'GBP'),
+    ('PO-2402', 1, 'NET-210', '24-port network switch', 4, 289.00, 'USD'),
+    ('PO-2402', 2, 'NET-225', 'Cat6 patch cable, blue', 60, 4.25, 'USD'),
+    ('PO-2403', 1, 'PAP-310', 'Papel A4 reciclado, caja', 40, 18.50, 'EUR'),
+    ('PO-2403', 2, 'PAP-325', 'Carpetas de archivo', 150, 1.20, 'EUR'),
+    ('PO-2404', 1, 'WZG-410', 'Akku-Bohrschrauber 18 V', 8, 164.90, 'EUR'),
+    ('PO-2404', 2, 'WZG-425', 'Bohrersatz 19-teilig', 8, 39.50, 'EUR'),
+    ('PO-2404', 3, 'WZG-430', 'Werkzeugkoffer', 8, 72.00, 'EUR'),
+    ('PO-2405', 1, 'CAT-510', 'Working lunch platter', 14, 11.50, 'GBP'),
+    ('PO-2405', 2, 'CAT-525', 'Coffee and tea service', 2, 38.00, 'GBP'),
+    ('PO-2406', 1, 'PRT-610', 'Product brochure, 16 pages', 2000, 42.00, 'INR'),
+    ('PO-2406', 2, 'PRT-625', 'Roll-up banner', 6, 2350.00, 'INR'),
+    ('PO-2407', 1, 'CLN-710', 'Office cleaning visit', 24, 85.00, 'GBP'),
+    ('PO-2407', 2, 'CLN-725', 'Window cleaning', 2, 140.00, 'GBP'),
+    ('PO-2408', 1, 'SAF-810', 'Cut-resistant gloves, pair', 200, 4.90, 'USD'),
+    ('PO-2408', 2, 'SAF-825', 'Safety goggles', 50, 12.75, 'USD'),
+    ('PO-2409', 1, 'PKG-910', 'Double-wall carton, medium', 500, 1.85, 'USD'),
+    ('PO-2409', 2, 'PKG-925', 'Kraft paper tape, roll', 72, 3.40, 'USD');
 
 -- ---------------------------------------------------------------
 -- audit: the durable system of record, written only by the agent.

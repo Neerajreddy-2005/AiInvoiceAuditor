@@ -1,0 +1,9 @@
+{
+  "sender": "accounts@thornburyoffice.example.com",
+  "subject": "Invoice TOS-3107 for PO-2401",
+  "received_timestamp": "2026-09-07T09:12:00Z",
+  "language": "en",
+  "attachments": [
+    "INV_01_office_furniture.pdf"
+  ]
+}

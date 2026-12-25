@@ -1,0 +1,9 @@
+{
+  "sender": "facturas@papeleriamontalvo.example.com",
+  "subject": "Factura PM-2026-0418 - Pedido PO-2403",
+  "received_timestamp": "2026-09-21T10:05:00Z",
+  "language": "es",
+  "attachments": [
+    "INV_03_papeleria_es.pdf"
+  ]
+}

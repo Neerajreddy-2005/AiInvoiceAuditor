@@ -19,7 +19,7 @@ class KeywordRouter(unittest.TestCase):
         cases = [("How many invoices were rejected?", sql("count_invoices", recommendation="reject")),
                  ("What is the total of approved invoices?", sql("sum_totals", recommendation="approve")),
                  ("List failed invoices", sql("list_invoices", processing_status="failed")),
-                 ("Show discrepancies for INV-1001", sql("invoice_discrepancies", invoice_number="INV-1001"))]
+                 ("Show discrepancies for TOS-3107", sql("invoice_discrepancies", invoice_number="TOS-3107"))]
         for question, expected in cases:
             with self.subTest(question):
                 self.assertEqual(keyword_route(question), expected)

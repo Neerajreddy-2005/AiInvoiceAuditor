@@ -7,7 +7,7 @@ import { slowApi } from "../lib/api";
 import type { Answer, Source } from "../lib/types";
 import { useInvoices } from "./Invoices";
 
-const EXAMPLES = ["Why was INV-1001 flagged?", "How many invoices were rejected?", "What did Example Vendor 4 invoice?", "Total invoiced per currency"];
+const EXAMPLES = ["Why was TOS-3107 flagged?", "How many invoices were rejected?", "What did Brückner Werkzeuge invoice?", "Total invoiced per currency"];
 const SCORES: [string, string][] = [
   ["answer_relevance", "Answers the question"], ["groundedness", "Supported by sources"], ["context_relevance", "Relevant sources"], ["average", "Average (needs over 0.70)"],
 ];

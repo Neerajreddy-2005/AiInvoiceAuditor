@@ -4,11 +4,7 @@
 
 An AI-assisted accounts-payable system that reads invoices in several languages, checks them against an ERP and business rules, and recommends approve, review or reject. A person always makes the final decision, and every recommendation can be traced to the evidence behind it.
 
-[![Watch the 23-second demo](docs/demo.jpg)](docs/demo.mp4)
-
-**[Watch the 23-second demo](docs/demo.mp4)**, which uses sample invoices only.
-
-**Live demo: [ai-invoice-auditor.netlify.app](https://ai-invoice-auditor.netlify.app).** The backend runs from my own computer, so the site only works while I have it running, and signing in needs an approved account. The video is always available.
+**Live demo: [ai-invoice-auditor.netlify.app](https://ai-invoice-auditor.netlify.app).** The backend runs from my own computer, so the site only works while I have it running, and signing in needs an approved account.
 
 > **Status: working prototype.** It works end to end on sample invoices, a mock ERP and free-tier services. It has not been used in production. See [from prototype to full scale](#9-from-prototype-to-full-scale) for what would change.
 
@@ -43,7 +39,7 @@ An AI-assisted accounts-payable system that reads invoices in several languages,
 - **Observability:** optional LangFuse tracing of every invoice run and question.
 - **Human review and audit trail:** click-to-correct figures, re-validation as a new run, and append-only history. The database roles make it impossible for the application to delete audit records.
 - **Security by default:** verified login on every data route, one least-privilege database role per service, row-level security, and untrusted files parsed in a separate process with no secrets and no network sockets.
-- **Containerized and tested:** one command starts six health-checked services, and 124 automated tests include real sample files going through real parsing, OCR and the workflow.
+- **Containerized and tested:** one command starts six health-checked services, and 137 automated tests include sample files going through real parsing, OCR and the workflow.
 
 ## What's new
 
@@ -64,7 +60,7 @@ Numbers were last checked on 2026-11-18. Every claim below points to the code th
 
 | Claim | Where it's enforced | Test or proof |
 |---|---|---|
-| **124 automated tests pass** (119 agent, 5 Mock ERP) | [`backend/Agent/tests`](backend/Agent/tests), [`backend/Mock-ERP/tests`](backend/Mock-ERP/tests) | Commands below |
+| **137 automated tests pass** (132 agent, 5 Mock ERP) | [`backend/Agent/tests`](backend/Agent/tests), [`backend/Mock-ERP/tests`](backend/Mock-ERP/tests) | Commands below |
 | **Fixed rules make the recommendation, not the model** | `recommend()` in [`report.py`](backend/Agent/app/report.py), [`rules.yaml`](backend/configs/rules.yaml) | `test_every_sample_gets_its_documented_result` |
 | **An AI translation always goes to a person** | `recommend()` in [`report.py`](backend/Agent/app/report.py) | `test_a_translated_invoice_goes_to_a_person_whatever_the_model_claims` |
 | **Recovered values must be printed in the source** | `_printed_in_text()` in [`validation.py`](backend/Agent/app/validation.py) | `test_recovered_numbers_must_be_whole_printed_tokens`, `test_a_recovered_field_needs_review` |
@@ -79,19 +75,20 @@ Numbers were last checked on 2026-11-18. Every claim below points to the code th
 | **An invoice that instructs the AI goes to a person** | `check_data()` in [`workflow.py`](backend/Agent/app/workflow.py), [`guardrails.py`](backend/Agent/app/guardrails.py) | `test_an_invoice_that_instructs_the_ai_goes_to_a_person`, [`test_guardrails.py`](backend/Agent/tests/test_guardrails.py) |
 | **MCP tools aren't publicly reachable** | `HOST` in [`mcp_server.py`](backend/Agent/app/mcp_server.py) binds to 127.0.0.1 inside the container, with no published port | `curl 127.0.0.1:8000/mcp/` returns 404 |
 | **Six health-checked services** | [`compose.yaml`](compose.yaml) | `docker compose ps` |
-| **Works end to end** | [Demo video](docs/demo.mp4), [expected sample results](#expected-results-on-the-sample-invoices) | Live checks on 2026-11-18 (below); sample invoices and a mock ERP only |
+| **Works end to end** | [Expected sample results](#expected-results-on-the-sample-invoices) | Live checks on 2026-11-18 (below); sample invoices and a mock ERP only |
 | **No secret values leaked** | `.env` is git-ignored and passed only at runtime | Checked 2026-11-18: none of the 13 `.env` secret values appear in git history, Netlify files, Docker layers or container logs |
 
-**What this doesn't prove:** this is a prototype that hasn't been used in production. The automated tests use stand-ins for the database, ERP and Gemini, so SQL and real AI replies aren't covered by them. GitHub Actions runs the tests and the frontend build on every push ([`ci.yml`](.github/workflows/ci.yml)). There's no measured accuracy figure for the question answering. See [known limitations](#12-known-limitations).
+**What this doesn't prove:** this is a prototype that hasn't been used in production. The automated tests use stand-ins for the database, ERP and Gemini, so SQL and real AI replies aren't covered by them. GitHub Actions runs the tests and the frontend build on every push ([`ci.yml`](.github/workflows/ci.yml)). Reading accuracy is [measured on two public datasets](#reading-accuracy-on-public-invoices), but there's no accuracy figure for the question answering. See [known limitations](#12-known-limitations).
 
 ## How it was tested
 
-### Automated tests (124 pass)
+### Automated tests (137 pass)
 
 They need no database, Gemini access or network.
 
-- **Pipeline (19 tests):** real sample files go through real parsing, OCR, language detection, validation, reporting and the LangGraph workflow. Every node calls its MCP tool over an in-memory MCP connection. The database, ERP, Gemini and search index are stand-ins. These tests also pass with tracing switched on.
+- **Pipeline (19 tests):** the sample files go through real parsing, OCR, language detection, validation, reporting and the LangGraph workflow. Every node calls its MCP tool over an in-memory MCP connection. The database, ERP, Gemini and search index are stand-ins. These tests also pass with tracing switched on.
 - **Security and rules (89 tests):** login, API access, rate limits, file handling, prompt handling and business rules.
+- **Invoice reader (13 tests):** merged columns, any column order, and blanks instead of guesses.
 - **Guardrails and keyword router (11 tests):** question screening, prompt-injection detection, card and IBAN masking, and the keyword router.
 - **Mock ERP (5 tests):** service token and data access.
 
@@ -100,7 +97,7 @@ Run them from the repository root:
 ```bash
 docker build -t aiinvoiceauditor/agent:1.0 ./backend/Agent
 
-# 119 agent tests
+# 132 agent tests
 docker run --rm --network none -v "$PWD/backend/Agent/tests:/app/tests:ro" \
   -v "$PWD/backend/configs:/app/configs:ro" -v "$PWD/data/incoming:/data/incoming:ro" \
   aiinvoiceauditor/agent:1.0 python -m unittest discover -s tests
@@ -110,15 +107,31 @@ docker run --rm --network none -w /mock -v "$PWD/backend/Mock-ERP/app:/mock/app:
   -v "$PWD/backend/Mock-ERP/tests:/mock/tests:ro" aiinvoiceauditor/agent:1.0 python -m unittest discover -s tests
 ```
 
+### Reading accuracy on public invoices
+
+The fixed-rule reader, without the Gemini recovery step, on invoices from suppliers or templates it was never tuned on:
+
+| Test set | Fields read correctly | Invoices with every field right |
+|---|---|---|
+| FATURA: 64 synthetic English invoice images, 16 unseen templates | 356 of 377 (94.4%), was 154 (40.8%) before tuning | 44 of 64 |
+| ZUGFeRD corpus: 68 mostly German PDFs, 8 unseen suppliers | 373 of 503 (74.2%), was 101 (20.1%) before tuning | 21 of 68 |
+
+- **Errors:** on FATURA, 5 vendor names were wrong and 16 fields were left blank. On ZUGFeRD, 5 amounts, 3 dates and 8 vendor names were wrong, 114 fields were left blank, and only 21 of 130 line items were read, so German layouts are still weak.
+- **Method:** the unseen part was chosen by a hash of the supplier or template and scored once, on 2026-12-25. Small label fixes for Spanish and German came after that, and it wasn't scored again. FATURA has no answers for table rows, so line items aren't measured there. A value that isn't printed on the page isn't counted.
+- **Scripts:** [`evaluation/`](evaluation) extracts the text and the answers, then scores the reader.
+- **Data:** FATURA by Limam, Dhiaf and Kessentini ([Zenodo 10371464](https://zenodo.org/records/10371464), CC BY 4.0) and the [ZUGFeRD corpus](https://github.com/ZUGFeRD/corpus) (Apache-2.0). Neither is copied into this repository.
+
 ### Live end-to-end checks (2026-11-18)
+
+These ran on an earlier set of sample invoices, since replaced by the ones below.
 
 Run against the real stack (Supabase, real Gemini, LangFuse Cloud) through the hosted site, with a real login and a headless browser (Playwright).
 
 - **Sign-in** works.
 - **Invoices page** loads 11 invoices: 1 reject, 9 review, 1 approve.
 - **Processing log:** the "Agents and tools" panel lists 2 A2A agents, 11 MCP tools and "Tracing: on".
-- **Ask:** a prompt-injection question is refused before any model call. "How many invoices were rejected?" is answered from SQL ("Invoices: 1"). "Why was INV-1001 flagged?" is answered by RAG (line 2 unit price 3.50 vs PO 3, +16.7% over the ±5% tolerance) with a quality score of 1.00 and its source.
-- **Review:** re-checking INV-1001 produced run 8, with a new summary written by the ADK reporting agent over A2A.
+- **Ask:** a prompt-injection question is refused before any model call. "How many invoices were rejected?" is answered from SQL ("Invoices: 1"). A question about why an invoice was flagged is answered by RAG (a unit price 16.7% above the PO, over the ±5% tolerance) with a quality score of 1.00 and its source.
+- **Review:** re-checking that invoice produced a new run, with a new summary written by the ADK reporting agent over A2A.
 - **LangFuse Cloud** received the traces: node spans, `mcp:*` tool spans, Gemini generations, embeddings and RAG Triad scores.
 - **Access:** data routes return 401 without a login, and the MCP endpoint returns 404 from outside.
 - **Browser:** no console errors from the app.
@@ -230,16 +243,20 @@ Each node writes its own results. If a node fails (throttling, mock-erp down), t
 
 ### Expected results on the sample invoices
 
+All 10 are synthetic: [`data/make_samples.py`](data/make_samples.py) makes them, and every company, order and price is invented. The errors are planted.
+
 | File | Result | Why |
 |---|---|---|
-| INV_EN_001.pdf | Review | SKU-002 unit price 3.50 vs PO 3.00 (+16.7%) |
-| INV_EN_002.pdf | Approve | No item code, matched to PO line by description |
-| INV_ES_003.pdf | Review | Spanish, matches PO-1003; a person checks the AI translation |
-| INV_DE_004.pdf | Review | German, matches PO-1004; a person checks the AI translation |
-| INV_EN_005_scan.png | Review | OCR; no currency printed, and tax is stated without a rate, so it stays Review until both are resolved |
-| INV_EN_006_malformed.pdf | Review | Invoice number and currency missing |
-| INV_DE_007.docx | Review | DOCX path; quantity 55 vs PO 60 |
-| INV_EN_002_scanned.pdf | Review | Image-only PDF: shows the OCR fallback (same content as INV_EN_002, different checksum, flagged as duplicate invoice number) |
+| INV_01_office_furniture.pdf | Review | Monitor arm at 56.00 vs PO 48.00 (+16.7%) |
+| INV_02_network_equipment.pdf | Approve | Correct; no item codes, so lines are matched to the PO by description |
+| INV_03_papeleria_es.pdf | Review | Correct, in Spanish; a person checks the AI translation |
+| INV_04_werkzeuge_de.pdf | Review | Correct, in German with decimal commas; a person checks the AI translation |
+| INV_05_catering_scan.png | Review | Scan; no currency printed, and tax is stated without a rate |
+| INV_06_print_no_number.pdf | Review | Invoice number missing |
+| INV_07_cleaning.docx | Review | Word file; 30 visits billed vs 24 ordered |
+| INV_08_safety_gear.pdf | Reject | Gloves at 8.90 vs PO 4.90 (+81.6%, over the 50% limit) |
+| INV_09_packaging.pdf | Review | The total is 100.00 more than net plus tax |
+| INV_10_network_equipment_scan.pdf | Review | Image-only copy of INV_02, read by OCR and flagged as a duplicate |
 
 ---
 
@@ -451,7 +468,7 @@ docker compose up -d
 docker history aiinvoiceauditor/agent:1.0 --no-trunc
 
 # 6. Mock ERP refuses a request with no service token
-docker compose exec agent python -c "import httpx; print(httpx.get('http://mock-erp:8000/po/PO-1001').status_code)"   # 401
+docker compose exec agent python -c "import httpx; print(httpx.get('http://mock-erp:8000/po/PO-2401').status_code)"   # 401
 
 # 7. The API refuses requests without a login
 curl -i http://localhost:8000/invoices    # 401
@@ -495,13 +512,13 @@ backend/
     app/rag/keyword_router.py  fallback router when the router model is unavailable
     app/rag/                 indexing, retrieval, augmentation, generation, reflection, graph
     app/repository.py        all audit-schema SQL
-    tests/                   pipeline and security tests, plus test_guardrails.py and test_keyword_router.py
+    tests/                   pipeline and security tests, plus test_parsing.py, test_guardrails.py and test_keyword_router.py
   ADK-Agents/                adk-agents image (Google ADK translation and reporting agents over A2A)
   Mock-ERP/                  mock-erp image (FastAPI over erp schema) and its tests
   certs/                     Supabase CA, for verifying database connections
 frontend/                    React + Vite + TypeScript auditor UI, nginx config, Netlify config
-data/incoming/               sample invoices (watched folder)
-docs/                        demo video
+data/incoming/               synthetic sample invoices (watched folder), made by data/make_samples.py
+evaluation/                  scores the reader on FATURA and ZUGFeRD
 PRODUCT.md, DESIGN.md        product context and design decisions
 ```
 

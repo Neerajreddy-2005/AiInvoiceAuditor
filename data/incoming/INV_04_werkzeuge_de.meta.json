@@ -1,0 +1,9 @@
+{
+  "sender": "rechnung@brueckner-werkzeuge.example.com",
+  "subject": "Rechnung BW-20931 zu PO-2404",
+  "received_timestamp": "2026-09-28T07:55:00Z",
+  "language": "de",
+  "attachments": [
+    "INV_04_werkzeuge_de.pdf"
+  ]
+}

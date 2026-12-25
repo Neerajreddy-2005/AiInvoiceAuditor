@@ -1,0 +1,9 @@
+{
+  "sender": "ar@pinecrestsafety.example.com",
+  "subject": "Invoice PSG-40277 / PO-2408",
+  "received_timestamp": "2026-10-26T13:02:00Z",
+  "language": "en",
+  "attachments": [
+    "INV_08_safety_gear.pdf"
+  ]
+}

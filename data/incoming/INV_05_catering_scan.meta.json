@@ -1,0 +1,9 @@
+{
+  "sender": "office@harbourlane.example.com",
+  "subject": "Catering invoice HL-1186",
+  "received_timestamp": "2026-10-05T16:20:00Z",
+  "language": "en",
+  "attachments": [
+    "INV_05_catering_scan.png"
+  ]
+}

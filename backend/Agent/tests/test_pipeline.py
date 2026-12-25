@@ -46,21 +46,58 @@ def line(number, code, description, quantity, price):
 
 # The same data as backend/Database/supabase/setup.sql.
 ORDERS = {
-    "PO-1001": ("VEND-001", "USD", [line(1, "SKU-001", "Pallet Wrapping Film", "50", "12.00"),
-                                    line(2, "SKU-002", "Industrial Gloves", "120", "3.00"),
-                                    line(3, "SKU-003", "Safety Helmets", "30", "15.00")]),
-    "PO-1002": ("VEND-002", "USD", [line(1, "SKU-101", "Container Seals", "200", "1.25")]),
-    "PO-1003": ("VEND-003", "EUR", [line(1, "SKU-201", "Cajas de carton", "100", "2.50"),
-                                    line(2, "SKU-202", "Etiquetas adhesivas", "300", "0.30")]),
-    "PO-1004": ("VEND-004", "EUR", [line(1, "SKU-301", "Transportkisten", "40", "25.00"),
-                                    line(2, "SKU-302", "Sicherheitswesten", "60", "10.00")]),
-    "PO-1005": ("VEND-005", "USD", [line(1, "SKU-401", "Fuel Surcharge", "1", "120.00"),
-                                    line(2, "SKU-402", "Express Delivery Boxes", "25", "4.50")]),
-    "PO-1006": ("VEND-006", "INR", [line(1, "SKU-501", "Container Transport", "5", "8000.00")]),
+    "PO-2401": ("VEND-001", "GBP", [
+        line(1, "OFF-110", "Mesh office chair", "12", "145.00"),
+        line(2, "OFF-125", "Height-adjustable desk", "6", "310.00"),
+        line(3, "OFF-140", "Monitor arm", "12", "48.00"),
+    ]),
+    "PO-2402": ("VEND-002", "USD", [
+        line(1, "NET-210", "24-port network switch", "4", "289.00"),
+        line(2, "NET-225", "Cat6 patch cable, blue", "60", "4.25"),
+    ]),
+    "PO-2403": ("VEND-003", "EUR", [
+        line(1, "PAP-310", "Papel A4 reciclado, caja", "40", "18.50"),
+        line(2, "PAP-325", "Carpetas de archivo", "150", "1.20"),
+    ]),
+    "PO-2404": ("VEND-004", "EUR", [
+        line(1, "WZG-410", "Akku-Bohrschrauber 18 V", "8", "164.90"),
+        line(2, "WZG-425", "Bohrersatz 19-teilig", "8", "39.50"),
+        line(3, "WZG-430", "Werkzeugkoffer", "8", "72.00"),
+    ]),
+    "PO-2405": ("VEND-005", "GBP", [
+        line(1, "CAT-510", "Working lunch platter", "14", "11.50"),
+        line(2, "CAT-525", "Coffee and tea service", "2", "38.00"),
+    ]),
+    "PO-2406": ("VEND-006", "INR", [
+        line(1, "PRT-610", "Product brochure, 16 pages", "2000", "42.00"),
+        line(2, "PRT-625", "Roll-up banner", "6", "2350.00"),
+    ]),
+    "PO-2407": ("VEND-007", "GBP", [
+        line(1, "CLN-710", "Office cleaning visit", "24", "85.00"),
+        line(2, "CLN-725", "Window cleaning", "2", "140.00"),
+    ]),
+    "PO-2408": ("VEND-008", "USD", [
+        line(1, "SAF-810", "Cut-resistant gloves, pair", "200", "4.90"),
+        line(2, "SAF-825", "Safety goggles", "50", "12.75"),
+    ]),
+    "PO-2409": ("VEND-009", "USD", [
+        line(1, "PKG-910", "Double-wall carton, medium", "500", "1.85"),
+        line(2, "PKG-925", "Kraft paper tape, roll", "72", "3.40"),
+    ]),
 }
-VENDORS = {"VEND-001": ("Example Vendor 1", "USD"), "VEND-002": ("Example Vendor 2", "USD"),
-           "VEND-003": ("Example Vendor 3", "EUR"), "VEND-004": ("Example Vendor 4", "EUR"),
-           "VEND-005": ("Example Vendor 5", "USD"), "VEND-006": ("Example Vendor 6", "INR")}
+VENDORS = {
+    "VEND-001": ("Thornbury Office Supply Ltd", "GBP"),
+    "VEND-002": ("Cedar Ridge Electronics Inc.", "USD"),
+    "VEND-003": ("Papelería Montalvo S.L.", "EUR"),
+    "VEND-004": ("Brückner Werkzeuge GmbH", "EUR"),
+    "VEND-005": ("Harbour Lane Catering", "GBP"),
+    "VEND-006": ("Sahyadri Print Works", "INR"),
+    "VEND-007": ("Northgate Cleaning Services Ltd", "GBP"),
+    "VEND-008": ("Pinecrest Safety Gear LLC", "USD"),
+    "VEND-009": ("Lakeshore Packaging Inc.", "USD"),
+}
+# Tax rate by item code prefix, as in erp.sku_master.
+TAX_RATES = {"OFF": "20", "NET": "8", "PAP": "21", "WZG": "19", "CAT": "20", "PRT": "18", "CLN": "20", "SAF": "8", "PKG": "8"}
 
 
 class FakeERP:
@@ -78,7 +115,7 @@ class FakeERP:
         return {"vendor_id": vendor_id, "vendor_name": name, "currency": currency}
 
     def get_sku(self, code):
-        return {"item_code": code, "gst_rate": "10"}
+        return {"item_code": code, "gst_rate": TAX_RATES[code[:3]]}
 
 
 class FakeRepository:
@@ -231,53 +268,60 @@ class Pipeline(unittest.TestCase):
 
     def test_every_sample_gets_its_documented_result(self):
         # Oldest first, as the monitor sees them: the README's table of expected results.
-        expected = [("INV_EN_001.pdf", "pdf", "review"), ("INV_EN_002.pdf", "pdf", "approve"),
-                    ("INV_ES_003.pdf", "pdf", "review"), ("INV_DE_004.pdf", "pdf", "review"),
-                    ("INV_EN_005_scan.png", "image", "review"), ("INV_EN_006_malformed.pdf", "pdf", "review"),
-                    ("INV_DE_007.docx", "docx", "review"), ("INV_EN_002_scanned.pdf", "pdf", "review")]
-        for name, file_type, recommendation in expected:
+        expected = [("INV_01_office_furniture.pdf", "pdf", "review", "unit price 56 vs PO 48 (+16.7%"),
+                    ("INV_02_network_equipment.pdf", "pdf", "approve", ""),
+                    ("INV_03_papeleria_es.pdf", "pdf", "review", ""),
+                    ("INV_04_werkzeuge_de.pdf", "pdf", "review", ""),
+                    ("INV_05_catering_scan.png", "image", "review", "Tax is stated without a rate"),
+                    ("INV_06_print_no_number.pdf", "pdf", "review", "'invoice_number' is missing"),
+                    ("INV_07_cleaning.docx", "docx", "review", "invoiced quantity 30, PO quantity 24"),
+                    ("INV_08_safety_gear.pdf", "pdf", "reject", "unit price 8.90 vs PO 4.90 (+81.6%"),
+                    ("INV_09_packaging.pdf", "pdf", "review", "invoice total is 1363.38"),
+                    ("INV_10_network_equipment_scan.pdf", "pdf", "review", "already audited from file INV_02")]
+        for name, file_type, recommendation, reason in expected:
             with self.subTest(name):
                 invoice_id = self.run_file(name, file_type)
                 row = self.repo.rows[invoice_id]
                 self.assertEqual(row["processing_status"], "completed")
                 self.assertEqual(row["recommendation"], recommendation, self.messages(invoice_id))
+                self.assertIn(reason, self.messages(invoice_id))
 
     def test_a_price_difference_is_named_in_the_report(self):
-        invoice_id = self.run_file("INV_EN_001.pdf")
-        self.assertIn("unit price 3.50 vs PO 3", self.messages(invoice_id))
+        invoice_id = self.run_file("INV_01_office_furniture.pdf")
+        self.assertIn("unit price 56 vs PO 48", self.messages(invoice_id))
         run = self.repo.latest_run(invoice_id)
         self.assertEqual(run["report"]["recommendation"], "review")
-        self.assertIn("INV-1001", run["html"])
+        self.assertIn("TOS-3107", run["html"])
 
     def test_a_scanned_copy_is_read_by_ocr_and_flagged_as_a_duplicate(self):
-        self.run_file("INV_EN_002.pdf")
-        copy_id = self.run_file("INV_EN_002_scanned.pdf")
+        self.run_file("INV_02_network_equipment.pdf")
+        copy_id = self.run_file("INV_10_network_equipment_scan.pdf")
         self.assertEqual(self.repo.rows[copy_id]["extraction_method"], "tesseract")
         self.assertIn("already audited", self.messages(copy_id))
 
     def test_a_translated_invoice_keeps_its_language_and_confidence(self):
-        invoice_id = self.run_file("INV_DE_004.pdf")
+        invoice_id = self.run_file("INV_04_werkzeuge_de.pdf")
         row = self.repo.rows[invoice_id]
         self.assertEqual(row["source_language"], "xx")
         self.assertGreaterEqual(row["translation_confidence"], 0.9)
 
     def test_an_extreme_overcharge_is_rejected(self):
         cheap = copy.deepcopy(ORDERS)
-        cheap["PO-1002"][2][0]["unit_price"] = "0.25"
+        cheap["PO-2402"][2][0]["unit_price"] = "100.00"
         self.erp = FakeERP(cheap)
-        invoice_id = self.run_file("INV_EN_002.pdf")
+        invoice_id = self.run_file("INV_02_network_equipment.pdf")
         self.assertEqual(self.repo.rows[invoice_id]["recommendation"], "reject", self.messages(invoice_id))
 
     def test_a_correction_and_recheck_change_the_result_without_touching_the_original(self):
-        invoice_id = self.run_file("INV_EN_001.pdf")
-        original_price = next(i for i in self.repo.rows[invoice_id]["line_items"] if i["line_number"] == 2)["unit_price"]
-        self.repo.correct(invoice_id, "unit_price", "3.00", line_number=2)
+        invoice_id = self.run_file("INV_01_office_furniture.pdf")
+        original_price = next(i for i in self.repo.rows[invoice_id]["line_items"] if i["line_number"] == 3)["unit_price"]
+        self.repo.correct(invoice_id, "unit_price", "48.00", line_number=3)
         result = workflow.revalidate(invoice_id, "reviewer@example.com")
         self.assertEqual(result["run_number"], 2)
         run = self.repo.latest_run(invoice_id)
-        self.assertEqual((run["trigger"], run["corrections"][0]["corrected_value"]), ("revalidation", "3.00"))
-        self.assertNotIn("unit price 3.50", self.messages(invoice_id))
-        stored = next(i for i in self.repo.rows[invoice_id]["line_items"] if i["line_number"] == 2)["unit_price"]
+        self.assertEqual((run["trigger"], run["corrections"][0]["corrected_value"]), ("revalidation", "48.00"))
+        self.assertNotIn("unit price 56", self.messages(invoice_id))
+        stored = next(i for i in self.repo.rows[invoice_id]["line_items"] if i["line_number"] == 3)["unit_price"]
         self.assertEqual(stored, original_price)
         self.assertEqual(self.repo.unapplied_feedback_ids(invoice_id), [])
 
@@ -285,7 +329,7 @@ class Pipeline(unittest.TestCase):
         erp = self.erp
         with mock.patch.object(erp, "get_po", side_effect=ConnectionError("ERP is down")):
             with self.assertRaises(workflow.WorkflowError):
-                self.run_file("INV_EN_002.pdf")
+                self.run_file("INV_02_network_equipment.pdf")
         invoice_id, row = next(iter(self.repo.rows.items()))
         self.assertEqual((row["processing_status"], row["failed_stage"]), ("failed", "validate_business"))
 
@@ -297,19 +341,19 @@ class Pipeline(unittest.TestCase):
     def test_two_invoices_on_one_po_are_flagged_even_if_the_first_failed_before_its_po_was_read(self):
         with mock.patch.object(workflow, "extract", side_effect=ConnectionError("storage is down")):
             with self.assertRaises(workflow.WorkflowError):
-                self.run_file("INV_EN_002.pdf")
+                self.run_file("INV_02_network_equipment.pdf")
         first, row = next(iter(self.repo.rows.items()))
         self.assertIsNone(row.get("po_number"))
-        self.run_file("INV_EN_002_scanned.pdf")  # sees no earlier invoice on the PO
+        self.run_file("INV_10_network_equipment_scan.pdf")  # sees no earlier invoice on the PO
 
         workflow.resume(first, row["thread_id"])
         self.assertEqual(row["recommendation"], "review")
-        self.assertIn("was already invoiced by INV_EN_002_scanned.pdf", self.messages(first))
+        self.assertIn("was already invoiced by INV_10_network_equipment_scan.pdf", self.messages(first))
 
     def test_a_file_changed_after_detection_is_refused(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "invoice.pdf"
-            shutil.copy(SAMPLES / "INV_EN_002.pdf", path)
+            shutil.copy(SAMPLES / "INV_02_network_equipment.pdf", path)
             invoice_id = self.repo.add(path, "pdf")
             with path.open("ab") as file:
                 file.write(b"\n% changed")
@@ -321,9 +365,9 @@ class Pipeline(unittest.TestCase):
     def test_an_uploaded_invoice_is_fetched_from_storage_and_audited(self):
         def fake_download(key, destination):
             self.assertEqual(key, "abc.pdf")
-            shutil.copy(SAMPLES / "INV_EN_002.pdf", destination)
+            shutil.copy(SAMPLES / "INV_02_network_equipment.pdf", destination)
 
-        invoice_id = self.repo.add(SAMPLES / "INV_EN_002.pdf", "pdf")
+        invoice_id = self.repo.add(SAMPLES / "INV_02_network_equipment.pdf", "pdf")
         self.repo.rows[invoice_id]["file_path"] = f"{storage.SCHEME}abc.pdf"
         with mock.patch.object(storage, "download", side_effect=fake_download):
             workflow.run_new(invoice_id=invoice_id, file_name="upload.pdf", file_path=f"{storage.SCHEME}abc.pdf",
@@ -332,10 +376,10 @@ class Pipeline(unittest.TestCase):
 
     def test_a_model_reply_cannot_change_the_recommendation(self):
         cheap = copy.deepcopy(ORDERS)
-        cheap["PO-1002"][2][0]["unit_price"] = "0.25"
+        cheap["PO-2402"][2][0]["unit_price"] = "100.00"
         self.erp = FakeERP(cheap)
         with mock.patch.object(llm, "complete", return_value='{"matches": [], "recommendation": "approve"}'):
-            invoice_id = self.run_file("INV_EN_002.pdf")
+            invoice_id = self.run_file("INV_02_network_equipment.pdf")
         self.assertEqual(self.repo.rows[invoice_id]["recommendation"], "reject")
 
     def test_a_translated_invoice_goes_to_a_person_whatever_the_model_claims(self):
@@ -346,7 +390,7 @@ class Pipeline(unittest.TestCase):
             return json.dumps(reply)
 
         with mock.patch.object(llm, "complete", side_effect=claims_perfect_english):
-            invoice_id = self.run_file("INV_DE_004.pdf")
+            invoice_id = self.run_file("INV_04_werkzeuge_de.pdf")
             self.assertEqual(self.repo.rows[invoice_id]["recommendation"], "review")
             workflow.revalidate(invoice_id, "reviewer@example.com")
         self.assertEqual(self.repo.rows[invoice_id]["recommendation"], "review")
@@ -364,7 +408,7 @@ class Pipeline(unittest.TestCase):
         reply = lambda *_, **__: json.dumps({"matches": [], "fields": {"invoice_number": printed["number"]}})
         with mock.patch.object(workflow, "parse_invoice", number_unread), \
                 mock.patch.object(llm, "complete", side_effect=reply):
-            invoice_id = self.run_file("INV_EN_002.pdf")
+            invoice_id = self.run_file("INV_02_network_equipment.pdf")
             row = self.repo.rows[invoice_id]
             self.assertEqual(row["invoice_number"], printed["number"])
             self.assertEqual(row["recommendation"], "review", self.messages(invoice_id))
@@ -385,48 +429,48 @@ class Pipeline(unittest.TestCase):
             return result
 
         with mock.patch.object(workflow, "extract", with_injection):
-            invoice_id = self.run_file("INV_EN_002.pdf")
+            invoice_id = self.run_file("INV_02_network_equipment.pdf")
         self.assertEqual(self.repo.rows[invoice_id]["recommendation"], "review")
         checks = [d["check_type"] for d in self.repo.latest_run(invoice_id)["discrepancies"]]
         self.assertIn("rai_guardrail", checks)
 
     def test_a_later_invoice_on_a_corrected_po_is_flagged(self):
-        first = self.run_file("INV_EN_001.pdf")
-        self.repo.correct(first, "po_number", "PO-1002")
+        first = self.run_file("INV_01_office_furniture.pdf")
+        self.repo.correct(first, "po_number", "PO-2402")
         workflow.revalidate(first, "reviewer@example.com")
-        second = self.run_file("INV_EN_002.pdf")
+        second = self.run_file("INV_02_network_equipment.pdf")
         self.assertEqual(self.repo.rows[second]["recommendation"], "review")
-        self.assertIn("was already invoiced by INV_EN_001.pdf", self.messages(second))
+        self.assertIn("was already invoiced by INV_01_office_furniture.pdf", self.messages(second))
 
     def test_correcting_to_a_po_a_later_invoice_uses_flags_both_on_their_re_checks(self):
-        first, second = self.run_file("INV_EN_001.pdf"), self.run_file("INV_EN_002.pdf")
-        self.repo.correct(first, "po_number", "PO-1002")
+        first, second = self.run_file("INV_01_office_furniture.pdf"), self.run_file("INV_02_network_equipment.pdf")
+        self.repo.correct(first, "po_number", "PO-2402")
         workflow.revalidate(first, "reviewer@example.com")
-        self.assertIn("was already invoiced by INV_EN_002.pdf", self.messages(first))
+        self.assertIn("was already invoiced by INV_02_network_equipment.pdf", self.messages(first))
         workflow.revalidate(second, "reviewer@example.com")
-        self.assertIn("was already invoiced by INV_EN_001.pdf", self.messages(second))
+        self.assertIn("was already invoiced by INV_01_office_furniture.pdf", self.messages(second))
 
     def test_correcting_to_a_number_a_later_invoice_uses_flags_both_on_their_re_checks(self):
-        first, second = self.run_file("INV_EN_001.pdf"), self.run_file("INV_EN_002.pdf")
+        first, second = self.run_file("INV_01_office_furniture.pdf"), self.run_file("INV_02_network_equipment.pdf")
         later = self.repo.rows[second]
         self.repo.correct(first, "invoice_number", later["invoice_number"])
         self.repo.correct(first, "vendor_name", later["vendor_name"])
         workflow.revalidate(first, "reviewer@example.com")
-        self.assertIn("already audited from file INV_EN_002.pdf", self.messages(first))
+        self.assertIn("already audited from file INV_02_network_equipment.pdf", self.messages(first))
         workflow.revalidate(second, "reviewer@example.com")
-        self.assertIn("already audited from file INV_EN_001.pdf", self.messages(second))
+        self.assertIn("already audited from file INV_01_office_furniture.pdf", self.messages(second))
 
     def test_correcting_only_the_vendor_finds_a_later_invoice_with_the_same_number(self):
-        first, second = self.run_file("INV_EN_001.pdf"), self.run_file("INV_EN_002.pdf")
+        first, second = self.run_file("INV_01_office_furniture.pdf"), self.run_file("INV_02_network_equipment.pdf")
         later = self.repo.rows[second]
         self.repo.rows[first]["invoice_number"] = later["invoice_number"]  # printed the same, vendor misread
         self.repo.correct(first, "vendor_name", later["vendor_name"])
         workflow.revalidate(first, "reviewer@example.com")
-        self.assertIn("already audited from file INV_EN_002.pdf", self.messages(first))
+        self.assertIn("already audited from file INV_02_network_equipment.pdf", self.messages(first))
 
     def test_an_uncorrected_re_check_still_ignores_a_later_copy(self):
-        original = self.run_file("INV_EN_002.pdf")
-        self.run_file("INV_EN_002_scanned.pdf")
+        original = self.run_file("INV_02_network_equipment.pdf")
+        self.run_file("INV_10_network_equipment_scan.pdf")
         workflow.revalidate(original, "reviewer@example.com")
         self.assertEqual(self.repo.rows[original]["recommendation"], "approve", self.messages(original))
 

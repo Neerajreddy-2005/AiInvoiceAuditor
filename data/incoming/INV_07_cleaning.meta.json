@@ -1,0 +1,9 @@
+{
+  "sender": "invoices@northgatecleaning.example.com",
+  "subject": "Invoice NG-5520",
+  "received_timestamp": "2026-10-19T11:48:00Z",
+  "language": "en",
+  "attachments": [
+    "INV_07_cleaning.docx"
+  ]
+}

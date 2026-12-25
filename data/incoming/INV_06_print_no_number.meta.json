@@ -1,0 +1,9 @@
+{
+  "sender": "accounts@sahyadriprint.example.com",
+  "subject": "Brochures and banners - PO-2406",
+  "received_timestamp": "2026-10-12T06:30:00Z",
+  "language": "en",
+  "attachments": [
+    "INV_06_print_no_number.pdf"
+  ]
+}

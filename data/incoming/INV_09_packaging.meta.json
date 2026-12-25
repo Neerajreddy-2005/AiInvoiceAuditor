@@ -1,0 +1,9 @@
+{
+  "sender": "billing@lakeshorepackaging.example.com",
+  "subject": "Invoice LP-7731",
+  "received_timestamp": "2026-11-02T14:27:00Z",
+  "language": "en",
+  "attachments": [
+    "INV_09_packaging.pdf"
+  ]
+}
