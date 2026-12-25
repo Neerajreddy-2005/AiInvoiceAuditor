@@ -22,3 +22,25 @@ run score.py /cache/fatura.json holdout     # the unseen part, totals only
 ```
 
 Don't tune on the holdout, or it stops being unseen.
+
+# Decision accuracy
+
+Makes 360 synthetic invoices with known answers, runs each through the whole workflow and scores the decision: were invoices with a real error approved, and how many correct ones needed a person? Results are in the [main README](../README.md#decision-accuracy-on-synthetic-invoices).
+
+`decision_cases.py` needs Python with Playwright and Chromium, to print the PDFs and scans. No network, database or Gemini key is used. From the repository root, with the agent image built:
+
+```bash
+CASES=/path/to/an/empty/folder/outside/the/repository
+python evaluation/decision_cases.py "$CASES"
+
+decide() {
+  docker run --rm --network none -e PYTHONPATH=/app:/evaluation -e OMP_THREAD_LIMIT=1 -v "$CASES:/decisions" \
+    -v "$PWD/evaluation:/evaluation:ro" -v "$PWD/backend/Agent/tests:/app/tests:ro" \
+    -v "$PWD/backend/configs:/app/configs:ro" -v "$PWD/data/incoming:/data/incoming:ro" \
+    aiinvoiceauditor/agent:1.0 python /evaluation/decision_score.py "$@"
+}
+decide run /decisions holdout && decide report /decisions holdout   # 240 invoices, 12 unseen layouts
+decide run /decisions dev && decide report /decisions dev -v        # 120 invoices used for tuning, with every miss
+```
+
+To go faster, run parts at the same time: `decide run /decisions holdout 0/3`, then `1/3` and `2/3`, then the report.

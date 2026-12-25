@@ -48,6 +48,23 @@ class MergedColumns(unittest.TestCase):
         german = fields("Acme Rechnungsnummer: BW-20931\nWeg 4 Rechnungsdatum: 28.09.2026\nLeeds Bestellnummer: PO-2404")
         self.assertEqual((german["invoice_number"], german["invoice_date"], german["po_number"]), ("BW-20931", "2026-09-28", "PO-2404"))
 
+    def test_other_common_english_labels_are_read(self):
+        got = fields("Oakline Supplies Ltd Sales Invoice\nInvoice No: A-17\nIssue Date: 02-Mar-2026\nCustomer PO: 45106143\n"
+                     "Amount before tax: 100.00\nSales Tax (20%) 20.00\nTotal Payable GBP 120.00")
+        self.assertEqual(got, {"vendor_name": "Oakline Supplies Ltd", "invoice_number": "A-17", "invoice_date": "2026-03-02",
+                               "po_number": "45106143", "subtotal_amount": "100.00", "tax_rate_pct": "20", "tax_amount": "20.00",
+                               "total_amount": "120.00", "currency": "GBP"})
+        self.assertEqual(fields("Your Order No.: PO-108192")["po_number"], "PO-108192")
+
+    def test_values_printed_under_their_labels_are_read_only_when_each_one_fits(self):
+        got = fields("Invoice # Invoice Date Purchase Order\nA-17 02 Mar 2026 PO100233")
+        self.assertEqual((got["invoice_number"], got["invoice_date"], got["po_number"]), ("A-17", "2026-03-02", "PO100233"))
+        due = fields("Invoice No Due Date Invoice Date\nA-17 01-Apr-2026 02-Mar-2026")
+        self.assertEqual((due["invoice_number"], due["invoice_date"]), ("A-17", "2026-03-02"))
+        for below in ("02-Mar-2026 A-17", "A-17", "Oakline Supplies Ltd"):  # another order, a value missing, another line
+            got = fields("Invoice # Invoice Date\n" + below)
+            self.assertEqual((got["invoice_number"], got["invoice_date"]), (None, None))
+
 
 class VendorName(unittest.TestCase):
     def test_a_title_a_buyer_or_a_sentence_is_never_the_vendor(self):
@@ -84,6 +101,15 @@ class TableRows(unittest.TestCase):
         self.assertEqual(rows("Artikel-Nr Beschreibung Menge Einzelpreis Gesamt\nWZG-4 Bohrer, 18 V 8 164,90 € 1.319,20 €"),
                          [("Bohrer, 18 V", "8", "164.90", "1319.20")])
         self.assertEqual(rows("Description Qty Price Total\nPaper, A4 2 € 3.00 € 6.00"), [("Paper, A4", "2", "3.00", "6.00")])
+
+    def test_a_currency_code_beside_each_amount_is_not_part_of_the_row(self):
+        want = [("Steel hooks", "6", "1250.00", "7500.00")]
+        self.assertEqual(rows("Part No. Details Price each QTY Net Amount\nWZ-4 Steel hooks USD 1,250.00 6 USD 7,500.00"), want)
+        self.assertEqual(rows("Quantity SKU Product Price each Line Total\n6 WZ-4 Steel hooks 1,250.00 USD 7,500.00 USD"), want)
+
+    def test_a_thousands_comma_misread_as_a_dot_keeps_the_cents(self):
+        self.assertEqual(rows("Description Qty Price Total\nSteel hooks 10 329.44 3.294.40"), [("Steel hooks", "10", "329.44", "3294.40")])
+        self.assertEqual(rows("Description Qty Price Total\nSteel hooks 1 1.234.567 1.234.567"), [("Steel hooks", "1", "1234567", "1234567")])
 
     def test_very_long_lines_are_read_quickly(self):
         started = time.monotonic()

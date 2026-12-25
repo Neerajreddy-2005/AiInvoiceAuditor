@@ -41,7 +41,7 @@ An AI-assisted accounts-payable system that reads invoices in several languages,
 - **Observability:** optional LangFuse tracing of every invoice run and question.
 - **Human review and audit trail:** click-to-correct figures, re-validation as a new run, and append-only history. The database roles make it impossible for the application to delete audit records.
 - **Security by default:** verified login on every data route, one least-privilege database role per service, row-level security, and untrusted files parsed in a separate process with no secrets and no network sockets.
-- **Containerized and tested:** one command starts six health-checked services, and 140 automated tests include sample files going through real parsing, OCR and the workflow.
+- **Containerized and tested:** one command starts six health-checked services, and 144 automated tests include sample files going through real parsing, OCR and the workflow.
 
 ## What's new
 
@@ -63,7 +63,7 @@ Numbers were last checked on 2026-11-18. Every claim below points to the code th
 
 | Claim | Where it's enforced | Test or proof |
 |---|---|---|
-| **140 automated tests pass** (132 agent, 5 Mock ERP, 3 demo mode) | [`backend/Agent/tests`](backend/Agent/tests), [`backend/Mock-ERP/tests`](backend/Mock-ERP/tests), [`demo.test.ts`](frontend/src/lib/demo.test.ts) | Commands below |
+| **144 automated tests pass** (136 agent, 5 Mock ERP, 3 demo mode) | [`backend/Agent/tests`](backend/Agent/tests), [`backend/Mock-ERP/tests`](backend/Mock-ERP/tests), [`demo.test.ts`](frontend/src/lib/demo.test.ts) | Commands below |
 | **Fixed rules make the recommendation, not the model** | `recommend()` in [`report.py`](backend/Agent/app/report.py), [`rules.yaml`](backend/configs/rules.yaml) | `test_every_sample_gets_its_documented_result` |
 | **An AI translation always goes to a person** | `recommend()` in [`report.py`](backend/Agent/app/report.py) | `test_a_translated_invoice_goes_to_a_person_whatever_the_model_claims` |
 | **Recovered values must be printed in the source** | `_printed_in_text()` in [`validation.py`](backend/Agent/app/validation.py) | `test_recovered_numbers_must_be_whole_printed_tokens`, `test_a_recovered_field_needs_review` |
@@ -81,17 +81,17 @@ Numbers were last checked on 2026-11-18. Every claim below points to the code th
 | **Works end to end** | [Expected sample results](#expected-results-on-the-sample-invoices) | Live checks on 2026-11-18 (below); sample invoices and a mock ERP only |
 | **No secret values leaked** | `.env` is git-ignored and passed only at runtime | Checked 2026-11-18: none of the 13 `.env` secret values appear in git history, Netlify files, Docker layers or container logs |
 
-**What this doesn't prove:** this is a prototype that hasn't been used in production. The automated tests use stand-ins for the database, ERP and Gemini, so SQL and real AI replies aren't covered by them. GitHub Actions runs the tests and the frontend build on every push ([`ci.yml`](.github/workflows/ci.yml)). Reading accuracy is [measured on two public datasets](#reading-accuracy-on-public-invoices), but there's no accuracy figure for the question answering. See [known limitations](#12-known-limitations).
+**What this doesn't prove:** this is a prototype that hasn't been used in production. The automated tests use stand-ins for the database, ERP and Gemini, so SQL and real AI replies aren't covered by them. GitHub Actions runs the tests and the frontend build on every push ([`ci.yml`](.github/workflows/ci.yml)). Reading accuracy is [measured on two public datasets](#reading-accuracy-on-public-invoices) and decisions on [synthetic invoices](#decision-accuracy-on-synthetic-invoices), but there's no accuracy figure for the question answering. See [known limitations](#12-known-limitations).
 
 ## How it was tested
 
-### Automated tests (140 pass)
+### Automated tests (144 pass)
 
 They need no database, Gemini access or network.
 
 - **Pipeline (19 tests):** the sample files go through real parsing, OCR, language detection, validation, reporting and the LangGraph workflow. Every node calls its MCP tool over an in-memory MCP connection. The database, ERP, Gemini and search index are stand-ins. These tests also pass with tracing switched on.
 - **Security and rules (89 tests):** login, API access, rate limits, file handling, prompt handling and business rules.
-- **Invoice reader (13 tests):** merged columns, any column order, and blanks instead of guesses.
+- **Invoice reader (17 tests):** merged columns, values under their labels, any column order, and blanks instead of guesses.
 - **Guardrails and keyword router (11 tests):** question screening, prompt-injection detection, card and IBAN masking, and the keyword router.
 - **Mock ERP (5 tests):** service token and data access.
 - **Demo mode (3 tests):** every recorded invoice opens, decisions stay local, and everything else is refused.
@@ -101,7 +101,7 @@ Run them from the repository root:
 ```bash
 docker build -t aiinvoiceauditor/agent:1.0 ./backend/Agent
 
-# 132 agent tests
+# 136 agent tests
 docker run --rm --network none -v "$PWD/backend/Agent/tests:/app/tests:ro" \
   -v "$PWD/backend/configs:/app/configs:ro" -v "$PWD/data/incoming:/data/incoming:ro" \
   aiinvoiceauditor/agent:1.0 python -m unittest discover -s tests
@@ -124,9 +124,28 @@ The fixed-rule reader, without the Gemini recovery step, on invoices from suppli
 | ZUGFeRD corpus: 68 mostly German PDFs, 8 unseen suppliers | 373 of 503 (74.2%), was 101 (20.1%) before tuning | 21 of 68 |
 
 - **Errors:** on FATURA, 5 vendor names were wrong and 16 fields were left blank. On ZUGFeRD, 5 amounts, 3 dates and 8 vendor names were wrong, 114 fields were left blank, and only 21 of 130 line items were read, so German layouts are still weak.
-- **Method:** the unseen part was chosen by a hash of the supplier or template and scored once, on 2026-12-25. Small label fixes for Spanish and German came after that, and it wasn't scored again. FATURA has no answers for table rows, so line items aren't measured there. A value that isn't printed on the page isn't counted.
+- **Method:** the unseen part was chosen by a hash of the supplier or template and scored once, on 2026-12-25. Small label fixes for Spanish and German came after that, as did the changes for the decision test below, and it wasn't scored again. FATURA has no answers for table rows, so line items aren't measured there. A value that isn't printed on the page isn't counted.
 - **Scripts:** [`evaluation/`](evaluation) extracts the text and the answers, then scores the reader.
 - **Data:** FATURA by Limam, Dhiaf and Kessentini ([Zenodo 10371464](https://zenodo.org/records/10371464), CC BY 4.0) and the [ZUGFeRD corpus](https://github.com/ZUGFeRD/corpus) (Apache-2.0). Neither is copied into this repository.
+
+### Decision accuracy on synthetic invoices
+
+Would an invoice with a real error be approved? 360 generated English invoices, 67 of them scans, each went through the whole workflow. 144 are correct. The other 216 each have one of 18 planted problems, such as a raised price, a hidden fee, the wrong currency or a duplicate.
+
+| | 6 layouts used for tuning (120 invoices) | 12 unseen layouts (240 invoices) |
+|---|---|---|
+| **Invoices with a problem that were approved** | **0 of 72** | **0 of 144** |
+| Problems noticed by the check meant for them | 72 of 72, was 37 before tuning | 113 of 144, was 59 |
+| Correct invoices approved | 39 of 48, was 8 | **3 of 96**, was 0 |
+| Correct invoices suggested for rejection | 1 | 4 |
+| All invoices sent to a person | 76 of 120 | 224 of 240 |
+
+- **What it means:** the system fails safe, but on a layout it doesn't know it saves little work. When it can't read a required field, it leaves it blank and a person decides. Because so few unseen invoices were approved at all, 0 of 144 says more about that caution than about the checks. The tuned layouts show what the checks do once the fields are read.
+- **Worst failures:** one unknown label, such as "Issued" or "Document No.", blanks that field on every invoice with that layout. The date was missing on 102 of the 240 unseen invoices and the number on 85. In 4 correct invoices only one table row was read, so the total looked far above the order and rejection was suggested.
+- **What changed:** the reader learned the labels seen in the tuning layouts, values printed under their labels, and currency codes inside table rows. The unseen layouts were scored once with the final reader, on 2026-12-25.
+- **Time and model use:** the median was 1.5 s for a PDF and 3.6 s for a scan on a laptop, without the time Gemini would add. The workflow asked for Gemini 1.7 times per unseen invoice.
+- **Limits:** the invoices, orders and scans are all generated, and each has at most one problem. With 0 of 144, the true rate could still be about 2% (95% confidence), and only for invoices like these. Changed bank details aren't checked. The database, ERP and Gemini are stand-ins, and Gemini finds nothing. That can't hide a wrong approval, because any value it supplies sends the invoice to a person.
+- **Reproduce it:** [`evaluation/README.md`](evaluation/README.md#decision-accuracy).
 
 ### Live end-to-end checks (2026-11-18)
 
@@ -390,7 +409,7 @@ These are the next steps, not things already done. Today the project is limited 
 | Self-hosted single Qdrant | Use managed or replicated Qdrant. |
 | LangFuse Cloud Hobby plan | Use a paid plan, or self-host it for data residency. |
 | Per-reviewer rate limits held in memory | Move them to a shared store before running several agent replicas. |
-| No accuracy figure | Measure accuracy on a labelled set of real invoices. |
+| Decisions measured only on synthetic English invoices | Measure them on a labelled set of real invoices. |
 
 ---
 

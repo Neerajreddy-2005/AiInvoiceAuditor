@@ -42,7 +42,8 @@ I = re.IGNORECASE
 # "Invoice Date: ..." must be claimed by invoice_date before invoice_number.
 FIELD_RULES = [
     ("invoice_date", re.compile(
-        r"^(?:invoice\s*date|date\s*of\s*invoice|date|fecha(?:\s+de\s+(?:la\s+)?(?:factura|emisi[oó]n))?"
+        r"^(?:(?:invoice|issue|billing)\s*date|date\s*of\s*(?:invoice|issue)|date"
+        r"|fecha(?:\s+de\s+(?:la\s+)?(?:factura|emisi[oó]n))?"
         r"|(?:rechnungs?|beleg)\s*-?\s*datum|datum)\s*[:.]?\s*(?P<v>.+)$", I)),
     ("invoice_number", re.compile(
         # [il1|] tolerates OCR confusions such as "lnvoice" / "InvoLce" / "1D"
@@ -50,18 +51,19 @@ FIELD_RULES = [
         r"|(?:rechnungs?|beleg)\s*-?\s*(?:nummer|nr)|bill\s*(?:no|number))\s*[.:#]?\s*[:#]?\s*"
         r"(?P<v>[A-Z0-9][A-Z0-9\-/_.]*)\s*$", I)),
     ("po_number", re.compile(
-        r"^(?:p\.?\s?o\.?(?:\s*(?:reference|ref|no|number|nr|#))?|purchase\s*order(?:\s*(?:no|number|ref))?"
-        r"|referencia\s*de\s*pedido|n[º°o]?\s*(?:de\s*)?pedido|pedido|bestell\s*-?\s*(?:nummer|nr|ung))"
+        r"^(?:(?:customer\s*)?p\.?\s?o\.?(?:\s*(?:reference|ref|no|number|nr|#))?|purchase\s*order(?:\s*(?:no|number|ref))?"
+        r"|your\s*order\s*(?:no|number)|referencia\s*de\s*pedido|n[º°o]?\s*(?:de\s*)?pedido|pedido|bestell\s*-?\s*(?:nummer|nr|ung))"
         r"\s*[.:#]?\s*[:#]?\s*(?P<v>[A-Z0-9][A-Z0-9\-/_]*)\s*$", I)),
     ("subtotal_amount", re.compile(
-        r"^(?:sub[\s_-]*total|zwischensumme|nettobetrag|rechnungssumme\s*ohne\s*ust\.?|base\s*imponible|net\s*amount)\s*[:]?\s*(?P<v>.+)$", I)),
+        r"^(?:sub[\s_-]*total|zwischensumme|nettobetrag|rechnungssumme\s*ohne\s*ust\.?|base\s*imponible"
+        r"|net\s*(?:amount|total)|amount\s*before\s*tax)\s*[:]?\s*(?P<v>.+)$", I)),
     ("tax", re.compile(
-        r"^(?:tax|vat|gst|iva|mwst|ust|igv|umsatzsteuer|steuerbetrag(?:\s*in\s*[A-Z]{3})?)\b\.?(?:\s*:\s*vat)?"
+        r"^(?:(?:sales\s*)?tax|vat|gst|iva|mwst|ust|igv|umsatzsteuer|steuerbetrag(?:\s*in\s*[A-Z]{3})?)\b\.?(?:\s*:\s*vat)?"
         r"\s*(?:\(?\s*(?P<rate>\d+(?:[.,]\d+)?)\s*%\s*\)?)?"
         r"\s*[:]?\s*(?P<v>.+)$", I)),
     ("total_amount", re.compile(
         r"^(?P<label>total\s*amount\s*due|amount\s*due|grand\s*total|total\s*due|invoice\s*total"
-        r"|total\s*amount|gesamtbetrag|rechnungsbetrag|gesamtsumme|bruttosumme|importe\s*total"
+        r"|total\s*amount|total\s*payable|gesamtbetrag|rechnungsbetrag|gesamtsumme|bruttosumme|importe\s*total"
         r"|total\s*a\s*pagar|balance[\s_]*due|due[\s_]*amount|zahlbetrag|total)"
         r"\s*[:]?\s*(?P<v>.+)$", I)),
 ]
@@ -76,7 +78,8 @@ TITLE_WITH_NUMBER = re.compile(
 
 # OCR joins side-by-side blocks into one line ("Buyer: Ana Ruiz Date: 26-Feb-2020"), so a line is cut before each of these.
 LABEL_START = re.compile(
-    r"\b(?:invoice\s*(?:date|number|no|[il1|]d)\b|invoice\s*#|p\.?o\.?\s*number\b|due\s*date\b|sub[\s_]*total\b"
+    r"\b(?:invoice\s*(?:date|number|no|[il1|]d)\b|invoice\s*#|(?:issue|billing)\s*date\b"
+    r"|customer\s*po\b|sales\s*tax\b|p\.?o\.?\s*number\b|due\s*date\b|sub[\s_]*total\b"
     r"|balance[\s_]*due\b|due[\s_]*amount\b|bill[\s_]*to\s*:|ship[\s_]*to\s*:|gstin\b|tax\s*:\s*vat\b"
     r"|factura\s*n(?:o|[º°]|[uú]m(?:ero)?)\b|fecha(?:\s+de\s+(?:la\s+)?(?:factura|emisi[oó]n))?\s*:|referencia\s*de\s*pedido\b"
     r"|(?:rechnungs?|beleg|bestell)\s*-?\s*(?:nummer|nr|datum)\b|datum\s*:"
@@ -84,12 +87,18 @@ LABEL_START = re.compile(
 # "Delivery Date:" or "Original Invoice No:" is a different field, not this one.
 QUALIFIED = re.compile(
     r"\b(?:due|delivery|ship\w*|order|payment|service|start|end|expiry|value|tax|print\w*|period|supply|original|related"
-    r"|previous|your|the|credit|line|net|sub|discount|group|page|of|bank|reference)[\s_.-]*$", I)
+    r"|previous|before|your|the|credit|line|net|sub|discount|group|page|of|bank|reference)[\s_.-]*$", I)
+
+# Labels in one row with their values in the row below ("Invoice # Invoice Date" over "A-17 02-Mar-2026").
+STACKED_LABEL = re.compile(
+    r"(?P<due>due\s*date)|(?P<date>(?:(?:invoice|issue|billing)\s*)?date(?:\s*of\s*(?:invoice|issue))?)"
+    r"|(?P<number>invoice\s*(?:no\b|number|id\b|#))"
+    r"|(?P<po>(?:customer\s*)?p\.?o\.?(?:\s*(?:no\b|number|#))?(?!\w)|purchase\s*order|your\s*order\s*no\b)", I)
 
 SELLER_LABEL = re.compile(r"^(?:seller|vendor|supplier|sold\s*by|verk[äa]ufer|lieferant|proveedor|vendedor)"
                           r"(?:\s*:\s*(?P<v>.*))?$", I)
-BUYER_LABEL = re.compile(r"^(?:(?:bill|ship|sold)[\s_]*to|buyer|customer|client|k[äa]ufer|cliente|kunde)\b[^:]*:?\s*(?P<v>.*)$", I)
-TITLE_WORDS = re.compile(r"\b(?:tax|commercial|proforma)\s+inv\w*|\binvoice\b|\brechnung\b|\bfactura\b", I)
+BUYER_LABEL = re.compile(r"^(?:(?:bill|ship|sold|invoice)[\s_]*to|buyer|customer(?!\s*po\b)|client|k[äa]ufer|cliente|kunde)\b[^:]*:?\s*(?P<v>.*)$", I)
+TITLE_WORDS = re.compile(r"\b(?:tax|commercial|proforma|sales)\s+inv\w*|\binvoice\b|\brechnung\b|\bfactura\b", I)
 NOT_A_VENDOR = re.compile(r"\b(?:thank|terms|bank|branch|please|contact|page|seite|payment|stylesheet|www|https?)\b|@|^\d+\s", I)
 
 GENERIC_LABEL = re.compile(r"^(?P<k>[A-Za-zÀ-ÿ][\wÀ-ÿ .()/'#-]{1,40}?)\s*:{1,2}\s*(?P<v>\S.*)$")
@@ -109,9 +118,9 @@ KV_ITEM_RULES = {
 
 HEADER_CELLS = {
     "item_code": {"item code", "code", "codigo", "artikelcode", "artikelnummer", "artikel-nr", "art.-nr",
-                  "sku", "item no", "item #", "id"},
+                  "sku", "item no", "item #", "id", "part no.", "ref"},
     "description": {"description", "descripcion", "beschreibung", "bezeichnung", "item", "articulo",
-                    "concepto", "leistung", "charge description", "item name", "items"},
+                    "concepto", "leistung", "charge description", "item name", "items", "product", "details"},
     "quantity": {"qty", "quantity", "cantidad", "cant", "menge", "anzahl"},
     "unit_price": {"unit price", "unit", "price", "precio", "precio unitario", "preis", "einzelpreis", "nettopreis",
                    "rate"},
@@ -129,6 +138,7 @@ MAX_ROW_CHARS = 500
 MAX_LINE_CHARS = 2000
 ROW_NOISE = " .,;:_|'\"`„“‚‘"
 ROW_NUMBER = re.compile(r"[$€£₹]?-?\d[\d.,]*(?:[$€£₹]|%)?")
+ROW_CURRENCY = re.compile(r"\b(?:{0})\s*(?=\d)|(?<=\d)\s*(?:{0})\b".format("|".join(sorted(CURRENCY_CODES))))
 ROW_CODE = re.compile(r"(?=\S*\d)[A-Z0-9][\w/-]*", I)
 UNIT_WORDS = {"stk", "st", "std", "kwh", "kg", "pcs", "pc", "units", "unit", "hrs", "h"}
 
@@ -160,6 +170,9 @@ def parse_number(raw: str) -> Decimal | None:
             s = s.replace(".", "").replace(",", ".")
         else:                             # 1,234.56
             s = s.replace(",", "")
+    elif re.fullmatch(r"-?\d{1,3}([.,])\d{3}(?:\1\d{3})*\1\d{2}", s):
+        # 3.294.40: two digits can't be a group of thousands, so OCR misread the other separator.
+        s = re.sub(r"[.,]", "", s[:-3]) + "." + s[-2:]
     elif "," in s:
         parts = s.split(",")
         # Only a group of three can be thousands: 86,5500 is a price with four decimals.
@@ -320,7 +333,8 @@ def _header_columns(line: str) -> list[str] | None:
 
 def _split_row(line: str) -> tuple[list[str], list[str]]:
     """Words, then the numbers that end the row ("2 Stk" counts as the number 2)."""
-    line = re.sub(r"(\d)\s+%", r"\1%", line.replace("|", " ")).rstrip(ROW_NOISE)
+    line = ROW_CURRENCY.sub("", line.replace("|", " "))
+    line = re.sub(r"(\d)\s+%", r"\1%", line).rstrip(ROW_NOISE)
     # "164,90 € 1.319,20 €" and "€ 164.90 € 1,319.20" differ only in where the row ends.
     line = re.sub(r"(\d)\s+([$€£₹])", r"\1\2", line) if line[-1:] in SYMBOLS else re.sub(r"([$€£₹])\s+(?=\d)", r"\1", line)
     words, numbers = [w for w in line.split() if w.strip(ROW_NOISE)], []
@@ -432,6 +446,24 @@ def _split_labels(line: str) -> list[str]:
     return [piece for a, b in zip([0, *cuts], [*cuts, None]) if (piece := line[a:b].strip())]
 
 
+def _unstack(lines: list[str]) -> list[str]:
+    """Puts each label of a stacked row in front of its value. Left as printed unless every value fits its label."""
+    out = list(lines)
+    for idx, line in enumerate(lines[:-1]):
+        labels = [m.lastgroup for m in STACKED_LABEL.finditer(line)]
+        if len(labels) < 2 or len(set(labels)) < len(labels) or re.search(r"\w", STACKED_LABEL.sub("", line)):
+            continue
+        shapes = [r"(.*\d)" if label in ("date", "due") else r"([A-Z0-9]\S*)" for label in labels]
+        values = re.fullmatch(" ".join(shapes), lines[idx + 1], I)
+        if not values or not all(parse_date(v) if label in ("date", "due") else re.search(r"\d", v)
+                                 for label, v in zip(labels, values.groups())):
+            continue
+        names = {"number": "Invoice Number", "date": "Invoice Date", "po": "PO Number", "due": "Due Date"}
+        out[idx] = ""
+        out[idx + 1] = "\n".join(f"{names[label]}: {v}" for label, v in zip(labels, values.groups()))
+    return [piece for line in out for piece in line.split("\n")]
+
+
 def _find_vendor(lines: list[str], consumed: set[int]) -> tuple[int, str] | None:
     """The name under a "Seller" label, else the letterhead: the first line that reads like a name, above the table."""
     for idx, line in enumerate(lines):
@@ -481,6 +513,7 @@ def _read_invoice(text: str, symbol_map: dict | None) -> dict:
     symbol_map = symbol_map or DEFAULT_SYMBOL_MAP
     # The field rules backtrack badly on long runs of spaces, so collapse them and cap each line first.
     lines = [re.sub(r"\s+", " ", ln).strip()[:MAX_LINE_CHARS] for ln in text.splitlines()]
+    lines = _unstack(lines)
     lines = [piece for ln in lines if ln and not re.fullmatch(r"[-=_*\s]+", ln) for piece in _split_labels(ln)]
 
     fields: dict = {k: None for k in ("invoice_number", "invoice_date", "vendor_name", "po_number", "currency",
