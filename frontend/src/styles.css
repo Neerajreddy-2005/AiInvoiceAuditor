@@ -94,6 +94,9 @@ kbd { font: inherit; font-size: 0.75rem; padding: 0 5px; border: 1px solid var(-
 .icon-button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 16%, transparent); }
 .icon-button.off { opacity: 0.35; }
 
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.5rem clamp(16px, 4vw, 48px); background: var(--surface); border-bottom: 1px solid var(--hairline); }
+.demo-bar p { flex: 1 1 20rem; }
+
 /* Full-bleed fields */
 .field { color: var(--on-brand); }
 .field.brand { background: var(--brand); }
@@ -234,6 +237,7 @@ a.row.cursor[data-verdict="approve"] { background: var(--approve-soft); }
 
 .figure { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; min-height: 32px; padding: 3px 6px; margin-left: -6px; background: none; border: 0; text-align: inherit; cursor: text; font-weight: 600; overflow-wrap: anywhere; transition: background 120ms; }
 .figure:hover { background: var(--brand-tint); }
+.figure:disabled { cursor: default; }
 .figure .pencil { opacity: 0; color: var(--link); transition: opacity 120ms; flex: none; }
 .figure:hover .pencil, .figure:focus-visible .pencil { opacity: 1; }
 .figure s { font-weight: 400; color: var(--muted); }
@@ -451,7 +455,7 @@ table.plain.source-details th { width: 11rem; vertical-align: top; font-size: 0.
   .topbar nav { order: 3; flex-basis: 100%; height: 40px; }
   .topbar nav a { padding: 0 10px 0 0; margin-right: 8px; }
   .who { display: none; }
-  .strip-part { min-width: 72px; padding: 8px 10px; }
+  .strip-part { min-width: max-content; padding: 8px 10px; }
   .filters .push { margin-left: 0; flex-basis: 100%; }
   .decision-note, .decision-buttons { flex-basis: 100%; }
   .queue { flex-basis: 100%; }

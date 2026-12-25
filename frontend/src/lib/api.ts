@@ -1,3 +1,4 @@
+import { demoApi, isDemo } from "./demo";
 import { supabase } from "./supabase";
 
 export class ApiError extends Error {
@@ -7,6 +8,7 @@ export class ApiError extends Error {
 }
 
 export function api<T>(path: string, body?: unknown): Promise<T> {
+  if (isDemo()) return demoApi<T>(path, body);
   return send<T>(path, {
     method: body !== undefined ? "POST" : "GET",
     headers: body !== undefined ? { "Content-Type": "application/json" } : {},
@@ -21,6 +23,7 @@ const POLL_ATTEMPTS = 300;
 
 /** For work that can outlast a hosted proxy's time limit: the API replies at once, then this checks for the result. */
 export async function slowApi<T>(path: string, body: unknown): Promise<T> {
+  if (isDemo()) return demoApi<T>(path, body);
   const { job_id } = await api<{ job_id: string }>(path, body);
   for (let attempt = 0; attempt < POLL_ATTEMPTS; attempt++) {
     await new Promise((resolve) => setTimeout(resolve, POLL_MS));

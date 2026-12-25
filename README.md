@@ -4,7 +4,7 @@
 
 An AI-assisted accounts-payable system that reads invoices in several languages, checks them against an ERP and business rules, and recommends approve, review or reject. A person always makes the final decision, and every recommendation can be traced to the evidence behind it.
 
-**Live demo: [ai-invoice-auditor.netlify.app](https://ai-invoice-auditor.netlify.app).** The backend runs from my own computer, so the site only works while I have it running, and signing in needs an approved account.
+**Live demo: [ai-invoice-auditor.netlify.app](https://ai-invoice-auditor.netlify.app).** Choose **Try the demo**: no account needed. It shows results the real system recorded for 10 made-up invoices, and your decisions stay in your browser. Uploads, corrections, re-checks and free questions need the live system, which runs from my own computer and needs an approved account.
 
 > **Status: working prototype.** It works end to end on sample invoices, a mock ERP and free-tier services. It has not been used in production. See [from prototype to full scale](#9-from-prototype-to-full-scale) for what would change.
 
@@ -39,7 +39,7 @@ An AI-assisted accounts-payable system that reads invoices in several languages,
 - **Observability:** optional LangFuse tracing of every invoice run and question.
 - **Human review and audit trail:** click-to-correct figures, re-validation as a new run, and append-only history. The database roles make it impossible for the application to delete audit records.
 - **Security by default:** verified login on every data route, one least-privilege database role per service, row-level security, and untrusted files parsed in a separate process with no secrets and no network sockets.
-- **Containerized and tested:** one command starts six health-checked services, and 137 automated tests include sample files going through real parsing, OCR and the workflow.
+- **Containerized and tested:** one command starts six health-checked services, and 140 automated tests include sample files going through real parsing, OCR and the workflow.
 
 ## What's new
 
@@ -51,7 +51,8 @@ Added 2026-11-18:
 - Responsible-AI guardrails on questions, invoice text and answers.
 - A keyword fallback router for when the router model is unavailable.
 - Per-task model settings (`llm.task_models`).
-- A fixed-address public demo over a Tailscale Funnel.
+- A no-login demo that replays recorded results, so it works while the backend is off.
+- A fixed-address public backend over a Tailscale Funnel.
 - Its own Docker Compose project name (`aiinvoiceauditor`).
 
 ## Evidence: check these claims yourself
@@ -60,7 +61,7 @@ Numbers were last checked on 2026-11-18. Every claim below points to the code th
 
 | Claim | Where it's enforced | Test or proof |
 |---|---|---|
-| **137 automated tests pass** (132 agent, 5 Mock ERP) | [`backend/Agent/tests`](backend/Agent/tests), [`backend/Mock-ERP/tests`](backend/Mock-ERP/tests) | Commands below |
+| **140 automated tests pass** (132 agent, 5 Mock ERP, 3 demo mode) | [`backend/Agent/tests`](backend/Agent/tests), [`backend/Mock-ERP/tests`](backend/Mock-ERP/tests), [`demo.test.ts`](frontend/src/lib/demo.test.ts) | Commands below |
 | **Fixed rules make the recommendation, not the model** | `recommend()` in [`report.py`](backend/Agent/app/report.py), [`rules.yaml`](backend/configs/rules.yaml) | `test_every_sample_gets_its_documented_result` |
 | **An AI translation always goes to a person** | `recommend()` in [`report.py`](backend/Agent/app/report.py) | `test_a_translated_invoice_goes_to_a_person_whatever_the_model_claims` |
 | **Recovered values must be printed in the source** | `_printed_in_text()` in [`validation.py`](backend/Agent/app/validation.py) | `test_recovered_numbers_must_be_whole_printed_tokens`, `test_a_recovered_field_needs_review` |
@@ -82,7 +83,7 @@ Numbers were last checked on 2026-11-18. Every claim below points to the code th
 
 ## How it was tested
 
-### Automated tests (137 pass)
+### Automated tests (140 pass)
 
 They need no database, Gemini access or network.
 
@@ -91,6 +92,7 @@ They need no database, Gemini access or network.
 - **Invoice reader (13 tests):** merged columns, any column order, and blanks instead of guesses.
 - **Guardrails and keyword router (11 tests):** question screening, prompt-injection detection, card and IBAN masking, and the keyword router.
 - **Mock ERP (5 tests):** service token and data access.
+- **Demo mode (3 tests):** every recorded invoice opens, decisions stay local, and everything else is refused.
 
 Run them from the repository root:
 
@@ -105,6 +107,9 @@ docker run --rm --network none -v "$PWD/backend/Agent/tests:/app/tests:ro" \
 # 5 Mock ERP tests
 docker run --rm --network none -w /mock -v "$PWD/backend/Mock-ERP/app:/mock/app:ro" \
   -v "$PWD/backend/Mock-ERP/tests:/mock/tests:ro" aiinvoiceauditor/agent:1.0 python -m unittest discover -s tests
+
+# 3 demo mode tests (Node 22.18 or newer)
+npm --prefix frontend test
 ```
 
 ### Reading accuracy on public invoices
@@ -442,6 +447,16 @@ Set these in `.env`, then `docker compose up -d` starts the tunnel. Stopping the
 
 In Tailscale, turn on MagicDNS and HTTPS certificates under DNS, and give the node the `funnel` attribute in the access policy. Login is still required on the public address.
 
+### Updating the no-login demo
+
+The demo's data is `frontend/src/demo/recording.json`. To record it again, process only the sample invoices, make no decisions on them, then run:
+
+```bash
+docker compose exec -T agent python - < data/record_demo.py > frontend/src/demo/recording.json
+```
+
+The script refuses to run if any invoice has a reviewer's decision, because that would publish their email address.
+
 ### Verifying it
 
 ```bash
@@ -528,7 +543,7 @@ Each service has `requirements.txt` (direct dependencies) and `requirements.lock
 
 ## 12. Known limitations
 
-- It uses sample invoices and a mock ERP, and the public demo runs from one computer. A real deployment would need its own hosting and security review.
+- It uses sample invoices and a mock ERP, and the live system runs from one computer. A real deployment would need its own hosting and security review.
 - The test suite uses stand-ins, so SQL and real AI replies aren't covered by automated tests.
 - The frontend loads the newest 500 invoices. Larger volumes need paging, filtering and totals in SQL.
 - Reviewer corrections feed re-checks and the repeat-billing and duplicate checks, but the invoice list, structured answers and search labels still show values as extracted.
@@ -537,7 +552,7 @@ Each service has `requirements.txt` (direct dependencies) and `requirements.lock
 - An invoice list open in another window can show an old decision until it refreshes. Stored data isn't affected.
 - Invoice text is sent to Gemini and stored on Supabase, so check both providers' data terms before using real invoices.
 - The guardrails are pattern-based, so a carefully worded injection can get past them.
-- The public demo only works while the author's computer is on.
+- The no-login demo replays recorded results. The live system behind the sign-in only works while the author's computer is on.
 - Calls to the ADK agents are traced from the agent's side (prompt and reply), without token usage.
 - With LangFuse enabled, invoice text and prompts go to LangFuse Cloud, so check its data terms before using real invoices.
 - A signed-out access token works until it expires, so keep its lifetime short.

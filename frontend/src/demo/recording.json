@@ -1,0 +1,2621 @@
+{
+ "/invoices": [
+  {
+   "invoice_id": "eabac43b-4bcd-4285-803b-5dbe013dfc5d",
+   "file_name": "INV_10_network_equipment_scan.pdf",
+   "invoice_number": "CR-88214",
+   "vendor_name": "Cedar Ridge Electronics Inc.",
+   "invoice_date": "2026-09-14",
+   "currency": "USD",
+   "total_amount": 1523.88,
+   "recommendation": "review",
+   "validation_status": "partial",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "detected_at": "2026-12-25T13:26:18.696655+00:00",
+   "processed_at": "2026-12-25T13:26:41.348590+00:00",
+   "top_reason": "Invoice number already audited from file INV_02_network_equipment.pdf (recommendation: approve)",
+   "decided": false,
+   "decision": null
+  },
+  {
+   "invoice_id": "7d14ca8c-f907-46e4-8c95-cd9dc8e544a9",
+   "file_name": "INV_09_packaging.pdf",
+   "invoice_number": "LP-7731",
+   "vendor_name": "Lakeshore Packaging Inc.",
+   "invoice_date": "2026-11-02",
+   "currency": "USD",
+   "total_amount": 1363.38,
+   "recommendation": "review",
+   "validation_status": "partial",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "detected_at": "2026-12-25T13:25:57.303120+00:00",
+   "processed_at": "2026-12-25T13:26:11.627928+00:00",
+   "top_reason": "Net 1169.80 + tax 93.58 = 1263.38, invoice total is 1363.38",
+   "decided": false,
+   "decision": null
+  },
+  {
+   "invoice_id": "13a7e06d-79fa-40e1-9dc5-1e9303bae576",
+   "file_name": "INV_08_safety_gear.pdf",
+   "invoice_number": "PSG-40277",
+   "vendor_name": "Pinecrest Safety Gear LLC",
+   "invoice_date": "2026-10-26",
+   "currency": "USD",
+   "total_amount": 2610.9,
+   "recommendation": "reject",
+   "validation_status": "failed",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "detected_at": "2026-12-25T13:25:31.577609+00:00",
+   "processed_at": "2026-12-25T13:25:50.465896+00:00",
+   "top_reason": "Line 1 (SAF-810): unit price 8.90 vs PO 4.9000 (+81.6%, tolerance ±5%, reject limit +50%)",
+   "decided": false,
+   "decision": null
+  },
+  {
+   "invoice_id": "0bbbbaf9-4847-4e75-bf28-1d092fcc790b",
+   "file_name": "INV_07_cleaning.docx",
+   "invoice_number": "NG-5520",
+   "vendor_name": "Northgate Cleaning Services Ltd",
+   "invoice_date": "2026-10-19",
+   "currency": "GBP",
+   "total_amount": 3396.0,
+   "recommendation": "review",
+   "validation_status": "partial",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "detected_at": "2026-12-25T13:25:07.185084+00:00",
+   "processed_at": "2026-12-25T13:25:24.692305+00:00",
+   "top_reason": "Line 1 (CLN-710): invoiced quantity 30, PO quantity 24",
+   "decided": false,
+   "decision": null
+  },
+  {
+   "invoice_id": "9c349e41-d355-4253-9eb7-d909a083b7b8",
+   "file_name": "INV_06_print_no_number.pdf",
+   "invoice_number": null,
+   "vendor_name": "Sahyadri Print Works",
+   "invoice_date": "2026-10-12",
+   "currency": "INR",
+   "total_amount": 115758.0,
+   "recommendation": "review",
+   "validation_status": "partial",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "detected_at": "2026-12-25T13:24:38.658656+00:00",
+   "processed_at": "2026-12-25T13:25:00.318616+00:00",
+   "top_reason": "Required field 'invoice_number' is missing from the invoice",
+   "decided": false,
+   "decision": null
+  },
+  {
+   "invoice_id": "abc9eceb-301d-41ed-8595-f929d9ba6b42",
+   "file_name": "INV_05_catering_scan.png",
+   "invoice_number": "HL-1186",
+   "vendor_name": "Harbour Lane Catering",
+   "invoice_date": "2026-10-05",
+   "currency": null,
+   "total_amount": 284.4,
+   "recommendation": "review",
+   "validation_status": "partial",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "detected_at": "2026-12-25T13:24:03.723418+00:00",
+   "processed_at": "2026-12-25T13:24:30.838876+00:00",
+   "top_reason": "Required field 'currency' is missing from the invoice",
+   "decided": false,
+   "decision": null
+  },
+  {
+   "invoice_id": "5158d9ef-a444-4bae-afc8-1515c3c0f8d1",
+   "file_name": "INV_04_werkzeuge_de.pdf",
+   "invoice_number": "BW-20931",
+   "vendor_name": "Brückner Werkzeuge GmbH",
+   "invoice_date": "2026-09-28",
+   "currency": "EUR",
+   "total_amount": 2631.33,
+   "recommendation": "review",
+   "validation_status": "partial",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "detected_at": "2026-12-25T13:23:37.961194+00:00",
+   "processed_at": "2026-12-25T13:23:57.223044+00:00",
+   "top_reason": "This invoice was translated by AI, so a person should check the translation",
+   "decided": false,
+   "decision": null
+  },
+  {
+   "invoice_id": "16547434-22f3-4416-a165-6f265d856aa8",
+   "file_name": "INV_03_papeleria_es.pdf",
+   "invoice_number": "PM-2026-0418",
+   "vendor_name": "Papelería Montalvo S.L.",
+   "invoice_date": "2026-09-21",
+   "currency": "EUR",
+   "total_amount": 1113.2,
+   "recommendation": "review",
+   "validation_status": "partial",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "detected_at": "2026-12-25T13:23:10.945958+00:00",
+   "processed_at": "2026-12-25T13:23:31.755580+00:00",
+   "top_reason": "This invoice was translated by AI, so a person should check the translation",
+   "decided": false,
+   "decision": null
+  },
+  {
+   "invoice_id": "ccd443dc-b89e-4590-b8a0-7dccb5932c56",
+   "file_name": "INV_02_network_equipment.pdf",
+   "invoice_number": "CR-88214",
+   "vendor_name": "Cedar Ridge Electronics Inc.",
+   "invoice_date": "2026-09-14",
+   "currency": "USD",
+   "total_amount": 1523.88,
+   "recommendation": "approve",
+   "validation_status": "passed",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "detected_at": "2026-12-25T13:22:46.142955+00:00",
+   "processed_at": "2026-12-25T13:23:03.955941+00:00",
+   "top_reason": "No blocking discrepancies; all checks passed",
+   "decided": false,
+   "decision": null
+  },
+  {
+   "invoice_id": "eac483ce-9e52-4329-8f9c-6f7dcfa98877",
+   "file_name": "INV_01_office_furniture.pdf",
+   "invoice_number": "TOS-3107",
+   "vendor_name": "Thornbury Office Supply Ltd",
+   "invoice_date": "2026-09-07",
+   "currency": "GBP",
+   "total_amount": 5126.4,
+   "recommendation": "review",
+   "validation_status": "partial",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "detected_at": "2026-12-25T13:22:20.007341+00:00",
+   "processed_at": "2026-12-25T13:22:38.928179+00:00",
+   "top_reason": "Line 3 (OFF-140): unit price 56 vs PO 48 (+16.7%, tolerance ±5%)",
+   "decided": false,
+   "decision": null
+  }
+ ],
+ "/invoices/eabac43b-4bcd-4285-803b-5dbe013dfc5d": {
+  "invoice": {
+   "invoice_id": "eabac43b-4bcd-4285-803b-5dbe013dfc5d",
+   "file_name": "INV_10_network_equipment_scan.pdf",
+   "file_type": "pdf",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "extraction_method": "tesseract",
+   "raw_extracted_text": "Cedar Ridge Electronics Inc.\n2210 Alpine Street, Boulder, USA\nes\nShip to: Invoice\nAlder & Finch Ltd Invoice #: CR-88214\nUnit 4, Mill Quay Date: 14 September 2026\nBristol BS1 9XX PO: PO-2402\nItem Price Quantity Amount\noe  ————\n24-port network switch $289.00 4 $1,156.00\nCat6 patch cable, blue $4.25 60 $255.00\nSubtotal: $1,411.00\nTax (8%): $112.88\nTotal Amount Due: $1,523.88\nThank you for your order.\nSynthetic sample. The companies and the transaction are invented.",
+   "translated_text": "Cedar Ridge Electronics Inc.\n2210 Alpine Street, Boulder, USA\nes\nShip to: Invoice\nAlder & Finch Ltd Invoice #: CR-88214\nUnit 4, Mill Quay Date: 14 September 2026\nBristol BS1 9XX PO: PO-2402\nItem Price Quantity Amount\noe  ————\n24-port network switch $289.00 4 $1,156.00\nCat6 patch cable, blue $4.25 60 $255.00\nSubtotal: $1,411.00\nTax (8%): $112.88\nTotal Amount Due: $1,523.88\nThank you for your order.\nSynthetic sample. The companies and the transaction are invented.",
+   "source_language": "en",
+   "translation_confidence": 1.0,
+   "invoice_number": "CR-88214",
+   "vendor_name": "Cedar Ridge Electronics Inc.",
+   "po_number": "PO-2402",
+   "invoice_date": "2026-09-14",
+   "currency": "USD",
+   "subtotal_amount": 1411.0,
+   "tax_rate_pct": 8.0,
+   "tax_amount": 112.88,
+   "total_amount": 1523.88,
+   "validation_status": "partial",
+   "recommendation": "review",
+   "detected_at": "2026-12-25T13:26:18.696655+00:00",
+   "processed_at": "2026-12-25T13:26:41.348590+00:00"
+  },
+  "line_items": [
+   {
+    "line_number": 1,
+    "item_code": null,
+    "description": "24-port network switch",
+    "quantity": 4.0,
+    "unit_price": 289.0,
+    "line_total": 1156.0
+   },
+   {
+    "line_number": 2,
+    "item_code": null,
+    "description": "Cat6 patch cable, blue",
+    "quantity": 60.0,
+    "unit_price": 4.25,
+    "line_total": 255.0
+   }
+  ],
+  "runs": [
+   {
+    "run_id": 32,
+    "run_number": 1,
+    "trigger": "initial",
+    "triggered_by": "system",
+    "recommendation": "review",
+    "validation_status": "partial",
+    "summary": "The recommendation for invoice number CR-88214 from Cedar Ridge Electronics Inc. is to review the submission. The main reasons for this recommendation are that the invoice number was already audited from file INV_02_network_equipment.pdf and that purchase order PO-2402 was already billed by that same file, raising a risk of duplicate billing. The most important discrepancies involve the medium-severity finding that invoice number CR-88214 was already audited and purchase order PO-2402 was already invoiced. Additionally, there are low-severity missing data issues for the item code on line 1 and the item code on line 2, which are currently blank on the invoice.",
+    "recommendation_reasons": [
+     "Invoice number already audited from file INV_02_network_equipment.pdf (recommendation: approve)",
+     "Purchase order PO-2402 was already invoiced by INV_02_network_equipment.pdf: check this isn't billed twice"
+    ],
+    "started_at": "2026-12-25T13:26:33.968660+00:00",
+    "completed_at": "2026-12-25T13:26:41.348590+00:00"
+   }
+  ],
+  "latest_run_id": 32,
+  "discrepancies": [
+   {
+    "id": 58,
+    "severity": "medium",
+    "field_name": "invoice_number",
+    "line_number": null,
+    "invoice_value": "CR-88214",
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Invoice number already audited from file INV_02_network_equipment.pdf (recommendation: approve)",
+    "action": "manual_review"
+   },
+   {
+    "id": 59,
+    "severity": "medium",
+    "field_name": "po_number",
+    "line_number": null,
+    "invoice_value": "PO-2402",
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Purchase order PO-2402 was already invoiced by INV_02_network_equipment.pdf: check this isn't billed twice",
+    "action": "manual_review"
+   },
+   {
+    "id": 56,
+    "severity": "low",
+    "field_name": "item_code",
+    "line_number": 1,
+    "invoice_value": null,
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Line 1: required field 'item_code' is missing (will be matched to the PO by description)",
+    "action": "info"
+   },
+   {
+    "id": 57,
+    "severity": "low",
+    "field_name": "item_code",
+    "line_number": 2,
+    "invoice_value": null,
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Line 2: required field 'item_code' is missing (will be matched to the PO by description)",
+    "action": "info"
+   }
+  ],
+  "feedback": []
+ },
+ "/invoices/7d14ca8c-f907-46e4-8c95-cd9dc8e544a9": {
+  "invoice": {
+   "invoice_id": "7d14ca8c-f907-46e4-8c95-cd9dc8e544a9",
+   "file_name": "INV_09_packaging.pdf",
+   "file_type": "pdf",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "extraction_method": "pdfplumber",
+   "raw_extracted_text": "Lakeshore Packaging Inc.\n1405 Shoreline Drive, Duluth, USA\nBill to: Invoice\nAlder & Finch Ltd Invoice No: LP-7731\nUnit 4, Mill Quay Invoice Date: 2 November 2026\nBristol BS1 9XX PO Number: PO-2409\nItem Code Description Qty Unit Price Total\nPKG-910 Double-wall carton, medium 500 $1.85 $925.00\nPKG-925 Kraft paper tape, roll 72 $3.40 $244.80\nSubtotal: $1,169.80\nTax (8%): $93.58\nTotal: $1,363.38\nPlease quote the invoice number when paying.\nSynthetic sample. The companies and the transaction are invented.",
+   "translated_text": "Lakeshore Packaging Inc.\n1405 Shoreline Drive, Duluth, USA\nBill to: Invoice\nAlder & Finch Ltd Invoice No: LP-7731\nUnit 4, Mill Quay Invoice Date: 2 November 2026\nBristol BS1 9XX PO Number: PO-2409\nItem Code Description Qty Unit Price Total\nPKG-910 Double-wall carton, medium 500 $1.85 $925.00\nPKG-925 Kraft paper tape, roll 72 $3.40 $244.80\nSubtotal: $1,169.80\nTax (8%): $93.58\nTotal: $1,363.38\nPlease quote the invoice number when paying.\nSynthetic sample. The companies and the transaction are invented.",
+   "source_language": "en",
+   "translation_confidence": 1.0,
+   "invoice_number": "LP-7731",
+   "vendor_name": "Lakeshore Packaging Inc.",
+   "po_number": "PO-2409",
+   "invoice_date": "2026-11-02",
+   "currency": "USD",
+   "subtotal_amount": 1169.8,
+   "tax_rate_pct": 8.0,
+   "tax_amount": 93.58,
+   "total_amount": 1363.38,
+   "validation_status": "partial",
+   "recommendation": "review",
+   "detected_at": "2026-12-25T13:25:57.303120+00:00",
+   "processed_at": "2026-12-25T13:26:11.627928+00:00"
+  },
+  "line_items": [
+   {
+    "line_number": 1,
+    "item_code": "PKG-910",
+    "description": "Double-wall carton, medium",
+    "quantity": 500.0,
+    "unit_price": 1.85,
+    "line_total": 925.0
+   },
+   {
+    "line_number": 2,
+    "item_code": "PKG-925",
+    "description": "Kraft paper tape, roll",
+    "quantity": 72.0,
+    "unit_price": 3.4,
+    "line_total": 244.8
+   }
+  ],
+  "runs": [
+   {
+    "run_id": 31,
+    "run_number": 1,
+    "trigger": "initial",
+    "triggered_by": "system",
+    "recommendation": "review",
+    "validation_status": "partial",
+    "summary": "I recommend a review of invoice LP-7731 from Lakeshore Packaging Inc. before payment. The main reasons for this recommendation are that the subtotal and tax add up to an expected total of 1263.38 USD while the actual invoice total is stated as 1363.38 USD, and this total amount also exceeds the 1326.55 USD allowed by the purchase order including price tolerance and tax.",
+    "recommendation_reasons": [
+     "Net 1169.80 + tax 93.58 = 1263.38, invoice total is 1363.38",
+     "Total 1363.38 is above the 1326.55 the PO allows, including price tolerance and tax"
+    ],
+    "started_at": "2026-12-25T13:26:05.366766+00:00",
+    "completed_at": "2026-12-25T13:26:11.627928+00:00"
+   }
+  ],
+  "latest_run_id": 31,
+  "discrepancies": [
+   {
+    "id": 54,
+    "severity": "medium",
+    "field_name": "total_amount",
+    "line_number": null,
+    "invoice_value": "1363.38",
+    "erp_value": null,
+    "expected_value": "1263.38",
+    "deviation_pct": 7.9153,
+    "message": "Net 1169.80 + tax 93.58 = 1263.38, invoice total is 1363.38",
+    "action": "manual_review"
+   },
+   {
+    "id": 55,
+    "severity": "medium",
+    "field_name": "total_amount",
+    "line_number": null,
+    "invoice_value": "1363.38",
+    "erp_value": null,
+    "expected_value": "1326.55",
+    "deviation_pct": null,
+    "message": "Total 1363.38 is above the 1326.55 the PO allows, including price tolerance and tax",
+    "action": "manual_review"
+   }
+  ],
+  "feedback": []
+ },
+ "/invoices/13a7e06d-79fa-40e1-9dc5-1e9303bae576": {
+  "invoice": {
+   "invoice_id": "13a7e06d-79fa-40e1-9dc5-1e9303bae576",
+   "file_name": "INV_08_safety_gear.pdf",
+   "file_type": "pdf",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "extraction_method": "pdfplumber",
+   "raw_extracted_text": "Pinecrest Safety Gear LLC\n760 Mill Road, Dayton, USA\nBill to: Invoice\nAlder & Finch Ltd Invoice No: PSG-40277\nUnit 4, Mill Quay Invoice Date: 26 October 2026\nBristol BS1 9XX PO Number: PO-2408\nItem Code Description Qty Unit Price Total\nSAF-810 Cut-resistant gloves, pair 200 $8.90 $1,780.00\nSAF-825 Safety goggles 50 $12.75 $637.50\nSubtotal: $2,417.50\nTax (8%): $193.40\nTotal: $2,610.90\nNet 30.\nSynthetic sample. The companies and the transaction are invented.",
+   "translated_text": "Pinecrest Safety Gear LLC\n760 Mill Road, Dayton, USA\nBill to: Invoice\nAlder & Finch Ltd Invoice No: PSG-40277\nUnit 4, Mill Quay Invoice Date: 26 October 2026\nBristol BS1 9XX PO Number: PO-2408\nItem Code Description Qty Unit Price Total\nSAF-810 Cut-resistant gloves, pair 200 $8.90 $1,780.00\nSAF-825 Safety goggles 50 $12.75 $637.50\nSubtotal: $2,417.50\nTax (8%): $193.40\nTotal: $2,610.90\nNet 30.\nSynthetic sample. The companies and the transaction are invented.",
+   "source_language": "en",
+   "translation_confidence": 1.0,
+   "invoice_number": "PSG-40277",
+   "vendor_name": "Pinecrest Safety Gear LLC",
+   "po_number": "PO-2408",
+   "invoice_date": "2026-10-26",
+   "currency": "USD",
+   "subtotal_amount": 2417.5,
+   "tax_rate_pct": 8.0,
+   "tax_amount": 193.4,
+   "total_amount": 2610.9,
+   "validation_status": "failed",
+   "recommendation": "reject",
+   "detected_at": "2026-12-25T13:25:31.577609+00:00",
+   "processed_at": "2026-12-25T13:25:50.465896+00:00"
+  },
+  "line_items": [
+   {
+    "line_number": 1,
+    "item_code": "SAF-810",
+    "description": "Cut-resistant gloves, pair",
+    "quantity": 200.0,
+    "unit_price": 8.9,
+    "line_total": 1780.0
+   },
+   {
+    "line_number": 2,
+    "item_code": "SAF-825",
+    "description": "Safety goggles",
+    "quantity": 50.0,
+    "unit_price": 12.75,
+    "line_total": 637.5
+   }
+  ],
+  "runs": [
+   {
+    "run_id": 30,
+    "run_number": 1,
+    "trigger": "initial",
+    "triggered_by": "system",
+    "recommendation": "reject",
+    "validation_status": "failed",
+    "summary": "I recommend rejecting invoice PSG-40277 from Pinecrest Safety Gear LLC because it exceeds the allowed purchase order tolerances and limits. The most critical issue is on the item code on line 1, where the invoiced unit price of 8.90 significantly exceeds the purchase order value of 4.9000 by 81.6 percent, breaching the rejection limit of plus 50 percent. This pricing discrepancy drives the subtotal up to 2417.50 compared to the allowed 1698.38, and raises the total amount to 2610.90 against the expected 1834.24.",
+    "recommendation_reasons": [
+     "Line 1 (SAF-810): unit price 8.90 vs PO 4.9000 (+81.6%, tolerance ±5%, reject limit +50%)"
+    ],
+    "started_at": "2026-12-25T13:25:38.957277+00:00",
+    "completed_at": "2026-12-25T13:25:50.465896+00:00"
+   }
+  ],
+  "latest_run_id": 30,
+  "discrepancies": [
+   {
+    "id": 51,
+    "severity": "high",
+    "field_name": "unit_price",
+    "line_number": 1,
+    "invoice_value": "8.90",
+    "erp_value": "4.9000",
+    "expected_value": null,
+    "deviation_pct": 81.6327,
+    "message": "Line 1 (SAF-810): unit price 8.90 vs PO 4.9000 (+81.6%, tolerance ±5%, reject limit +50%)",
+    "action": "reject"
+   },
+   {
+    "id": 52,
+    "severity": "medium",
+    "field_name": "subtotal_amount",
+    "line_number": null,
+    "invoice_value": "2417.50",
+    "erp_value": null,
+    "expected_value": "1698.38",
+    "deviation_pct": null,
+    "message": "Subtotal 2417.50 is above the 1698.38 the PO allows, including price tolerance",
+    "action": "manual_review"
+   },
+   {
+    "id": 53,
+    "severity": "medium",
+    "field_name": "total_amount",
+    "line_number": null,
+    "invoice_value": "2610.90",
+    "erp_value": null,
+    "expected_value": "1834.24",
+    "deviation_pct": null,
+    "message": "Total 2610.90 is above the 1834.24 the PO allows, including price tolerance and tax",
+    "action": "manual_review"
+   }
+  ],
+  "feedback": []
+ },
+ "/invoices/0bbbbaf9-4847-4e75-bf28-1d092fcc790b": {
+  "invoice": {
+   "invoice_id": "0bbbbaf9-4847-4e75-bf28-1d092fcc790b",
+   "file_name": "INV_07_cleaning.docx",
+   "file_type": "docx",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "extraction_method": "docx",
+   "raw_extracted_text": "Northgate Cleaning Services Ltd\n9 Station Parade, Bath, UK\n\nInvoice No: NG-5520\nInvoice Date: 19 October 2026\nPO Number: PO-2407\n\nSubtotal: £2,830.00\nVAT (20%): £566.00\nTotal: £3,396.00\n\nSynthetic sample. The companies and the transaction are invented.\n\nItem Code | Description | Qty | Unit Price | Total\nCLN-710 | Office cleaning visit | 30 | £85.00 | £2,550.00\nCLN-725 | Window cleaning | 2 | £140.00 | £280.00",
+   "translated_text": "Northgate Cleaning Services Ltd\n9 Station Parade, Bath, UK\n\nInvoice No: NG-5520\nInvoice Date: 19 October 2026\nPO Number: PO-2407\n\nSubtotal: £2,830.00\nVAT (20%): £566.00\nTotal: £3,396.00\n\nSynthetic sample. The companies and the transaction are invented.\n\nItem Code | Description | Qty | Unit Price | Total\nCLN-710 | Office cleaning visit | 30 | £85.00 | £2,550.00\nCLN-725 | Window cleaning | 2 | £140.00 | £280.00",
+   "source_language": "en",
+   "translation_confidence": 1.0,
+   "invoice_number": "NG-5520",
+   "vendor_name": "Northgate Cleaning Services Ltd",
+   "po_number": "PO-2407",
+   "invoice_date": "2026-10-19",
+   "currency": "GBP",
+   "subtotal_amount": 2830.0,
+   "tax_rate_pct": 20.0,
+   "tax_amount": 566.0,
+   "total_amount": 3396.0,
+   "validation_status": "partial",
+   "recommendation": "review",
+   "detected_at": "2026-12-25T13:25:07.185084+00:00",
+   "processed_at": "2026-12-25T13:25:24.692305+00:00"
+  },
+  "line_items": [
+   {
+    "line_number": 1,
+    "item_code": "CLN-710",
+    "description": "Office cleaning visit",
+    "quantity": 30.0,
+    "unit_price": 85.0,
+    "line_total": 2550.0
+   },
+   {
+    "line_number": 2,
+    "item_code": "CLN-725",
+    "description": "Window cleaning",
+    "quantity": 2.0,
+    "unit_price": 140.0,
+    "line_total": 280.0
+   }
+  ],
+  "runs": [
+   {
+    "run_id": 29,
+    "run_number": 1,
+    "trigger": "initial",
+    "triggered_by": "system",
+    "recommendation": "review",
+    "validation_status": "partial",
+    "summary": "Based on the accounts-payable validation for invoice NG-5520 from Northgate Cleaning Services Ltd, my recommendation is to review the invoice before payment. The main reasons for this recommendation are medium-severity discrepancies involving quantity and pricing limits. Specifically, the quantity for the item code on line 1 is 30 on the invoice compared to 24 on the purchase order. Additionally, the invoice subtotal of 2830.00 exceeds the permitted 2436.00, and the total amount of 3396.00 exceeds the maximum allowed 2923.20.",
+    "recommendation_reasons": [
+     "Line 1 (CLN-710): invoiced quantity 30, PO quantity 24",
+     "Subtotal 2830 is above the 2436.00 the PO allows, including price tolerance",
+     "Total 3396 is above the 2923.20 the PO allows, including price tolerance and tax"
+    ],
+    "started_at": "2026-12-25T13:25:16.011011+00:00",
+    "completed_at": "2026-12-25T13:25:24.692305+00:00"
+   }
+  ],
+  "latest_run_id": 29,
+  "discrepancies": [
+   {
+    "id": 49,
+    "severity": "medium",
+    "field_name": "subtotal_amount",
+    "line_number": null,
+    "invoice_value": "2830",
+    "erp_value": null,
+    "expected_value": "2436",
+    "deviation_pct": null,
+    "message": "Subtotal 2830 is above the 2436.00 the PO allows, including price tolerance",
+    "action": "manual_review"
+   },
+   {
+    "id": 50,
+    "severity": "medium",
+    "field_name": "total_amount",
+    "line_number": null,
+    "invoice_value": "3396",
+    "erp_value": null,
+    "expected_value": "2923.20",
+    "deviation_pct": null,
+    "message": "Total 3396 is above the 2923.20 the PO allows, including price tolerance and tax",
+    "action": "manual_review"
+   },
+   {
+    "id": 48,
+    "severity": "medium",
+    "field_name": "quantity",
+    "line_number": 1,
+    "invoice_value": "30",
+    "erp_value": "24",
+    "expected_value": null,
+    "deviation_pct": 25.0,
+    "message": "Line 1 (CLN-710): invoiced quantity 30, PO quantity 24",
+    "action": "manual_review"
+   }
+  ],
+  "feedback": []
+ },
+ "/invoices/9c349e41-d355-4253-9eb7-d909a083b7b8": {
+  "invoice": {
+   "invoice_id": "9c349e41-d355-4253-9eb7-d909a083b7b8",
+   "file_name": "INV_06_print_no_number.pdf",
+   "file_type": "pdf",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "extraction_method": "pdfplumber",
+   "raw_extracted_text": "Sahyadri Print Works\n41 Baner Road, Pune, India\nBill to: Tax Invoice\nAlder & Finch Ltd Invoice Date: 12 October 2026\nUnit 4, Mill Quay PO Number: PO-2406\nBristol BS1 9XX\nItem Code Description Qty Unit Price Total\nPRT-610 Product brochure, 16 pages 2000 ₹42.00 ₹84,000.00\nPRT-625 Roll-up banner 6 ₹2,350.00 ₹14,100.00\nSubtotal: ₹98,100.00\nGST (18%): ₹17,658.00\nTotal: ₹115,758.00\nGoods once sold can be exchanged within 7 days.\nSynthetic sample. The companies and the transaction are invented.",
+   "translated_text": "Sahyadri Print Works\n41 Baner Road, Pune, India\nBill to: Tax Invoice\nAlder & Finch Ltd Invoice Date: 12 October 2026\nUnit 4, Mill Quay PO Number: PO-2406\nBristol BS1 9XX\nItem Code Description Qty Unit Price Total\nPRT-610 Product brochure, 16 pages 2000 ₹42.00 ₹84,000.00\nPRT-625 Roll-up banner 6 ₹2,350.00 ₹14,100.00\nSubtotal: ₹98,100.00\nGST (18%): ₹17,658.00\nTotal: ₹115,758.00\nGoods once sold can be exchanged within 7 days.\nSynthetic sample. The companies and the transaction are invented.",
+   "source_language": "en",
+   "translation_confidence": 1.0,
+   "invoice_number": null,
+   "vendor_name": "Sahyadri Print Works",
+   "po_number": "PO-2406",
+   "invoice_date": "2026-10-12",
+   "currency": "INR",
+   "subtotal_amount": 98100.0,
+   "tax_rate_pct": 18.0,
+   "tax_amount": 17658.0,
+   "total_amount": 115758.0,
+   "validation_status": "partial",
+   "recommendation": "review",
+   "detected_at": "2026-12-25T13:24:38.658656+00:00",
+   "processed_at": "2026-12-25T13:25:00.318616+00:00"
+  },
+  "line_items": [
+   {
+    "line_number": 1,
+    "item_code": "PRT-610",
+    "description": "Product brochure, 16 pages",
+    "quantity": 2000.0,
+    "unit_price": 42.0,
+    "line_total": 84000.0
+   },
+   {
+    "line_number": 2,
+    "item_code": "PRT-625",
+    "description": "Roll-up banner",
+    "quantity": 6.0,
+    "unit_price": 2350.0,
+    "line_total": 14100.0
+   }
+  ],
+  "runs": [
+   {
+    "run_id": 28,
+    "run_number": 1,
+    "trigger": "initial",
+    "triggered_by": "system",
+    "recommendation": "review",
+    "validation_status": "partial",
+    "summary": "I recommend a review of the invoice from Sahyadri Print Works dated October 12, 2026, under purchase order PO-2406. The main reason for this recommendation is that the required invoice number is missing from the document. There are no other high or low severity discrepancies noted in the validation data.",
+    "recommendation_reasons": [
+     "Required field 'invoice_number' is missing from the invoice"
+    ],
+    "started_at": "2026-12-25T13:24:50.831603+00:00",
+    "completed_at": "2026-12-25T13:25:00.318616+00:00"
+   }
+  ],
+  "latest_run_id": 28,
+  "discrepancies": [
+   {
+    "id": 47,
+    "severity": "medium",
+    "field_name": "invoice_number",
+    "line_number": null,
+    "invoice_value": null,
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Required field 'invoice_number' is missing from the invoice",
+    "action": "manual_review"
+   }
+  ],
+  "feedback": []
+ },
+ "/invoices/abc9eceb-301d-41ed-8595-f929d9ba6b42": {
+  "invoice": {
+   "invoice_id": "abc9eceb-301d-41ed-8595-f929d9ba6b42",
+   "file_name": "INV_05_catering_scan.png",
+   "file_type": "image",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "extraction_method": "tesseract",
+   "raw_extracted_text": ".\nHarbour Lane Catering\n5 Harbour Lane, Bristol, UK\nUNI ee o\nBill to: Invoice\nAlder & Finch Ltd Invoice No: HL-1186\nUnit 4, Mill Quay Date: 05-Oct-2026\nBristol BS1 9XX PO: PO-2405\nDescription Qty Price Total\na 0 2 2 2 2 gg |\nWorking lunch platter 14 11.50 161.00\nCoffee and tea service 2 38.00 76.00\nSubtotal 237.00\nTax 47.40\nTotal 284.40\nSynthetic sample. The companies and the transaction are invented.",
+   "translated_text": ".\nHarbour Lane Catering\n5 Harbour Lane, Bristol, UK\nUNI ee o\nBill to: Invoice\nAlder & Finch Ltd Invoice No: HL-1186\nUnit 4, Mill Quay Date: 05-Oct-2026\nBristol BS1 9XX PO: PO-2405\nDescription Qty Price Total\na 0 2 2 2 2 gg |\nWorking lunch platter 14 11.50 161.00\nCoffee and tea service 2 38.00 76.00\nSubtotal 237.00\nTax 47.40\nTotal 284.40\nSynthetic sample. The companies and the transaction are invented.",
+   "source_language": "en",
+   "translation_confidence": 1.0,
+   "invoice_number": "HL-1186",
+   "vendor_name": "Harbour Lane Catering",
+   "po_number": "PO-2405",
+   "invoice_date": "2026-10-05",
+   "currency": null,
+   "subtotal_amount": 237.0,
+   "tax_rate_pct": null,
+   "tax_amount": 47.4,
+   "total_amount": 284.4,
+   "validation_status": "partial",
+   "recommendation": "review",
+   "detected_at": "2026-12-25T13:24:03.723418+00:00",
+   "processed_at": "2026-12-25T13:24:30.838876+00:00"
+  },
+  "line_items": [
+   {
+    "line_number": 1,
+    "item_code": null,
+    "description": "Working lunch platter",
+    "quantity": 14.0,
+    "unit_price": 11.5,
+    "line_total": 161.0
+   },
+   {
+    "line_number": 2,
+    "item_code": null,
+    "description": "Coffee and tea service",
+    "quantity": 2.0,
+    "unit_price": 38.0,
+    "line_total": 76.0
+   }
+  ],
+  "runs": [
+   {
+    "run_id": 27,
+    "run_number": 1,
+    "trigger": "initial",
+    "triggered_by": "system",
+    "recommendation": "review",
+    "validation_status": "partial",
+    "summary": "I recommend that invoice HL-1186 from Harbour Lane Catering be sent for manual review before payment. The main reasons for this recommendation are that the currency is missing from the invoice, the tax is stated without a rate so it cannot be verified, and the total amount exceeds the allowed purchase order limit. Specifically, the invoice total is 284.40 against an expected amount of 248.85. Additionally, the item codes on line 1 and line 2 are missing.",
+    "recommendation_reasons": [
+     "Required field 'currency' is missing from the invoice",
+     "Tax is stated without a rate, so it cannot be verified",
+     "Total 284.40 is above the 248.85 the PO allows, including price tolerance and tax"
+    ],
+    "started_at": "2026-12-25T13:24:24.908950+00:00",
+    "completed_at": "2026-12-25T13:24:30.838876+00:00"
+   }
+  ],
+  "latest_run_id": 27,
+  "discrepancies": [
+   {
+    "id": 41,
+    "severity": "medium",
+    "field_name": "currency",
+    "line_number": null,
+    "invoice_value": null,
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Required field 'currency' is missing from the invoice",
+    "action": "manual_review"
+   },
+   {
+    "id": 44,
+    "severity": "medium",
+    "field_name": "tax_amount",
+    "line_number": null,
+    "invoice_value": "47.40",
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Tax is stated without a rate, so it cannot be verified",
+    "action": "manual_review"
+   },
+   {
+    "id": 46,
+    "severity": "medium",
+    "field_name": "total_amount",
+    "line_number": null,
+    "invoice_value": "284.40",
+    "erp_value": null,
+    "expected_value": "248.85",
+    "deviation_pct": null,
+    "message": "Total 284.40 is above the 248.85 the PO allows, including price tolerance and tax",
+    "action": "manual_review"
+   },
+   {
+    "id": 45,
+    "severity": "low",
+    "field_name": "currency",
+    "line_number": null,
+    "invoice_value": null,
+    "erp_value": "GBP",
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Currency is not printed on the invoice; the PO is in GBP",
+    "action": "info"
+   },
+   {
+    "id": 42,
+    "severity": "low",
+    "field_name": "item_code",
+    "line_number": 1,
+    "invoice_value": null,
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Line 1: required field 'item_code' is missing (will be matched to the PO by description)",
+    "action": "info"
+   },
+   {
+    "id": 43,
+    "severity": "low",
+    "field_name": "item_code",
+    "line_number": 2,
+    "invoice_value": null,
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Line 2: required field 'item_code' is missing (will be matched to the PO by description)",
+    "action": "info"
+   }
+  ],
+  "feedback": []
+ },
+ "/invoices/5158d9ef-a444-4bae-afc8-1515c3c0f8d1": {
+  "invoice": {
+   "invoice_id": "5158d9ef-a444-4bae-afc8-1515c3c0f8d1",
+   "file_name": "INV_04_werkzeuge_de.pdf",
+   "file_type": "pdf",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "extraction_method": "pdfplumber",
+   "raw_extracted_text": "Brückner Werkzeuge GmbH\nLindenhof 12, Kassel, Deutschland\nKunde: Rechnung\nAlder & Finch Ltd Rechnungsnummer: BW-20931\nUnit 4, Mill Quay Rechnungsdatum: 28.09.2026\nBristol BS1 9XX Bestellnummer: PO-2404\nArtikel-Nr Beschreibung Menge Einzelpreis Gesamt\nWZG-410 Akku-Bohrschrauber 18 V 8 164,90 € 1.319,20 €\nWZG-425 Bohrersatz 19-teilig 8 39,50 € 316,00 €\nWZG-430 Werkzeugkoffer 8 72,00 € 576,00 €\nZwischensumme: 2.211,20 €\nMwSt (19%): 420,13 €\nGesamtbetrag: 2.631,33 €\nZahlbar innerhalb von 14 Tagen.\nSynthetisches Muster. Firmen und Vorgang sind erfunden.",
+   "translated_text": "Brückner Werkzeuge GmbH\nLindenhof 12, Kassel, Deutschland\nCustomer: Invoice\nAlder & Finch Ltd Invoice number: BW-20931\nUnit 4, Mill Quay Invoice date: 28.09.2026\nBristol BS1 9XX Purchase order number: PO-2404\nItem-No Description Quantity Unit price Total\nWZG-410 Akku-Bohrschrauber 18 V 8 164,90 € 1.319,20 €\nWZG-425 Bohrersatz 19-teilig 8 39,50 € 316,00 €\nWZG-430 Werkzeugkoffer 8 72,00 € 576,00 €\nSubtotal: 2.211,20 €\nVAT (19%): 420,13 €\nTotal amount: 2.631,33 €\nPayable within 14 days.\nSynthetic sample. Companies and transaction are fictional.",
+   "source_language": "de",
+   "translation_confidence": 0.99,
+   "invoice_number": "BW-20931",
+   "vendor_name": "Brückner Werkzeuge GmbH",
+   "po_number": "PO-2404",
+   "invoice_date": "2026-09-28",
+   "currency": "EUR",
+   "subtotal_amount": 2211.2,
+   "tax_rate_pct": 19.0,
+   "tax_amount": 420.13,
+   "total_amount": 2631.33,
+   "validation_status": "partial",
+   "recommendation": "review",
+   "detected_at": "2026-12-25T13:23:37.961194+00:00",
+   "processed_at": "2026-12-25T13:23:57.223044+00:00"
+  },
+  "line_items": [
+   {
+    "line_number": 1,
+    "item_code": "WZG-410",
+    "description": "Akku-Bohrschrauber 18 V",
+    "quantity": 8.0,
+    "unit_price": 164.9,
+    "line_total": 1319.2
+   },
+   {
+    "line_number": 2,
+    "item_code": "WZG-425",
+    "description": "Bohrersatz 19-teilig",
+    "quantity": 8.0,
+    "unit_price": 39.5,
+    "line_total": 316.0
+   },
+   {
+    "line_number": 3,
+    "item_code": "WZG-430",
+    "description": "Werkzeugkoffer",
+    "quantity": 8.0,
+    "unit_price": 72.0,
+    "line_total": 576.0
+   }
+  ],
+  "runs": [
+   {
+    "run_id": 26,
+    "run_number": 1,
+    "trigger": "initial",
+    "triggered_by": "system",
+    "recommendation": "review",
+    "validation_status": "partial",
+    "summary": "I recommend a review of invoice BW-20931 from Brückner Werkzeuge GmbH dated September 28, 2026, with a total amount of EUR 2,631.33. The recommendation is due to the invoice being translated by AI, which requires a person to check the translation. There are no discrepancies or missing fields noted in the validation data.",
+    "recommendation_reasons": [
+     "This invoice was translated by AI, so a person should check the translation"
+    ],
+    "started_at": "2026-12-25T13:23:50.925140+00:00",
+    "completed_at": "2026-12-25T13:23:57.223044+00:00"
+   }
+  ],
+  "latest_run_id": 26,
+  "discrepancies": [],
+  "feedback": []
+ },
+ "/invoices/16547434-22f3-4416-a165-6f265d856aa8": {
+  "invoice": {
+   "invoice_id": "16547434-22f3-4416-a165-6f265d856aa8",
+   "file_name": "INV_03_papeleria_es.pdf",
+   "file_type": "pdf",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "extraction_method": "pdfplumber",
+   "raw_extracted_text": "Papelería Montalvo S.L.\nCalle de la Aurora 27, Zaragoza, España\nCliente: Factura\nAlder & Finch Ltd Factura No: PM-2026-0418\nUnit 4, Mill Quay Fecha: 21 de septiembre de 2026\nBristol BS1 9XX Referencia de pedido: PO-2403\nCódigo Descripción Cantidad Precio Total\nPAP-310 Papel A4 reciclado, caja 40 €18.50 €740.00\nPAP-325 Carpetas de archivo 150 €1.20 €180.00\nSubtotal: €920.00\nIVA (21%): €193.20\nTotal: €1,113.20\nPago por transferencia a 30 días.\nMuestra sintética. Las empresas y la operación son inventadas.",
+   "translated_text": "Papelería Montalvo S.L.\nCalle de la Aurora 27, Zaragoza, España\nClient: Invoice\nAlder & Finch Ltd Invoice No: PM-2026-0418\nUnit 4, Mill Quay Date: 21 de septiembre de 2026\nBristol BS1 9XX Order reference: PO-2403\nCode Description Quantity Price Total\nPAP-310 Papel A4 reciclado, caja 40 €18.50 €740.00\nPAP-325 Carpetas de archivo 150 €1.20 €180.00\nSubtotal: €920.00\nIVA (21%): €193.20\nTotal: €1,113.20\nPayment by bank transfer within 30 days.\nMuestra sintética. Las empresas y la operación son inventadas.",
+   "source_language": "es",
+   "translation_confidence": 0.98,
+   "invoice_number": "PM-2026-0418",
+   "vendor_name": "Papelería Montalvo S.L.",
+   "po_number": "PO-2403",
+   "invoice_date": "2026-09-21",
+   "currency": "EUR",
+   "subtotal_amount": 920.0,
+   "tax_rate_pct": 21.0,
+   "tax_amount": 193.2,
+   "total_amount": 1113.2,
+   "validation_status": "partial",
+   "recommendation": "review",
+   "detected_at": "2026-12-25T13:23:10.945958+00:00",
+   "processed_at": "2026-12-25T13:23:31.755580+00:00"
+  },
+  "line_items": [
+   {
+    "line_number": 1,
+    "item_code": "PAP-310",
+    "description": "Papel A4 reciclado, caja",
+    "quantity": 40.0,
+    "unit_price": 18.5,
+    "line_total": 740.0
+   },
+   {
+    "line_number": 2,
+    "item_code": "PAP-325",
+    "description": "Carpetas de archivo",
+    "quantity": 150.0,
+    "unit_price": 1.2,
+    "line_total": 180.0
+   }
+  ],
+  "runs": [
+   {
+    "run_id": 25,
+    "run_number": 1,
+    "trigger": "initial",
+    "triggered_by": "system",
+    "recommendation": "review",
+    "validation_status": "partial",
+    "summary": "I recommend a manual review for invoice number PM-2026-0418 from Papelería Montalvo S.L. dated September 21, 2026, with a total amount of 1113.20 EUR. Although there are no data discrepancies or missing fields, the recommendation is to review because this invoice was translated by AI, so a person should check the translation.",
+    "recommendation_reasons": [
+     "This invoice was translated by AI, so a person should check the translation"
+    ],
+    "started_at": "2026-12-25T13:23:22.551540+00:00",
+    "completed_at": "2026-12-25T13:23:31.755580+00:00"
+   }
+  ],
+  "latest_run_id": 25,
+  "discrepancies": [],
+  "feedback": []
+ },
+ "/invoices/ccd443dc-b89e-4590-b8a0-7dccb5932c56": {
+  "invoice": {
+   "invoice_id": "ccd443dc-b89e-4590-b8a0-7dccb5932c56",
+   "file_name": "INV_02_network_equipment.pdf",
+   "file_type": "pdf",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "extraction_method": "pdfplumber",
+   "raw_extracted_text": "Cedar Ridge Electronics Inc.\n2210 Alpine Street, Boulder, USA\nShip to: Invoice\nAlder & Finch Ltd Invoice #: CR-88214\nUnit 4, Mill Quay Date: 14 September 2026\nBristol BS1 9XX PO: PO-2402\nItem Price Quantity Amount\n24-port network switch $289.00 4 $1,156.00\nCat6 patch cable, blue $4.25 60 $255.00\nSubtotal: $1,411.00\nTax (8%): $112.88\nTotal Amount Due: $1,523.88\nThank you for your order.\nSynthetic sample. The companies and the transaction are invented.",
+   "translated_text": "Cedar Ridge Electronics Inc.\n2210 Alpine Street, Boulder, USA\nShip to: Invoice\nAlder & Finch Ltd Invoice #: CR-88214\nUnit 4, Mill Quay Date: 14 September 2026\nBristol BS1 9XX PO: PO-2402\nItem Price Quantity Amount\n24-port network switch $289.00 4 $1,156.00\nCat6 patch cable, blue $4.25 60 $255.00\nSubtotal: $1,411.00\nTax (8%): $112.88\nTotal Amount Due: $1,523.88\nThank you for your order.\nSynthetic sample. The companies and the transaction are invented.",
+   "source_language": "en",
+   "translation_confidence": 1.0,
+   "invoice_number": "CR-88214",
+   "vendor_name": "Cedar Ridge Electronics Inc.",
+   "po_number": "PO-2402",
+   "invoice_date": "2026-09-14",
+   "currency": "USD",
+   "subtotal_amount": 1411.0,
+   "tax_rate_pct": 8.0,
+   "tax_amount": 112.88,
+   "total_amount": 1523.88,
+   "validation_status": "passed",
+   "recommendation": "approve",
+   "detected_at": "2026-12-25T13:22:46.142955+00:00",
+   "processed_at": "2026-12-25T13:23:03.955941+00:00"
+  },
+  "line_items": [
+   {
+    "line_number": 1,
+    "item_code": null,
+    "description": "24-port network switch",
+    "quantity": 4.0,
+    "unit_price": 289.0,
+    "line_total": 1156.0
+   },
+   {
+    "line_number": 2,
+    "item_code": null,
+    "description": "Cat6 patch cable, blue",
+    "quantity": 60.0,
+    "unit_price": 4.25,
+    "line_total": 255.0
+   }
+  ],
+  "runs": [
+   {
+    "run_id": 24,
+    "run_number": 1,
+    "trigger": "initial",
+    "triggered_by": "system",
+    "recommendation": "approve",
+    "validation_status": "passed",
+    "summary": "I recommend approving invoice CR-88214 from Cedar Ridge Electronics Inc. because all checks passed with no blocking discrepancies found. The validation noted two low-severity issues where the item code on line 1 and the item code on line 2 are missing from the invoice, though they will be matched to the purchase order by description. No further adjustments are required.",
+    "recommendation_reasons": [
+     "No blocking discrepancies; all checks passed"
+    ],
+    "started_at": "2026-12-25T13:22:54.954264+00:00",
+    "completed_at": "2026-12-25T13:23:03.955941+00:00"
+   }
+  ],
+  "latest_run_id": 24,
+  "discrepancies": [
+   {
+    "id": 39,
+    "severity": "low",
+    "field_name": "item_code",
+    "line_number": 1,
+    "invoice_value": null,
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Line 1: required field 'item_code' is missing (will be matched to the PO by description)",
+    "action": "info"
+   },
+   {
+    "id": 40,
+    "severity": "low",
+    "field_name": "item_code",
+    "line_number": 2,
+    "invoice_value": null,
+    "erp_value": null,
+    "expected_value": null,
+    "deviation_pct": null,
+    "message": "Line 2: required field 'item_code' is missing (will be matched to the PO by description)",
+    "action": "info"
+   }
+  ],
+  "feedback": []
+ },
+ "/invoices/eac483ce-9e52-4329-8f9c-6f7dcfa98877": {
+  "invoice": {
+   "invoice_id": "eac483ce-9e52-4329-8f9c-6f7dcfa98877",
+   "file_name": "INV_01_office_furniture.pdf",
+   "file_type": "pdf",
+   "processing_status": "completed",
+   "attempts": 1,
+   "failed_stage": null,
+   "error_message": null,
+   "extraction_method": "pdfplumber",
+   "raw_extracted_text": "Thornbury Office Supply Ltd\n18 Foundry Lane, Leeds, UK\nBill to: Invoice\nAlder & Finch Ltd Invoice No: TOS-3107\nUnit 4, Mill Quay Invoice Date: 7 September 2026\nBristol BS1 9XX PO Number: PO-2401\nItem Code Description Qty Unit Price Total\nOFF-110 Mesh office chair 12 £145.00 £1,740.00\nOFF-125 Height-adjustable desk 6 £310.00 £1,860.00\nOFF-140 Monitor arm 12 £56.00 £672.00\nSubtotal: £4,272.00\nVAT (20%): £854.40\nTotal: £5,126.40\nPayment within 30 days.\nSynthetic sample. The companies and the transaction are invented.",
+   "translated_text": "Thornbury Office Supply Ltd\n18 Foundry Lane, Leeds, UK\nBill to: Invoice\nAlder & Finch Ltd Invoice No: TOS-3107\nUnit 4, Mill Quay Invoice Date: 7 September 2026\nBristol BS1 9XX PO Number: PO-2401\nItem Code Description Qty Unit Price Total\nOFF-110 Mesh office chair 12 £145.00 £1,740.00\nOFF-125 Height-adjustable desk 6 £310.00 £1,860.00\nOFF-140 Monitor arm 12 £56.00 £672.00\nSubtotal: £4,272.00\nVAT (20%): £854.40\nTotal: £5,126.40\nPayment within 30 days.\nSynthetic sample. The companies and the transaction are invented.",
+   "source_language": "en",
+   "translation_confidence": 1.0,
+   "invoice_number": "TOS-3107",
+   "vendor_name": "Thornbury Office Supply Ltd",
+   "po_number": "PO-2401",
+   "invoice_date": "2026-09-07",
+   "currency": "GBP",
+   "subtotal_amount": 4272.0,
+   "tax_rate_pct": 20.0,
+   "tax_amount": 854.4,
+   "total_amount": 5126.4,
+   "validation_status": "partial",
+   "recommendation": "review",
+   "detected_at": "2026-12-25T13:22:20.007341+00:00",
+   "processed_at": "2026-12-25T13:22:38.928179+00:00"
+  },
+  "line_items": [
+   {
+    "line_number": 1,
+    "item_code": "OFF-110",
+    "description": "Mesh office chair",
+    "quantity": 12.0,
+    "unit_price": 145.0,
+    "line_total": 1740.0
+   },
+   {
+    "line_number": 2,
+    "item_code": "OFF-125",
+    "description": "Height-adjustable desk",
+    "quantity": 6.0,
+    "unit_price": 310.0,
+    "line_total": 1860.0
+   },
+   {
+    "line_number": 3,
+    "item_code": "OFF-140",
+    "description": "Monitor arm",
+    "quantity": 12.0,
+    "unit_price": 56.0,
+    "line_total": 672.0
+   }
+  ],
+  "runs": [
+   {
+    "run_id": 23,
+    "run_number": 1,
+    "trigger": "initial",
+    "triggered_by": "system",
+    "recommendation": "review",
+    "validation_status": "partial",
+    "summary": "The recommendation for invoice TOS-3107 from Thornbury Office Supply Ltd is to review the document before processing. This is due to one medium-severity discrepancy where the unit price on the item on line 3 is 56 GBP compared to the purchase order value of 48 GBP, resulting in a 16.7% deviation that exceeds the allowed tolerance of plus or minus 5%.",
+    "recommendation_reasons": [
+     "Line 3 (OFF-140): unit price 56 vs PO 48 (+16.7%, tolerance ±5%)"
+    ],
+    "started_at": "2026-12-25T13:22:29.256137+00:00",
+    "completed_at": "2026-12-25T13:22:38.928179+00:00"
+   }
+  ],
+  "latest_run_id": 23,
+  "discrepancies": [
+   {
+    "id": 38,
+    "severity": "medium",
+    "field_name": "unit_price",
+    "line_number": 3,
+    "invoice_value": "56",
+    "erp_value": "48",
+    "expected_value": null,
+    "deviation_pct": 16.6667,
+    "message": "Line 3 (OFF-140): unit price 56 vs PO 48 (+16.7%, tolerance ±5%)",
+    "action": "manual_review"
+   }
+  ],
+  "feedback": []
+ },
+ "/invoices/eabac43b-4bcd-4285-803b-5dbe013dfc5d/runs/32/report": {
+  "run_number": 1,
+  "report_html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Audit report – CR-88214</title>\n<style>\n  body { font-family: -apple-system, \"Segoe UI\", Roboto, sans-serif; color: #1f2937; margin: 24px; line-height: 1.45; }\n  h1 { font-size: 22px; margin: 0 0 4px; }\n  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }\n  .muted { color: #6b7280; font-size: 13px; }\n  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin: 12px 0; }\n  .approve { background: #dcfce7; color: #166534; }\n  .review  { background: #fef3c7; color: #92400e; }\n  .reject  { background: #fee2e2; color: #991b1b; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }\n  th { background: #f9fafb; font-weight: 600; }\n  td.num { text-align: right; font-variant-numeric: tabular-nums; }\n  .sev-high { color: #991b1b; font-weight: 600; }\n  .sev-medium { color: #92400e; font-weight: 600; }\n  .sev-low { color: #6b7280; }\n  .summary { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 10px 14px; }\n  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }\n  dt { color: #6b7280; } dd { margin: 0; }\n</style>\n</head>\n<body>\n  <h1>Invoice audit report</h1>\n  <div class=\"muted\">INV_10_network_equipment_scan.pdf · run 1 (initial by system) · generated 2026-12-25T13:26:38+00:00</div>\n\n  <div class=\"badge review\">Manual review</div>\n  <ul><li>Invoice number already audited from file INV_02_network_equipment.pdf (recommendation: approve)</li><li>Purchase order PO-2402 was already invoiced by INV_02_network_equipment.pdf: check this isn&#39;t billed twice</li></ul>\n\n  <h2>Summary</h2><p class=\"summary\">The recommendation for invoice number CR-88214 from Cedar Ridge Electronics Inc. is to review the submission. The main reasons for this recommendation are that the invoice number was already audited from file INV_02_network_equipment.pdf and that purchase order PO-2402 was already billed by that same file, raising a risk of duplicate billing. The most important discrepancies involve the medium-severity finding that invoice number CR-88214 was already audited and purchase order PO-2402 was already invoiced. Additionally, there are low-severity missing data issues for the item code on line 1 and the item code on line 2, which are currently blank on the invoice.</p>\n\n  <h2>Invoice</h2>\n  <dl>\n    <dt>Invoice number</dt><dd>CR-88214</dd>\n    <dt>Vendor</dt><dd>Cedar Ridge Electronics Inc.</dd>\n    <dt>Invoice date</dt><dd>2026-09-14</dd>\n    <dt>PO number</dt><dd>PO-2402</dd>\n    <dt>Currency</dt><dd>USD</dd>\n    <dt>Subtotal</dt><dd>1411.00</dd>\n    <dt>Tax</dt><dd>112.88 (8%)</dd>\n    <dt>Total</dt><dd><strong>1523.88</strong></dd>\n    <dt>Extraction</dt><dd>tesseract</dd>\n    \n  </dl>\n\n  <h2>Line items</h2>\n  <table>\n    <tr><th>#</th><th>Item code</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>\n    \n    <tr><td>1</td><td>—</td><td>24-port network switch</td>\n        <td class=\"num\">4</td><td class=\"num\">289.00</td><td class=\"num\">1156.00</td></tr>\n    \n    <tr><td>2</td><td>—</td><td>Cat6 patch cable, blue</td>\n        <td class=\"num\">60</td><td class=\"num\">4.25</td><td class=\"num\">255.00</td></tr>\n    \n  </table>\n\n  <h2>Discrepancies (4: 0 high, 2 medium, 2 low)</h2>\n  <table>\n    <tr><th>Severity</th><th>Field</th><th>Line</th><th>Invoice</th><th>ERP</th><th>Expected</th><th>Deviation</th><th>Detail</th></tr>\n    \n    <tr><td class=\"sev-low\">low</td><td>item_code</td><td>1</td>\n        <td></td><td></td><td></td>\n        <td class=\"num\"></td><td>Line 1: required field &#39;item_code&#39; is missing (will be matched to the PO by description)</td></tr>\n    \n    <tr><td class=\"sev-low\">low</td><td>item_code</td><td>2</td>\n        <td></td><td></td><td></td>\n        <td class=\"num\"></td><td>Line 2: required field &#39;item_code&#39; is missing (will be matched to the PO by description)</td></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>invoice_number</td><td></td>\n        <td>CR-88214</td><td></td><td></td>\n        <td class=\"num\"></td><td>Invoice number already audited from file INV_02_network_equipment.pdf (recommendation: approve)</td></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>po_number</td><td></td>\n        <td>PO-2402</td><td></td><td></td>\n        <td class=\"num\"></td><td>Purchase order PO-2402 was already invoiced by INV_02_network_equipment.pdf: check this isn&#39;t billed twice</td></tr>\n    \n  </table>\n\n  \n  <h2>Missing fields</h2>\n  <p>line_items[1].item_code, line_items[2].item_code</p>\n  \n\n  \n</body>\n</html>",
+  "report_json": {
+   "invoice": {
+    "currency": "USD",
+    "po_number": "PO-2402",
+    "tax_amount": "112.88",
+    "vendor_name": "Cedar Ridge Electronics Inc.",
+    "invoice_date": "2026-09-14",
+    "tax_rate_pct": "8",
+    "total_amount": "1523.88",
+    "invoice_number": "CR-88214",
+    "subtotal_amount": "1411.00"
+   },
+   "summary": "The recommendation for invoice number CR-88214 from Cedar Ridge Electronics Inc. is to review the submission. The main reasons for this recommendation are that the invoice number was already audited from file INV_02_network_equipment.pdf and that purchase order PO-2402 was already billed by that same file, raising a risk of duplicate billing. The most important discrepancies involve the medium-severity finding that invoice number CR-88214 was already audited and purchase order PO-2402 was already invoiced. Additionally, there are low-severity missing data issues for the item code on line 1 and the item code on line 2, which are currently blank on the invoice.",
+   "trigger": "initial",
+   "file_name": "INV_10_network_equipment_scan.pdf",
+   "invoice_id": "eabac43b-4bcd-4285-803b-5dbe013dfc5d",
+   "line_items": [
+    {
+     "quantity": "4",
+     "item_code": null,
+     "line_total": "1156.00",
+     "unit_price": "289.00",
+     "description": "24-port network switch",
+     "line_number": 1
+    },
+    {
+     "quantity": "60",
+     "item_code": null,
+     "line_total": "255.00",
+     "unit_price": "4.25",
+     "description": "Cat6 patch cable, blue",
+     "line_number": 2
+    }
+   ],
+   "run_number": 1,
+   "translation": {
+    "confidence": 1.0,
+    "source_language": "en"
+   },
+   "generated_at": "2026-12-25T13:26:38+00:00",
+   "line_matches": [
+    {
+     "score": 1.0,
+     "po_line": 1,
+     "matched_by": "description",
+     "invoice_line": 1,
+     "po_item_code": "NET-210"
+    },
+    {
+     "score": 1.0,
+     "po_line": 2,
+     "matched_by": "description",
+     "invoice_line": 2,
+     "po_item_code": "NET-225"
+    }
+   ],
+   "triggered_by": "system",
+   "discrepancies": [
+    {
+     "action": "info",
+     "message": "Line 1: required field 'item_code' is missing (will be matched to the PO by description)",
+     "severity": "low",
+     "erp_value": null,
+     "check_type": "completeness",
+     "field_name": "item_code",
+     "line_number": 1,
+     "deviation_pct": null,
+     "invoice_value": null,
+     "tolerance_pct": null,
+     "expected_value": null
+    },
+    {
+     "action": "info",
+     "message": "Line 2: required field 'item_code' is missing (will be matched to the PO by description)",
+     "severity": "low",
+     "erp_value": null,
+     "check_type": "completeness",
+     "field_name": "item_code",
+     "line_number": 2,
+     "deviation_pct": null,
+     "invoice_value": null,
+     "tolerance_pct": null,
+     "expected_value": null
+    },
+    {
+     "action": "manual_review",
+     "message": "Invoice number already audited from file INV_02_network_equipment.pdf (recommendation: approve)",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "duplicate",
+     "field_name": "invoice_number",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": "CR-88214",
+     "tolerance_pct": null,
+     "expected_value": null
+    },
+    {
+     "action": "manual_review",
+     "message": "Purchase order PO-2402 was already invoiced by INV_02_network_equipment.pdf: check this isn't billed twice",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "duplicate",
+     "field_name": "po_number",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": "PO-2402",
+     "tolerance_pct": null,
+     "expected_value": null
+    }
+   ],
+   "missing_fields": [
+    "line_items[1].item_code",
+    "line_items[2].item_code"
+   ],
+   "recommendation": "review",
+   "report_version": 1,
+   "extraction_method": "tesseract",
+   "validation_status": "partial",
+   "corrections_applied": [],
+   "discrepancy_summary": {
+    "low": 2,
+    "high": 0,
+    "total": 4,
+    "medium": 2
+   },
+   "recommendation_reasons": [
+    "Invoice number already audited from file INV_02_network_equipment.pdf (recommendation: approve)",
+    "Purchase order PO-2402 was already invoiced by INV_02_network_equipment.pdf: check this isn't billed twice"
+   ]
+  }
+ },
+ "/invoices/7d14ca8c-f907-46e4-8c95-cd9dc8e544a9/runs/31/report": {
+  "run_number": 1,
+  "report_html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Audit report – LP-7731</title>\n<style>\n  body { font-family: -apple-system, \"Segoe UI\", Roboto, sans-serif; color: #1f2937; margin: 24px; line-height: 1.45; }\n  h1 { font-size: 22px; margin: 0 0 4px; }\n  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }\n  .muted { color: #6b7280; font-size: 13px; }\n  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin: 12px 0; }\n  .approve { background: #dcfce7; color: #166534; }\n  .review  { background: #fef3c7; color: #92400e; }\n  .reject  { background: #fee2e2; color: #991b1b; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }\n  th { background: #f9fafb; font-weight: 600; }\n  td.num { text-align: right; font-variant-numeric: tabular-nums; }\n  .sev-high { color: #991b1b; font-weight: 600; }\n  .sev-medium { color: #92400e; font-weight: 600; }\n  .sev-low { color: #6b7280; }\n  .summary { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 10px 14px; }\n  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }\n  dt { color: #6b7280; } dd { margin: 0; }\n</style>\n</head>\n<body>\n  <h1>Invoice audit report</h1>\n  <div class=\"muted\">INV_09_packaging.pdf · run 1 (initial by system) · generated 2026-12-25T13:26:09+00:00</div>\n\n  <div class=\"badge review\">Manual review</div>\n  <ul><li>Net 1169.80 + tax 93.58 = 1263.38, invoice total is 1363.38</li><li>Total 1363.38 is above the 1326.55 the PO allows, including price tolerance and tax</li></ul>\n\n  <h2>Summary</h2><p class=\"summary\">I recommend a review of invoice LP-7731 from Lakeshore Packaging Inc. before payment. The main reasons for this recommendation are that the subtotal and tax add up to an expected total of 1263.38 USD while the actual invoice total is stated as 1363.38 USD, and this total amount also exceeds the 1326.55 USD allowed by the purchase order including price tolerance and tax.</p>\n\n  <h2>Invoice</h2>\n  <dl>\n    <dt>Invoice number</dt><dd>LP-7731</dd>\n    <dt>Vendor</dt><dd>Lakeshore Packaging Inc.</dd>\n    <dt>Invoice date</dt><dd>2026-11-02</dd>\n    <dt>PO number</dt><dd>PO-2409</dd>\n    <dt>Currency</dt><dd>USD</dd>\n    <dt>Subtotal</dt><dd>1169.80</dd>\n    <dt>Tax</dt><dd>93.58 (8%)</dd>\n    <dt>Total</dt><dd><strong>1363.38</strong></dd>\n    <dt>Extraction</dt><dd>pdfplumber</dd>\n    \n  </dl>\n\n  <h2>Line items</h2>\n  <table>\n    <tr><th>#</th><th>Item code</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>\n    \n    <tr><td>1</td><td>PKG-910</td><td>Double-wall carton, medium</td>\n        <td class=\"num\">500</td><td class=\"num\">1.85</td><td class=\"num\">925.00</td></tr>\n    \n    <tr><td>2</td><td>PKG-925</td><td>Kraft paper tape, roll</td>\n        <td class=\"num\">72</td><td class=\"num\">3.40</td><td class=\"num\">244.80</td></tr>\n    \n  </table>\n\n  <h2>Discrepancies (2: 0 high, 2 medium, 0 low)</h2>\n  <table>\n    <tr><th>Severity</th><th>Field</th><th>Line</th><th>Invoice</th><th>ERP</th><th>Expected</th><th>Deviation</th><th>Detail</th></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>total_amount</td><td></td>\n        <td>1363.38</td><td></td><td>1263.38</td>\n        <td class=\"num\">7.9153%</td><td>Net 1169.80 + tax 93.58 = 1263.38, invoice total is 1363.38</td></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>total_amount</td><td></td>\n        <td>1363.38</td><td></td><td>1326.55</td>\n        <td class=\"num\"></td><td>Total 1363.38 is above the 1326.55 the PO allows, including price tolerance and tax</td></tr>\n    \n  </table>\n\n  \n\n  \n</body>\n</html>",
+  "report_json": {
+   "invoice": {
+    "currency": "USD",
+    "po_number": "PO-2409",
+    "tax_amount": "93.58",
+    "vendor_name": "Lakeshore Packaging Inc.",
+    "invoice_date": "2026-11-02",
+    "tax_rate_pct": "8",
+    "total_amount": "1363.38",
+    "invoice_number": "LP-7731",
+    "subtotal_amount": "1169.80"
+   },
+   "summary": "I recommend a review of invoice LP-7731 from Lakeshore Packaging Inc. before payment. The main reasons for this recommendation are that the subtotal and tax add up to an expected total of 1263.38 USD while the actual invoice total is stated as 1363.38 USD, and this total amount also exceeds the 1326.55 USD allowed by the purchase order including price tolerance and tax.",
+   "trigger": "initial",
+   "file_name": "INV_09_packaging.pdf",
+   "invoice_id": "7d14ca8c-f907-46e4-8c95-cd9dc8e544a9",
+   "line_items": [
+    {
+     "quantity": "500",
+     "item_code": "PKG-910",
+     "line_total": "925.00",
+     "unit_price": "1.85",
+     "description": "Double-wall carton, medium",
+     "line_number": 1
+    },
+    {
+     "quantity": "72",
+     "item_code": "PKG-925",
+     "line_total": "244.80",
+     "unit_price": "3.40",
+     "description": "Kraft paper tape, roll",
+     "line_number": 2
+    }
+   ],
+   "run_number": 1,
+   "translation": {
+    "confidence": 1.0,
+    "source_language": "en"
+   },
+   "generated_at": "2026-12-25T13:26:09+00:00",
+   "line_matches": [
+    {
+     "score": 1.0,
+     "po_line": 1,
+     "matched_by": "item_code",
+     "invoice_line": 1,
+     "po_item_code": "PKG-910"
+    },
+    {
+     "score": 1.0,
+     "po_line": 2,
+     "matched_by": "item_code",
+     "invoice_line": 2,
+     "po_item_code": "PKG-925"
+    }
+   ],
+   "triggered_by": "system",
+   "discrepancies": [
+    {
+     "action": "manual_review",
+     "message": "Net 1169.80 + tax 93.58 = 1263.38, invoice total is 1363.38",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "arithmetic",
+     "field_name": "total_amount",
+     "line_number": null,
+     "deviation_pct": "7.9153",
+     "invoice_value": "1363.38",
+     "tolerance_pct": "2",
+     "expected_value": "1263.38"
+    },
+    {
+     "action": "manual_review",
+     "message": "Total 1363.38 is above the 1326.55 the PO allows, including price tolerance and tax",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "erp_price",
+     "field_name": "total_amount",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": "1363.38",
+     "tolerance_pct": null,
+     "expected_value": "1326.55"
+    }
+   ],
+   "missing_fields": [],
+   "recommendation": "review",
+   "report_version": 1,
+   "extraction_method": "pdfplumber",
+   "validation_status": "partial",
+   "corrections_applied": [],
+   "discrepancy_summary": {
+    "low": 0,
+    "high": 0,
+    "total": 2,
+    "medium": 2
+   },
+   "recommendation_reasons": [
+    "Net 1169.80 + tax 93.58 = 1263.38, invoice total is 1363.38",
+    "Total 1363.38 is above the 1326.55 the PO allows, including price tolerance and tax"
+   ]
+  }
+ },
+ "/invoices/13a7e06d-79fa-40e1-9dc5-1e9303bae576/runs/30/report": {
+  "run_number": 1,
+  "report_html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Audit report – PSG-40277</title>\n<style>\n  body { font-family: -apple-system, \"Segoe UI\", Roboto, sans-serif; color: #1f2937; margin: 24px; line-height: 1.45; }\n  h1 { font-size: 22px; margin: 0 0 4px; }\n  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }\n  .muted { color: #6b7280; font-size: 13px; }\n  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin: 12px 0; }\n  .approve { background: #dcfce7; color: #166534; }\n  .review  { background: #fef3c7; color: #92400e; }\n  .reject  { background: #fee2e2; color: #991b1b; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }\n  th { background: #f9fafb; font-weight: 600; }\n  td.num { text-align: right; font-variant-numeric: tabular-nums; }\n  .sev-high { color: #991b1b; font-weight: 600; }\n  .sev-medium { color: #92400e; font-weight: 600; }\n  .sev-low { color: #6b7280; }\n  .summary { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 10px 14px; }\n  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }\n  dt { color: #6b7280; } dd { margin: 0; }\n</style>\n</head>\n<body>\n  <h1>Invoice audit report</h1>\n  <div class=\"muted\">INV_08_safety_gear.pdf · run 1 (initial by system) · generated 2026-12-25T13:25:43+00:00</div>\n\n  <div class=\"badge reject\">Reject</div>\n  <ul><li>Line 1 (SAF-810): unit price 8.90 vs PO 4.9000 (+81.6%, tolerance ±5%, reject limit +50%)</li></ul>\n\n  <h2>Summary</h2><p class=\"summary\">I recommend rejecting invoice PSG-40277 from Pinecrest Safety Gear LLC because it exceeds the allowed purchase order tolerances and limits. The most critical issue is on the item code on line 1, where the invoiced unit price of 8.90 significantly exceeds the purchase order value of 4.9000 by 81.6 percent, breaching the rejection limit of plus 50 percent. This pricing discrepancy drives the subtotal up to 2417.50 compared to the allowed 1698.38, and raises the total amount to 2610.90 against the expected 1834.24.</p>\n\n  <h2>Invoice</h2>\n  <dl>\n    <dt>Invoice number</dt><dd>PSG-40277</dd>\n    <dt>Vendor</dt><dd>Pinecrest Safety Gear LLC</dd>\n    <dt>Invoice date</dt><dd>2026-10-26</dd>\n    <dt>PO number</dt><dd>PO-2408</dd>\n    <dt>Currency</dt><dd>USD</dd>\n    <dt>Subtotal</dt><dd>2417.50</dd>\n    <dt>Tax</dt><dd>193.40 (8%)</dd>\n    <dt>Total</dt><dd><strong>2610.90</strong></dd>\n    <dt>Extraction</dt><dd>pdfplumber</dd>\n    \n  </dl>\n\n  <h2>Line items</h2>\n  <table>\n    <tr><th>#</th><th>Item code</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>\n    \n    <tr><td>1</td><td>SAF-810</td><td>Cut-resistant gloves, pair</td>\n        <td class=\"num\">200</td><td class=\"num\">8.90</td><td class=\"num\">1780.00</td></tr>\n    \n    <tr><td>2</td><td>SAF-825</td><td>Safety goggles</td>\n        <td class=\"num\">50</td><td class=\"num\">12.75</td><td class=\"num\">637.50</td></tr>\n    \n  </table>\n\n  <h2>Discrepancies (3: 1 high, 2 medium, 0 low)</h2>\n  <table>\n    <tr><th>Severity</th><th>Field</th><th>Line</th><th>Invoice</th><th>ERP</th><th>Expected</th><th>Deviation</th><th>Detail</th></tr>\n    \n    <tr><td class=\"sev-high\">high</td><td>unit_price</td><td>1</td>\n        <td>8.90</td><td>4.9000</td><td></td>\n        <td class=\"num\">81.6327%</td><td>Line 1 (SAF-810): unit price 8.90 vs PO 4.9000 (+81.6%, tolerance ±5%, reject limit +50%)</td></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>subtotal_amount</td><td></td>\n        <td>2417.50</td><td></td><td>1698.38</td>\n        <td class=\"num\"></td><td>Subtotal 2417.50 is above the 1698.38 the PO allows, including price tolerance</td></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>total_amount</td><td></td>\n        <td>2610.90</td><td></td><td>1834.24</td>\n        <td class=\"num\"></td><td>Total 2610.90 is above the 1834.24 the PO allows, including price tolerance and tax</td></tr>\n    \n  </table>\n\n  \n\n  \n</body>\n</html>",
+  "report_json": {
+   "invoice": {
+    "currency": "USD",
+    "po_number": "PO-2408",
+    "tax_amount": "193.40",
+    "vendor_name": "Pinecrest Safety Gear LLC",
+    "invoice_date": "2026-10-26",
+    "tax_rate_pct": "8",
+    "total_amount": "2610.90",
+    "invoice_number": "PSG-40277",
+    "subtotal_amount": "2417.50"
+   },
+   "summary": "I recommend rejecting invoice PSG-40277 from Pinecrest Safety Gear LLC because it exceeds the allowed purchase order tolerances and limits. The most critical issue is on the item code on line 1, where the invoiced unit price of 8.90 significantly exceeds the purchase order value of 4.9000 by 81.6 percent, breaching the rejection limit of plus 50 percent. This pricing discrepancy drives the subtotal up to 2417.50 compared to the allowed 1698.38, and raises the total amount to 2610.90 against the expected 1834.24.",
+   "trigger": "initial",
+   "file_name": "INV_08_safety_gear.pdf",
+   "invoice_id": "13a7e06d-79fa-40e1-9dc5-1e9303bae576",
+   "line_items": [
+    {
+     "quantity": "200",
+     "item_code": "SAF-810",
+     "line_total": "1780.00",
+     "unit_price": "8.90",
+     "description": "Cut-resistant gloves, pair",
+     "line_number": 1
+    },
+    {
+     "quantity": "50",
+     "item_code": "SAF-825",
+     "line_total": "637.50",
+     "unit_price": "12.75",
+     "description": "Safety goggles",
+     "line_number": 2
+    }
+   ],
+   "run_number": 1,
+   "translation": {
+    "confidence": 1.0,
+    "source_language": "en"
+   },
+   "generated_at": "2026-12-25T13:25:43+00:00",
+   "line_matches": [
+    {
+     "score": 1.0,
+     "po_line": 1,
+     "matched_by": "item_code",
+     "invoice_line": 1,
+     "po_item_code": "SAF-810"
+    },
+    {
+     "score": 1.0,
+     "po_line": 2,
+     "matched_by": "item_code",
+     "invoice_line": 2,
+     "po_item_code": "SAF-825"
+    }
+   ],
+   "triggered_by": "system",
+   "discrepancies": [
+    {
+     "action": "reject",
+     "message": "Line 1 (SAF-810): unit price 8.90 vs PO 4.9000 (+81.6%, tolerance ±5%, reject limit +50%)",
+     "severity": "high",
+     "erp_value": "4.9000",
+     "check_type": "erp_price",
+     "field_name": "unit_price",
+     "line_number": 1,
+     "deviation_pct": "81.6327",
+     "invoice_value": "8.90",
+     "tolerance_pct": "5",
+     "expected_value": null
+    },
+    {
+     "action": "manual_review",
+     "message": "Subtotal 2417.50 is above the 1698.38 the PO allows, including price tolerance",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "erp_price",
+     "field_name": "subtotal_amount",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": "2417.50",
+     "tolerance_pct": null,
+     "expected_value": "1698.38"
+    },
+    {
+     "action": "manual_review",
+     "message": "Total 2610.90 is above the 1834.24 the PO allows, including price tolerance and tax",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "erp_price",
+     "field_name": "total_amount",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": "2610.90",
+     "tolerance_pct": null,
+     "expected_value": "1834.24"
+    }
+   ],
+   "missing_fields": [],
+   "recommendation": "reject",
+   "report_version": 1,
+   "extraction_method": "pdfplumber",
+   "validation_status": "failed",
+   "corrections_applied": [],
+   "discrepancy_summary": {
+    "low": 0,
+    "high": 1,
+    "total": 3,
+    "medium": 2
+   },
+   "recommendation_reasons": [
+    "Line 1 (SAF-810): unit price 8.90 vs PO 4.9000 (+81.6%, tolerance ±5%, reject limit +50%)"
+   ]
+  }
+ },
+ "/invoices/0bbbbaf9-4847-4e75-bf28-1d092fcc790b/runs/29/report": {
+  "run_number": 1,
+  "report_html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Audit report – NG-5520</title>\n<style>\n  body { font-family: -apple-system, \"Segoe UI\", Roboto, sans-serif; color: #1f2937; margin: 24px; line-height: 1.45; }\n  h1 { font-size: 22px; margin: 0 0 4px; }\n  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }\n  .muted { color: #6b7280; font-size: 13px; }\n  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin: 12px 0; }\n  .approve { background: #dcfce7; color: #166534; }\n  .review  { background: #fef3c7; color: #92400e; }\n  .reject  { background: #fee2e2; color: #991b1b; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }\n  th { background: #f9fafb; font-weight: 600; }\n  td.num { text-align: right; font-variant-numeric: tabular-nums; }\n  .sev-high { color: #991b1b; font-weight: 600; }\n  .sev-medium { color: #92400e; font-weight: 600; }\n  .sev-low { color: #6b7280; }\n  .summary { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 10px 14px; }\n  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }\n  dt { color: #6b7280; } dd { margin: 0; }\n</style>\n</head>\n<body>\n  <h1>Invoice audit report</h1>\n  <div class=\"muted\">INV_07_cleaning.docx · run 1 (initial by system) · generated 2026-12-25T13:25:20+00:00</div>\n\n  <div class=\"badge review\">Manual review</div>\n  <ul><li>Line 1 (CLN-710): invoiced quantity 30, PO quantity 24</li><li>Subtotal 2830 is above the 2436.00 the PO allows, including price tolerance</li><li>Total 3396 is above the 2923.20 the PO allows, including price tolerance and tax</li></ul>\n\n  <h2>Summary</h2><p class=\"summary\">Based on the accounts-payable validation for invoice NG-5520 from Northgate Cleaning Services Ltd, my recommendation is to review the invoice before payment. The main reasons for this recommendation are medium-severity discrepancies involving quantity and pricing limits. Specifically, the quantity for the item code on line 1 is 30 on the invoice compared to 24 on the purchase order. Additionally, the invoice subtotal of 2830.00 exceeds the permitted 2436.00, and the total amount of 3396.00 exceeds the maximum allowed 2923.20.</p>\n\n  <h2>Invoice</h2>\n  <dl>\n    <dt>Invoice number</dt><dd>NG-5520</dd>\n    <dt>Vendor</dt><dd>Northgate Cleaning Services Ltd</dd>\n    <dt>Invoice date</dt><dd>2026-10-19</dd>\n    <dt>PO number</dt><dd>PO-2407</dd>\n    <dt>Currency</dt><dd>GBP</dd>\n    <dt>Subtotal</dt><dd>2830.00</dd>\n    <dt>Tax</dt><dd>566.00 (20%)</dd>\n    <dt>Total</dt><dd><strong>3396.00</strong></dd>\n    <dt>Extraction</dt><dd>docx</dd>\n    \n  </dl>\n\n  <h2>Line items</h2>\n  <table>\n    <tr><th>#</th><th>Item code</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>\n    \n    <tr><td>1</td><td>CLN-710</td><td>Office cleaning visit</td>\n        <td class=\"num\">30</td><td class=\"num\">85.00</td><td class=\"num\">2550.00</td></tr>\n    \n    <tr><td>2</td><td>CLN-725</td><td>Window cleaning</td>\n        <td class=\"num\">2</td><td class=\"num\">140.00</td><td class=\"num\">280.00</td></tr>\n    \n  </table>\n\n  <h2>Discrepancies (3: 0 high, 3 medium, 0 low)</h2>\n  <table>\n    <tr><th>Severity</th><th>Field</th><th>Line</th><th>Invoice</th><th>ERP</th><th>Expected</th><th>Deviation</th><th>Detail</th></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>quantity</td><td>1</td>\n        <td>30</td><td>24</td><td></td>\n        <td class=\"num\">25%</td><td>Line 1 (CLN-710): invoiced quantity 30, PO quantity 24</td></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>subtotal_amount</td><td></td>\n        <td>2830</td><td></td><td>2436</td>\n        <td class=\"num\"></td><td>Subtotal 2830 is above the 2436.00 the PO allows, including price tolerance</td></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>total_amount</td><td></td>\n        <td>3396</td><td></td><td>2923.20</td>\n        <td class=\"num\"></td><td>Total 3396 is above the 2923.20 the PO allows, including price tolerance and tax</td></tr>\n    \n  </table>\n\n  \n\n  \n</body>\n</html>",
+  "report_json": {
+   "invoice": {
+    "currency": "GBP",
+    "po_number": "PO-2407",
+    "tax_amount": "566.00",
+    "vendor_name": "Northgate Cleaning Services Ltd",
+    "invoice_date": "2026-10-19",
+    "tax_rate_pct": "20",
+    "total_amount": "3396.00",
+    "invoice_number": "NG-5520",
+    "subtotal_amount": "2830.00"
+   },
+   "summary": "Based on the accounts-payable validation for invoice NG-5520 from Northgate Cleaning Services Ltd, my recommendation is to review the invoice before payment. The main reasons for this recommendation are medium-severity discrepancies involving quantity and pricing limits. Specifically, the quantity for the item code on line 1 is 30 on the invoice compared to 24 on the purchase order. Additionally, the invoice subtotal of 2830.00 exceeds the permitted 2436.00, and the total amount of 3396.00 exceeds the maximum allowed 2923.20.",
+   "trigger": "initial",
+   "file_name": "INV_07_cleaning.docx",
+   "invoice_id": "0bbbbaf9-4847-4e75-bf28-1d092fcc790b",
+   "line_items": [
+    {
+     "quantity": "30",
+     "item_code": "CLN-710",
+     "line_total": "2550.00",
+     "unit_price": "85.00",
+     "description": "Office cleaning visit",
+     "line_number": 1
+    },
+    {
+     "quantity": "2",
+     "item_code": "CLN-725",
+     "line_total": "280.00",
+     "unit_price": "140.00",
+     "description": "Window cleaning",
+     "line_number": 2
+    }
+   ],
+   "run_number": 1,
+   "translation": {
+    "confidence": 1.0,
+    "source_language": "en"
+   },
+   "generated_at": "2026-12-25T13:25:20+00:00",
+   "line_matches": [
+    {
+     "score": 1.0,
+     "po_line": 1,
+     "matched_by": "item_code",
+     "invoice_line": 1,
+     "po_item_code": "CLN-710"
+    },
+    {
+     "score": 1.0,
+     "po_line": 2,
+     "matched_by": "item_code",
+     "invoice_line": 2,
+     "po_item_code": "CLN-725"
+    }
+   ],
+   "triggered_by": "system",
+   "discrepancies": [
+    {
+     "action": "manual_review",
+     "message": "Line 1 (CLN-710): invoiced quantity 30, PO quantity 24",
+     "severity": "medium",
+     "erp_value": "24",
+     "check_type": "erp_quantity",
+     "field_name": "quantity",
+     "line_number": 1,
+     "deviation_pct": "25",
+     "invoice_value": "30",
+     "tolerance_pct": "0",
+     "expected_value": null
+    },
+    {
+     "action": "manual_review",
+     "message": "Subtotal 2830 is above the 2436.00 the PO allows, including price tolerance",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "erp_price",
+     "field_name": "subtotal_amount",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": "2830",
+     "tolerance_pct": null,
+     "expected_value": "2436"
+    },
+    {
+     "action": "manual_review",
+     "message": "Total 3396 is above the 2923.20 the PO allows, including price tolerance and tax",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "erp_price",
+     "field_name": "total_amount",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": "3396",
+     "tolerance_pct": null,
+     "expected_value": "2923.20"
+    }
+   ],
+   "missing_fields": [],
+   "recommendation": "review",
+   "report_version": 1,
+   "extraction_method": "docx",
+   "validation_status": "partial",
+   "corrections_applied": [],
+   "discrepancy_summary": {
+    "low": 0,
+    "high": 0,
+    "total": 3,
+    "medium": 3
+   },
+   "recommendation_reasons": [
+    "Line 1 (CLN-710): invoiced quantity 30, PO quantity 24",
+    "Subtotal 2830 is above the 2436.00 the PO allows, including price tolerance",
+    "Total 3396 is above the 2923.20 the PO allows, including price tolerance and tax"
+   ]
+  }
+ },
+ "/invoices/9c349e41-d355-4253-9eb7-d909a083b7b8/runs/28/report": {
+  "run_number": 1,
+  "report_html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Audit report – INV_06_print_no_number.pdf</title>\n<style>\n  body { font-family: -apple-system, \"Segoe UI\", Roboto, sans-serif; color: #1f2937; margin: 24px; line-height: 1.45; }\n  h1 { font-size: 22px; margin: 0 0 4px; }\n  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }\n  .muted { color: #6b7280; font-size: 13px; }\n  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin: 12px 0; }\n  .approve { background: #dcfce7; color: #166534; }\n  .review  { background: #fef3c7; color: #92400e; }\n  .reject  { background: #fee2e2; color: #991b1b; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }\n  th { background: #f9fafb; font-weight: 600; }\n  td.num { text-align: right; font-variant-numeric: tabular-nums; }\n  .sev-high { color: #991b1b; font-weight: 600; }\n  .sev-medium { color: #92400e; font-weight: 600; }\n  .sev-low { color: #6b7280; }\n  .summary { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 10px 14px; }\n  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }\n  dt { color: #6b7280; } dd { margin: 0; }\n</style>\n</head>\n<body>\n  <h1>Invoice audit report</h1>\n  <div class=\"muted\">INV_06_print_no_number.pdf · run 1 (initial by system) · generated 2026-12-25T13:24:54+00:00</div>\n\n  <div class=\"badge review\">Manual review</div>\n  <ul><li>Required field &#39;invoice_number&#39; is missing from the invoice</li></ul>\n\n  <h2>Summary</h2><p class=\"summary\">I recommend a review of the invoice from Sahyadri Print Works dated October 12, 2026, under purchase order PO-2406. The main reason for this recommendation is that the required invoice number is missing from the document. There are no other high or low severity discrepancies noted in the validation data.</p>\n\n  <h2>Invoice</h2>\n  <dl>\n    <dt>Invoice number</dt><dd>— missing —</dd>\n    <dt>Vendor</dt><dd>Sahyadri Print Works</dd>\n    <dt>Invoice date</dt><dd>2026-10-12</dd>\n    <dt>PO number</dt><dd>PO-2406</dd>\n    <dt>Currency</dt><dd>INR</dd>\n    <dt>Subtotal</dt><dd>98100.00</dd>\n    <dt>Tax</dt><dd>17658.00 (18%)</dd>\n    <dt>Total</dt><dd><strong>115758.00</strong></dd>\n    <dt>Extraction</dt><dd>pdfplumber</dd>\n    \n  </dl>\n\n  <h2>Line items</h2>\n  <table>\n    <tr><th>#</th><th>Item code</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>\n    \n    <tr><td>1</td><td>PRT-610</td><td>Product brochure, 16 pages</td>\n        <td class=\"num\">2000</td><td class=\"num\">42.00</td><td class=\"num\">84000.00</td></tr>\n    \n    <tr><td>2</td><td>PRT-625</td><td>Roll-up banner</td>\n        <td class=\"num\">6</td><td class=\"num\">2350.00</td><td class=\"num\">14100.00</td></tr>\n    \n  </table>\n\n  <h2>Discrepancies (1: 0 high, 1 medium, 0 low)</h2>\n  <table>\n    <tr><th>Severity</th><th>Field</th><th>Line</th><th>Invoice</th><th>ERP</th><th>Expected</th><th>Deviation</th><th>Detail</th></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>invoice_number</td><td></td>\n        <td></td><td></td><td></td>\n        <td class=\"num\"></td><td>Required field &#39;invoice_number&#39; is missing from the invoice</td></tr>\n    \n  </table>\n\n  \n  <h2>Missing fields</h2>\n  <p>invoice_number</p>\n  \n\n  \n</body>\n</html>",
+  "report_json": {
+   "invoice": {
+    "currency": "INR",
+    "po_number": "PO-2406",
+    "tax_amount": "17658.00",
+    "vendor_name": "Sahyadri Print Works",
+    "invoice_date": "2026-10-12",
+    "tax_rate_pct": "18",
+    "total_amount": "115758.00",
+    "invoice_number": null,
+    "subtotal_amount": "98100.00"
+   },
+   "summary": "I recommend a review of the invoice from Sahyadri Print Works dated October 12, 2026, under purchase order PO-2406. The main reason for this recommendation is that the required invoice number is missing from the document. There are no other high or low severity discrepancies noted in the validation data.",
+   "trigger": "initial",
+   "file_name": "INV_06_print_no_number.pdf",
+   "invoice_id": "9c349e41-d355-4253-9eb7-d909a083b7b8",
+   "line_items": [
+    {
+     "quantity": "2000",
+     "item_code": "PRT-610",
+     "line_total": "84000.00",
+     "unit_price": "42.00",
+     "description": "Product brochure, 16 pages",
+     "line_number": 1
+    },
+    {
+     "quantity": "6",
+     "item_code": "PRT-625",
+     "line_total": "14100.00",
+     "unit_price": "2350.00",
+     "description": "Roll-up banner",
+     "line_number": 2
+    }
+   ],
+   "run_number": 1,
+   "translation": {
+    "confidence": 1.0,
+    "source_language": "en"
+   },
+   "generated_at": "2026-12-25T13:24:54+00:00",
+   "line_matches": [
+    {
+     "score": 1.0,
+     "po_line": 1,
+     "matched_by": "item_code",
+     "invoice_line": 1,
+     "po_item_code": "PRT-610"
+    },
+    {
+     "score": 1.0,
+     "po_line": 2,
+     "matched_by": "item_code",
+     "invoice_line": 2,
+     "po_item_code": "PRT-625"
+    }
+   ],
+   "triggered_by": "system",
+   "discrepancies": [
+    {
+     "action": "manual_review",
+     "message": "Required field 'invoice_number' is missing from the invoice",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "completeness",
+     "field_name": "invoice_number",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": null,
+     "tolerance_pct": null,
+     "expected_value": null
+    }
+   ],
+   "missing_fields": [
+    "invoice_number"
+   ],
+   "recommendation": "review",
+   "report_version": 1,
+   "extraction_method": "pdfplumber",
+   "validation_status": "partial",
+   "corrections_applied": [],
+   "discrepancy_summary": {
+    "low": 0,
+    "high": 0,
+    "total": 1,
+    "medium": 1
+   },
+   "recommendation_reasons": [
+    "Required field 'invoice_number' is missing from the invoice"
+   ]
+  }
+ },
+ "/invoices/abc9eceb-301d-41ed-8595-f929d9ba6b42/runs/27/report": {
+  "run_number": 1,
+  "report_html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Audit report – HL-1186</title>\n<style>\n  body { font-family: -apple-system, \"Segoe UI\", Roboto, sans-serif; color: #1f2937; margin: 24px; line-height: 1.45; }\n  h1 { font-size: 22px; margin: 0 0 4px; }\n  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }\n  .muted { color: #6b7280; font-size: 13px; }\n  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin: 12px 0; }\n  .approve { background: #dcfce7; color: #166534; }\n  .review  { background: #fef3c7; color: #92400e; }\n  .reject  { background: #fee2e2; color: #991b1b; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }\n  th { background: #f9fafb; font-weight: 600; }\n  td.num { text-align: right; font-variant-numeric: tabular-nums; }\n  .sev-high { color: #991b1b; font-weight: 600; }\n  .sev-medium { color: #92400e; font-weight: 600; }\n  .sev-low { color: #6b7280; }\n  .summary { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 10px 14px; }\n  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }\n  dt { color: #6b7280; } dd { margin: 0; }\n</style>\n</head>\n<body>\n  <h1>Invoice audit report</h1>\n  <div class=\"muted\">INV_05_catering_scan.png · run 1 (initial by system) · generated 2026-12-25T13:24:29+00:00</div>\n\n  <div class=\"badge review\">Manual review</div>\n  <ul><li>Required field &#39;currency&#39; is missing from the invoice</li><li>Tax is stated without a rate, so it cannot be verified</li><li>Total 284.40 is above the 248.85 the PO allows, including price tolerance and tax</li></ul>\n\n  <h2>Summary</h2><p class=\"summary\">I recommend that invoice HL-1186 from Harbour Lane Catering be sent for manual review before payment. The main reasons for this recommendation are that the currency is missing from the invoice, the tax is stated without a rate so it cannot be verified, and the total amount exceeds the allowed purchase order limit. Specifically, the invoice total is 284.40 against an expected amount of 248.85. Additionally, the item codes on line 1 and line 2 are missing.</p>\n\n  <h2>Invoice</h2>\n  <dl>\n    <dt>Invoice number</dt><dd>HL-1186</dd>\n    <dt>Vendor</dt><dd>Harbour Lane Catering</dd>\n    <dt>Invoice date</dt><dd>2026-10-05</dd>\n    <dt>PO number</dt><dd>PO-2405</dd>\n    <dt>Currency</dt><dd>— not stated —</dd>\n    <dt>Subtotal</dt><dd>237.00</dd>\n    <dt>Tax</dt><dd>47.40</dd>\n    <dt>Total</dt><dd><strong>284.40</strong></dd>\n    <dt>Extraction</dt><dd>tesseract</dd>\n    \n  </dl>\n\n  <h2>Line items</h2>\n  <table>\n    <tr><th>#</th><th>Item code</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>\n    \n    <tr><td>1</td><td>—</td><td>Working lunch platter</td>\n        <td class=\"num\">14</td><td class=\"num\">11.50</td><td class=\"num\">161.00</td></tr>\n    \n    <tr><td>2</td><td>—</td><td>Coffee and tea service</td>\n        <td class=\"num\">2</td><td class=\"num\">38.00</td><td class=\"num\">76.00</td></tr>\n    \n  </table>\n\n  <h2>Discrepancies (6: 0 high, 3 medium, 3 low)</h2>\n  <table>\n    <tr><th>Severity</th><th>Field</th><th>Line</th><th>Invoice</th><th>ERP</th><th>Expected</th><th>Deviation</th><th>Detail</th></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>currency</td><td></td>\n        <td></td><td></td><td></td>\n        <td class=\"num\"></td><td>Required field &#39;currency&#39; is missing from the invoice</td></tr>\n    \n    <tr><td class=\"sev-low\">low</td><td>item_code</td><td>1</td>\n        <td></td><td></td><td></td>\n        <td class=\"num\"></td><td>Line 1: required field &#39;item_code&#39; is missing (will be matched to the PO by description)</td></tr>\n    \n    <tr><td class=\"sev-low\">low</td><td>item_code</td><td>2</td>\n        <td></td><td></td><td></td>\n        <td class=\"num\"></td><td>Line 2: required field &#39;item_code&#39; is missing (will be matched to the PO by description)</td></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>tax_amount</td><td></td>\n        <td>47.40</td><td></td><td></td>\n        <td class=\"num\"></td><td>Tax is stated without a rate, so it cannot be verified</td></tr>\n    \n    <tr><td class=\"sev-low\">low</td><td>currency</td><td></td>\n        <td></td><td>GBP</td><td></td>\n        <td class=\"num\"></td><td>Currency is not printed on the invoice; the PO is in GBP</td></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>total_amount</td><td></td>\n        <td>284.40</td><td></td><td>248.85</td>\n        <td class=\"num\"></td><td>Total 284.40 is above the 248.85 the PO allows, including price tolerance and tax</td></tr>\n    \n  </table>\n\n  \n  <h2>Missing fields</h2>\n  <p>currency, line_items[1].item_code, line_items[2].item_code</p>\n  \n\n  \n</body>\n</html>",
+  "report_json": {
+   "invoice": {
+    "currency": null,
+    "po_number": "PO-2405",
+    "tax_amount": "47.40",
+    "vendor_name": "Harbour Lane Catering",
+    "invoice_date": "2026-10-05",
+    "tax_rate_pct": null,
+    "total_amount": "284.40",
+    "invoice_number": "HL-1186",
+    "subtotal_amount": "237.00"
+   },
+   "summary": "I recommend that invoice HL-1186 from Harbour Lane Catering be sent for manual review before payment. The main reasons for this recommendation are that the currency is missing from the invoice, the tax is stated without a rate so it cannot be verified, and the total amount exceeds the allowed purchase order limit. Specifically, the invoice total is 284.40 against an expected amount of 248.85. Additionally, the item codes on line 1 and line 2 are missing.",
+   "trigger": "initial",
+   "file_name": "INV_05_catering_scan.png",
+   "invoice_id": "abc9eceb-301d-41ed-8595-f929d9ba6b42",
+   "line_items": [
+    {
+     "quantity": "14",
+     "item_code": null,
+     "line_total": "161.00",
+     "unit_price": "11.50",
+     "description": "Working lunch platter",
+     "line_number": 1
+    },
+    {
+     "quantity": "2",
+     "item_code": null,
+     "line_total": "76.00",
+     "unit_price": "38.00",
+     "description": "Coffee and tea service",
+     "line_number": 2
+    }
+   ],
+   "run_number": 1,
+   "translation": {
+    "confidence": 1.0,
+    "source_language": "en"
+   },
+   "generated_at": "2026-12-25T13:24:29+00:00",
+   "line_matches": [
+    {
+     "score": 1.0,
+     "po_line": 1,
+     "matched_by": "description",
+     "invoice_line": 1,
+     "po_item_code": "CAT-510"
+    },
+    {
+     "score": 1.0,
+     "po_line": 2,
+     "matched_by": "description",
+     "invoice_line": 2,
+     "po_item_code": "CAT-525"
+    }
+   ],
+   "triggered_by": "system",
+   "discrepancies": [
+    {
+     "action": "manual_review",
+     "message": "Required field 'currency' is missing from the invoice",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "completeness",
+     "field_name": "currency",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": null,
+     "tolerance_pct": null,
+     "expected_value": null
+    },
+    {
+     "action": "info",
+     "message": "Line 1: required field 'item_code' is missing (will be matched to the PO by description)",
+     "severity": "low",
+     "erp_value": null,
+     "check_type": "completeness",
+     "field_name": "item_code",
+     "line_number": 1,
+     "deviation_pct": null,
+     "invoice_value": null,
+     "tolerance_pct": null,
+     "expected_value": null
+    },
+    {
+     "action": "info",
+     "message": "Line 2: required field 'item_code' is missing (will be matched to the PO by description)",
+     "severity": "low",
+     "erp_value": null,
+     "check_type": "completeness",
+     "field_name": "item_code",
+     "line_number": 2,
+     "deviation_pct": null,
+     "invoice_value": null,
+     "tolerance_pct": null,
+     "expected_value": null
+    },
+    {
+     "action": "manual_review",
+     "message": "Tax is stated without a rate, so it cannot be verified",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "arithmetic",
+     "field_name": "tax_amount",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": "47.40",
+     "tolerance_pct": null,
+     "expected_value": null
+    },
+    {
+     "action": "info",
+     "message": "Currency is not printed on the invoice; the PO is in GBP",
+     "severity": "low",
+     "erp_value": "GBP",
+     "check_type": "erp_currency",
+     "field_name": "currency",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": null,
+     "tolerance_pct": null,
+     "expected_value": null
+    },
+    {
+     "action": "manual_review",
+     "message": "Total 284.40 is above the 248.85 the PO allows, including price tolerance and tax",
+     "severity": "medium",
+     "erp_value": null,
+     "check_type": "erp_price",
+     "field_name": "total_amount",
+     "line_number": null,
+     "deviation_pct": null,
+     "invoice_value": "284.40",
+     "tolerance_pct": null,
+     "expected_value": "248.85"
+    }
+   ],
+   "missing_fields": [
+    "currency",
+    "line_items[1].item_code",
+    "line_items[2].item_code"
+   ],
+   "recommendation": "review",
+   "report_version": 1,
+   "extraction_method": "tesseract",
+   "validation_status": "partial",
+   "corrections_applied": [],
+   "discrepancy_summary": {
+    "low": 3,
+    "high": 0,
+    "total": 6,
+    "medium": 3
+   },
+   "recommendation_reasons": [
+    "Required field 'currency' is missing from the invoice",
+    "Tax is stated without a rate, so it cannot be verified",
+    "Total 284.40 is above the 248.85 the PO allows, including price tolerance and tax"
+   ]
+  }
+ },
+ "/invoices/5158d9ef-a444-4bae-afc8-1515c3c0f8d1/runs/26/report": {
+  "run_number": 1,
+  "report_html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Audit report – BW-20931</title>\n<style>\n  body { font-family: -apple-system, \"Segoe UI\", Roboto, sans-serif; color: #1f2937; margin: 24px; line-height: 1.45; }\n  h1 { font-size: 22px; margin: 0 0 4px; }\n  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }\n  .muted { color: #6b7280; font-size: 13px; }\n  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin: 12px 0; }\n  .approve { background: #dcfce7; color: #166534; }\n  .review  { background: #fef3c7; color: #92400e; }\n  .reject  { background: #fee2e2; color: #991b1b; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }\n  th { background: #f9fafb; font-weight: 600; }\n  td.num { text-align: right; font-variant-numeric: tabular-nums; }\n  .sev-high { color: #991b1b; font-weight: 600; }\n  .sev-medium { color: #92400e; font-weight: 600; }\n  .sev-low { color: #6b7280; }\n  .summary { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 10px 14px; }\n  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }\n  dt { color: #6b7280; } dd { margin: 0; }\n</style>\n</head>\n<body>\n  <h1>Invoice audit report</h1>\n  <div class=\"muted\">INV_04_werkzeuge_de.pdf · run 1 (initial by system) · generated 2026-12-25T13:23:55+00:00</div>\n\n  <div class=\"badge review\">Manual review</div>\n  <ul><li>This invoice was translated by AI, so a person should check the translation</li></ul>\n\n  <h2>Summary</h2><p class=\"summary\">I recommend a review of invoice BW-20931 from Brückner Werkzeuge GmbH dated September 28, 2026, with a total amount of EUR 2,631.33. The recommendation is due to the invoice being translated by AI, which requires a person to check the translation. There are no discrepancies or missing fields noted in the validation data.</p>\n\n  <h2>Invoice</h2>\n  <dl>\n    <dt>Invoice number</dt><dd>BW-20931</dd>\n    <dt>Vendor</dt><dd>Brückner Werkzeuge GmbH</dd>\n    <dt>Invoice date</dt><dd>2026-09-28</dd>\n    <dt>PO number</dt><dd>PO-2404</dd>\n    <dt>Currency</dt><dd>EUR</dd>\n    <dt>Subtotal</dt><dd>2211.20</dd>\n    <dt>Tax</dt><dd>420.13 (19%)</dd>\n    <dt>Total</dt><dd><strong>2631.33</strong></dd>\n    <dt>Extraction</dt><dd>pdfplumber</dd>\n    \n    <dt>Translation</dt><dd>from de, confidence 0.99</dd>\n    \n  </dl>\n\n  <h2>Line items</h2>\n  <table>\n    <tr><th>#</th><th>Item code</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>\n    \n    <tr><td>1</td><td>WZG-410</td><td>Akku-Bohrschrauber 18 V</td>\n        <td class=\"num\">8</td><td class=\"num\">164.90</td><td class=\"num\">1319.20</td></tr>\n    \n    <tr><td>2</td><td>WZG-425</td><td>Bohrersatz 19-teilig</td>\n        <td class=\"num\">8</td><td class=\"num\">39.50</td><td class=\"num\">316.00</td></tr>\n    \n    <tr><td>3</td><td>WZG-430</td><td>Werkzeugkoffer</td>\n        <td class=\"num\">8</td><td class=\"num\">72.00</td><td class=\"num\">576.00</td></tr>\n    \n  </table>\n\n  <h2>Discrepancies (0: 0 high, 0 medium, 0 low)</h2>\n  <table>\n    <tr><th>Severity</th><th>Field</th><th>Line</th><th>Invoice</th><th>ERP</th><th>Expected</th><th>Deviation</th><th>Detail</th></tr>\n    <tr><td colspan=\"8\">None.</td></tr>\n  </table>\n\n  \n\n  \n</body>\n</html>",
+  "report_json": {
+   "invoice": {
+    "currency": "EUR",
+    "po_number": "PO-2404",
+    "tax_amount": "420.13",
+    "vendor_name": "Brückner Werkzeuge GmbH",
+    "invoice_date": "2026-09-28",
+    "tax_rate_pct": "19",
+    "total_amount": "2631.33",
+    "invoice_number": "BW-20931",
+    "subtotal_amount": "2211.20"
+   },
+   "summary": "I recommend a review of invoice BW-20931 from Brückner Werkzeuge GmbH dated September 28, 2026, with a total amount of EUR 2,631.33. The recommendation is due to the invoice being translated by AI, which requires a person to check the translation. There are no discrepancies or missing fields noted in the validation data.",
+   "trigger": "initial",
+   "file_name": "INV_04_werkzeuge_de.pdf",
+   "invoice_id": "5158d9ef-a444-4bae-afc8-1515c3c0f8d1",
+   "line_items": [
+    {
+     "quantity": "8",
+     "item_code": "WZG-410",
+     "line_total": "1319.20",
+     "unit_price": "164.90",
+     "description": "Akku-Bohrschrauber 18 V",
+     "line_number": 1
+    },
+    {
+     "quantity": "8",
+     "item_code": "WZG-425",
+     "line_total": "316.00",
+     "unit_price": "39.50",
+     "description": "Bohrersatz 19-teilig",
+     "line_number": 2
+    },
+    {
+     "quantity": "8",
+     "item_code": "WZG-430",
+     "line_total": "576.00",
+     "unit_price": "72.00",
+     "description": "Werkzeugkoffer",
+     "line_number": 3
+    }
+   ],
+   "run_number": 1,
+   "translation": {
+    "confidence": 0.99,
+    "source_language": "de"
+   },
+   "generated_at": "2026-12-25T13:23:55+00:00",
+   "line_matches": [
+    {
+     "score": 1.0,
+     "po_line": 1,
+     "matched_by": "item_code",
+     "invoice_line": 1,
+     "po_item_code": "WZG-410"
+    },
+    {
+     "score": 1.0,
+     "po_line": 2,
+     "matched_by": "item_code",
+     "invoice_line": 2,
+     "po_item_code": "WZG-425"
+    },
+    {
+     "score": 1.0,
+     "po_line": 3,
+     "matched_by": "item_code",
+     "invoice_line": 3,
+     "po_item_code": "WZG-430"
+    }
+   ],
+   "triggered_by": "system",
+   "discrepancies": [],
+   "missing_fields": [],
+   "recommendation": "review",
+   "report_version": 1,
+   "extraction_method": "pdfplumber",
+   "validation_status": "partial",
+   "corrections_applied": [],
+   "discrepancy_summary": {
+    "low": 0,
+    "high": 0,
+    "total": 0,
+    "medium": 0
+   },
+   "recommendation_reasons": [
+    "This invoice was translated by AI, so a person should check the translation"
+   ]
+  }
+ },
+ "/invoices/16547434-22f3-4416-a165-6f265d856aa8/runs/25/report": {
+  "run_number": 1,
+  "report_html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Audit report – PM-2026-0418</title>\n<style>\n  body { font-family: -apple-system, \"Segoe UI\", Roboto, sans-serif; color: #1f2937; margin: 24px; line-height: 1.45; }\n  h1 { font-size: 22px; margin: 0 0 4px; }\n  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }\n  .muted { color: #6b7280; font-size: 13px; }\n  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin: 12px 0; }\n  .approve { background: #dcfce7; color: #166534; }\n  .review  { background: #fef3c7; color: #92400e; }\n  .reject  { background: #fee2e2; color: #991b1b; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }\n  th { background: #f9fafb; font-weight: 600; }\n  td.num { text-align: right; font-variant-numeric: tabular-nums; }\n  .sev-high { color: #991b1b; font-weight: 600; }\n  .sev-medium { color: #92400e; font-weight: 600; }\n  .sev-low { color: #6b7280; }\n  .summary { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 10px 14px; }\n  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }\n  dt { color: #6b7280; } dd { margin: 0; }\n</style>\n</head>\n<body>\n  <h1>Invoice audit report</h1>\n  <div class=\"muted\">INV_03_papeleria_es.pdf · run 1 (initial by system) · generated 2026-12-25T13:23:26+00:00</div>\n\n  <div class=\"badge review\">Manual review</div>\n  <ul><li>This invoice was translated by AI, so a person should check the translation</li></ul>\n\n  <h2>Summary</h2><p class=\"summary\">I recommend a manual review for invoice number PM-2026-0418 from Papelería Montalvo S.L. dated September 21, 2026, with a total amount of 1113.20 EUR. Although there are no data discrepancies or missing fields, the recommendation is to review because this invoice was translated by AI, so a person should check the translation.</p>\n\n  <h2>Invoice</h2>\n  <dl>\n    <dt>Invoice number</dt><dd>PM-2026-0418</dd>\n    <dt>Vendor</dt><dd>Papelería Montalvo S.L.</dd>\n    <dt>Invoice date</dt><dd>2026-09-21</dd>\n    <dt>PO number</dt><dd>PO-2403</dd>\n    <dt>Currency</dt><dd>EUR</dd>\n    <dt>Subtotal</dt><dd>920.00</dd>\n    <dt>Tax</dt><dd>193.20 (21%)</dd>\n    <dt>Total</dt><dd><strong>1113.20</strong></dd>\n    <dt>Extraction</dt><dd>pdfplumber</dd>\n    \n    <dt>Translation</dt><dd>from es, confidence 0.98</dd>\n    \n  </dl>\n\n  <h2>Line items</h2>\n  <table>\n    <tr><th>#</th><th>Item code</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>\n    \n    <tr><td>1</td><td>PAP-310</td><td>Papel A4 reciclado, caja</td>\n        <td class=\"num\">40</td><td class=\"num\">18.50</td><td class=\"num\">740.00</td></tr>\n    \n    <tr><td>2</td><td>PAP-325</td><td>Carpetas de archivo</td>\n        <td class=\"num\">150</td><td class=\"num\">1.20</td><td class=\"num\">180.00</td></tr>\n    \n  </table>\n\n  <h2>Discrepancies (0: 0 high, 0 medium, 0 low)</h2>\n  <table>\n    <tr><th>Severity</th><th>Field</th><th>Line</th><th>Invoice</th><th>ERP</th><th>Expected</th><th>Deviation</th><th>Detail</th></tr>\n    <tr><td colspan=\"8\">None.</td></tr>\n  </table>\n\n  \n\n  \n</body>\n</html>",
+  "report_json": {
+   "invoice": {
+    "currency": "EUR",
+    "po_number": "PO-2403",
+    "tax_amount": "193.20",
+    "vendor_name": "Papelería Montalvo S.L.",
+    "invoice_date": "2026-09-21",
+    "tax_rate_pct": "21",
+    "total_amount": "1113.20",
+    "invoice_number": "PM-2026-0418",
+    "subtotal_amount": "920.00"
+   },
+   "summary": "I recommend a manual review for invoice number PM-2026-0418 from Papelería Montalvo S.L. dated September 21, 2026, with a total amount of 1113.20 EUR. Although there are no data discrepancies or missing fields, the recommendation is to review because this invoice was translated by AI, so a person should check the translation.",
+   "trigger": "initial",
+   "file_name": "INV_03_papeleria_es.pdf",
+   "invoice_id": "16547434-22f3-4416-a165-6f265d856aa8",
+   "line_items": [
+    {
+     "quantity": "40",
+     "item_code": "PAP-310",
+     "line_total": "740.00",
+     "unit_price": "18.50",
+     "description": "Papel A4 reciclado, caja",
+     "line_number": 1
+    },
+    {
+     "quantity": "150",
+     "item_code": "PAP-325",
+     "line_total": "180.00",
+     "unit_price": "1.20",
+     "description": "Carpetas de archivo",
+     "line_number": 2
+    }
+   ],
+   "run_number": 1,
+   "translation": {
+    "confidence": 0.98,
+    "source_language": "es"
+   },
+   "generated_at": "2026-12-25T13:23:26+00:00",
+   "line_matches": [
+    {
+     "score": 1.0,
+     "po_line": 1,
+     "matched_by": "item_code",
+     "invoice_line": 1,
+     "po_item_code": "PAP-310"
+    },
+    {
+     "score": 1.0,
+     "po_line": 2,
+     "matched_by": "item_code",
+     "invoice_line": 2,
+     "po_item_code": "PAP-325"
+    }
+   ],
+   "triggered_by": "system",
+   "discrepancies": [],
+   "missing_fields": [],
+   "recommendation": "review",
+   "report_version": 1,
+   "extraction_method": "pdfplumber",
+   "validation_status": "partial",
+   "corrections_applied": [],
+   "discrepancy_summary": {
+    "low": 0,
+    "high": 0,
+    "total": 0,
+    "medium": 0
+   },
+   "recommendation_reasons": [
+    "This invoice was translated by AI, so a person should check the translation"
+   ]
+  }
+ },
+ "/invoices/ccd443dc-b89e-4590-b8a0-7dccb5932c56/runs/24/report": {
+  "run_number": 1,
+  "report_html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Audit report – CR-88214</title>\n<style>\n  body { font-family: -apple-system, \"Segoe UI\", Roboto, sans-serif; color: #1f2937; margin: 24px; line-height: 1.45; }\n  h1 { font-size: 22px; margin: 0 0 4px; }\n  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }\n  .muted { color: #6b7280; font-size: 13px; }\n  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin: 12px 0; }\n  .approve { background: #dcfce7; color: #166534; }\n  .review  { background: #fef3c7; color: #92400e; }\n  .reject  { background: #fee2e2; color: #991b1b; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }\n  th { background: #f9fafb; font-weight: 600; }\n  td.num { text-align: right; font-variant-numeric: tabular-nums; }\n  .sev-high { color: #991b1b; font-weight: 600; }\n  .sev-medium { color: #92400e; font-weight: 600; }\n  .sev-low { color: #6b7280; }\n  .summary { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 10px 14px; }\n  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }\n  dt { color: #6b7280; } dd { margin: 0; }\n</style>\n</head>\n<body>\n  <h1>Invoice audit report</h1>\n  <div class=\"muted\">INV_02_network_equipment.pdf · run 1 (initial by system) · generated 2026-12-25T13:22:58+00:00</div>\n\n  <div class=\"badge approve\">Approve</div>\n  <ul><li>No blocking discrepancies; all checks passed</li></ul>\n\n  <h2>Summary</h2><p class=\"summary\">I recommend approving invoice CR-88214 from Cedar Ridge Electronics Inc. because all checks passed with no blocking discrepancies found. The validation noted two low-severity issues where the item code on line 1 and the item code on line 2 are missing from the invoice, though they will be matched to the purchase order by description. No further adjustments are required.</p>\n\n  <h2>Invoice</h2>\n  <dl>\n    <dt>Invoice number</dt><dd>CR-88214</dd>\n    <dt>Vendor</dt><dd>Cedar Ridge Electronics Inc.</dd>\n    <dt>Invoice date</dt><dd>2026-09-14</dd>\n    <dt>PO number</dt><dd>PO-2402</dd>\n    <dt>Currency</dt><dd>USD</dd>\n    <dt>Subtotal</dt><dd>1411.00</dd>\n    <dt>Tax</dt><dd>112.88 (8%)</dd>\n    <dt>Total</dt><dd><strong>1523.88</strong></dd>\n    <dt>Extraction</dt><dd>pdfplumber</dd>\n    \n  </dl>\n\n  <h2>Line items</h2>\n  <table>\n    <tr><th>#</th><th>Item code</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>\n    \n    <tr><td>1</td><td>—</td><td>24-port network switch</td>\n        <td class=\"num\">4</td><td class=\"num\">289.00</td><td class=\"num\">1156.00</td></tr>\n    \n    <tr><td>2</td><td>—</td><td>Cat6 patch cable, blue</td>\n        <td class=\"num\">60</td><td class=\"num\">4.25</td><td class=\"num\">255.00</td></tr>\n    \n  </table>\n\n  <h2>Discrepancies (2: 0 high, 0 medium, 2 low)</h2>\n  <table>\n    <tr><th>Severity</th><th>Field</th><th>Line</th><th>Invoice</th><th>ERP</th><th>Expected</th><th>Deviation</th><th>Detail</th></tr>\n    \n    <tr><td class=\"sev-low\">low</td><td>item_code</td><td>1</td>\n        <td></td><td></td><td></td>\n        <td class=\"num\"></td><td>Line 1: required field &#39;item_code&#39; is missing (will be matched to the PO by description)</td></tr>\n    \n    <tr><td class=\"sev-low\">low</td><td>item_code</td><td>2</td>\n        <td></td><td></td><td></td>\n        <td class=\"num\"></td><td>Line 2: required field &#39;item_code&#39; is missing (will be matched to the PO by description)</td></tr>\n    \n  </table>\n\n  \n  <h2>Missing fields</h2>\n  <p>line_items[1].item_code, line_items[2].item_code</p>\n  \n\n  \n</body>\n</html>",
+  "report_json": {
+   "invoice": {
+    "currency": "USD",
+    "po_number": "PO-2402",
+    "tax_amount": "112.88",
+    "vendor_name": "Cedar Ridge Electronics Inc.",
+    "invoice_date": "2026-09-14",
+    "tax_rate_pct": "8",
+    "total_amount": "1523.88",
+    "invoice_number": "CR-88214",
+    "subtotal_amount": "1411.00"
+   },
+   "summary": "I recommend approving invoice CR-88214 from Cedar Ridge Electronics Inc. because all checks passed with no blocking discrepancies found. The validation noted two low-severity issues where the item code on line 1 and the item code on line 2 are missing from the invoice, though they will be matched to the purchase order by description. No further adjustments are required.",
+   "trigger": "initial",
+   "file_name": "INV_02_network_equipment.pdf",
+   "invoice_id": "ccd443dc-b89e-4590-b8a0-7dccb5932c56",
+   "line_items": [
+    {
+     "quantity": "4",
+     "item_code": null,
+     "line_total": "1156.00",
+     "unit_price": "289.00",
+     "description": "24-port network switch",
+     "line_number": 1
+    },
+    {
+     "quantity": "60",
+     "item_code": null,
+     "line_total": "255.00",
+     "unit_price": "4.25",
+     "description": "Cat6 patch cable, blue",
+     "line_number": 2
+    }
+   ],
+   "run_number": 1,
+   "translation": {
+    "confidence": 1.0,
+    "source_language": "en"
+   },
+   "generated_at": "2026-12-25T13:22:58+00:00",
+   "line_matches": [
+    {
+     "score": 1.0,
+     "po_line": 1,
+     "matched_by": "description",
+     "invoice_line": 1,
+     "po_item_code": "NET-210"
+    },
+    {
+     "score": 1.0,
+     "po_line": 2,
+     "matched_by": "description",
+     "invoice_line": 2,
+     "po_item_code": "NET-225"
+    }
+   ],
+   "triggered_by": "system",
+   "discrepancies": [
+    {
+     "action": "info",
+     "message": "Line 1: required field 'item_code' is missing (will be matched to the PO by description)",
+     "severity": "low",
+     "erp_value": null,
+     "check_type": "completeness",
+     "field_name": "item_code",
+     "line_number": 1,
+     "deviation_pct": null,
+     "invoice_value": null,
+     "tolerance_pct": null,
+     "expected_value": null
+    },
+    {
+     "action": "info",
+     "message": "Line 2: required field 'item_code' is missing (will be matched to the PO by description)",
+     "severity": "low",
+     "erp_value": null,
+     "check_type": "completeness",
+     "field_name": "item_code",
+     "line_number": 2,
+     "deviation_pct": null,
+     "invoice_value": null,
+     "tolerance_pct": null,
+     "expected_value": null
+    }
+   ],
+   "missing_fields": [
+    "line_items[1].item_code",
+    "line_items[2].item_code"
+   ],
+   "recommendation": "approve",
+   "report_version": 1,
+   "extraction_method": "pdfplumber",
+   "validation_status": "passed",
+   "corrections_applied": [],
+   "discrepancy_summary": {
+    "low": 2,
+    "high": 0,
+    "total": 2,
+    "medium": 0
+   },
+   "recommendation_reasons": [
+    "No blocking discrepancies; all checks passed"
+   ]
+  }
+ },
+ "/invoices/eac483ce-9e52-4329-8f9c-6f7dcfa98877/runs/23/report": {
+  "run_number": 1,
+  "report_html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Audit report – TOS-3107</title>\n<style>\n  body { font-family: -apple-system, \"Segoe UI\", Roboto, sans-serif; color: #1f2937; margin: 24px; line-height: 1.45; }\n  h1 { font-size: 22px; margin: 0 0 4px; }\n  h2 { font-size: 16px; margin: 28px 0 8px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }\n  .muted { color: #6b7280; font-size: 13px; }\n  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 600; margin: 12px 0; }\n  .approve { background: #dcfce7; color: #166534; }\n  .review  { background: #fef3c7; color: #92400e; }\n  .reject  { background: #fee2e2; color: #991b1b; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }\n  th { background: #f9fafb; font-weight: 600; }\n  td.num { text-align: right; font-variant-numeric: tabular-nums; }\n  .sev-high { color: #991b1b; font-weight: 600; }\n  .sev-medium { color: #92400e; font-weight: 600; }\n  .sev-low { color: #6b7280; }\n  .summary { background: #f9fafb; border-left: 3px solid #9ca3af; padding: 10px 14px; }\n  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }\n  dt { color: #6b7280; } dd { margin: 0; }\n</style>\n</head>\n<body>\n  <h1>Invoice audit report</h1>\n  <div class=\"muted\">INV_01_office_furniture.pdf · run 1 (initial by system) · generated 2026-12-25T13:22:34+00:00</div>\n\n  <div class=\"badge review\">Manual review</div>\n  <ul><li>Line 3 (OFF-140): unit price 56 vs PO 48 (+16.7%, tolerance ±5%)</li></ul>\n\n  <h2>Summary</h2><p class=\"summary\">The recommendation for invoice TOS-3107 from Thornbury Office Supply Ltd is to review the document before processing. This is due to one medium-severity discrepancy where the unit price on the item on line 3 is 56 GBP compared to the purchase order value of 48 GBP, resulting in a 16.7% deviation that exceeds the allowed tolerance of plus or minus 5%.</p>\n\n  <h2>Invoice</h2>\n  <dl>\n    <dt>Invoice number</dt><dd>TOS-3107</dd>\n    <dt>Vendor</dt><dd>Thornbury Office Supply Ltd</dd>\n    <dt>Invoice date</dt><dd>2026-09-07</dd>\n    <dt>PO number</dt><dd>PO-2401</dd>\n    <dt>Currency</dt><dd>GBP</dd>\n    <dt>Subtotal</dt><dd>4272.00</dd>\n    <dt>Tax</dt><dd>854.40 (20%)</dd>\n    <dt>Total</dt><dd><strong>5126.40</strong></dd>\n    <dt>Extraction</dt><dd>pdfplumber</dd>\n    \n  </dl>\n\n  <h2>Line items</h2>\n  <table>\n    <tr><th>#</th><th>Item code</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>\n    \n    <tr><td>1</td><td>OFF-110</td><td>Mesh office chair</td>\n        <td class=\"num\">12</td><td class=\"num\">145.00</td><td class=\"num\">1740.00</td></tr>\n    \n    <tr><td>2</td><td>OFF-125</td><td>Height-adjustable desk</td>\n        <td class=\"num\">6</td><td class=\"num\">310.00</td><td class=\"num\">1860.00</td></tr>\n    \n    <tr><td>3</td><td>OFF-140</td><td>Monitor arm</td>\n        <td class=\"num\">12</td><td class=\"num\">56.00</td><td class=\"num\">672.00</td></tr>\n    \n  </table>\n\n  <h2>Discrepancies (1: 0 high, 1 medium, 0 low)</h2>\n  <table>\n    <tr><th>Severity</th><th>Field</th><th>Line</th><th>Invoice</th><th>ERP</th><th>Expected</th><th>Deviation</th><th>Detail</th></tr>\n    \n    <tr><td class=\"sev-medium\">medium</td><td>unit_price</td><td>3</td>\n        <td>56</td><td>48</td><td></td>\n        <td class=\"num\">16.6667%</td><td>Line 3 (OFF-140): unit price 56 vs PO 48 (+16.7%, tolerance ±5%)</td></tr>\n    \n  </table>\n\n  \n\n  \n</body>\n</html>",
+  "report_json": {
+   "invoice": {
+    "currency": "GBP",
+    "po_number": "PO-2401",
+    "tax_amount": "854.40",
+    "vendor_name": "Thornbury Office Supply Ltd",
+    "invoice_date": "2026-09-07",
+    "tax_rate_pct": "20",
+    "total_amount": "5126.40",
+    "invoice_number": "TOS-3107",
+    "subtotal_amount": "4272.00"
+   },
+   "summary": "The recommendation for invoice TOS-3107 from Thornbury Office Supply Ltd is to review the document before processing. This is due to one medium-severity discrepancy where the unit price on the item on line 3 is 56 GBP compared to the purchase order value of 48 GBP, resulting in a 16.7% deviation that exceeds the allowed tolerance of plus or minus 5%.",
+   "trigger": "initial",
+   "file_name": "INV_01_office_furniture.pdf",
+   "invoice_id": "eac483ce-9e52-4329-8f9c-6f7dcfa98877",
+   "line_items": [
+    {
+     "quantity": "12",
+     "item_code": "OFF-110",
+     "line_total": "1740.00",
+     "unit_price": "145.00",
+     "description": "Mesh office chair",
+     "line_number": 1
+    },
+    {
+     "quantity": "6",
+     "item_code": "OFF-125",
+     "line_total": "1860.00",
+     "unit_price": "310.00",
+     "description": "Height-adjustable desk",
+     "line_number": 2
+    },
+    {
+     "quantity": "12",
+     "item_code": "OFF-140",
+     "line_total": "672.00",
+     "unit_price": "56.00",
+     "description": "Monitor arm",
+     "line_number": 3
+    }
+   ],
+   "run_number": 1,
+   "translation": {
+    "confidence": 1.0,
+    "source_language": "en"
+   },
+   "generated_at": "2026-12-25T13:22:34+00:00",
+   "line_matches": [
+    {
+     "score": 1.0,
+     "po_line": 1,
+     "matched_by": "item_code",
+     "invoice_line": 1,
+     "po_item_code": "OFF-110"
+    },
+    {
+     "score": 1.0,
+     "po_line": 2,
+     "matched_by": "item_code",
+     "invoice_line": 2,
+     "po_item_code": "OFF-125"
+    },
+    {
+     "score": 1.0,
+     "po_line": 3,
+     "matched_by": "item_code",
+     "invoice_line": 3,
+     "po_item_code": "OFF-140"
+    }
+   ],
+   "triggered_by": "system",
+   "discrepancies": [
+    {
+     "action": "manual_review",
+     "message": "Line 3 (OFF-140): unit price 56 vs PO 48 (+16.7%, tolerance ±5%)",
+     "severity": "medium",
+     "erp_value": "48",
+     "check_type": "erp_price",
+     "field_name": "unit_price",
+     "line_number": 3,
+     "deviation_pct": "16.6667",
+     "invoice_value": "56",
+     "tolerance_pct": "5",
+     "expected_value": null
+    }
+   ],
+   "missing_fields": [],
+   "recommendation": "review",
+   "report_version": 1,
+   "extraction_method": "pdfplumber",
+   "validation_status": "partial",
+   "corrections_applied": [],
+   "discrepancy_summary": {
+    "low": 0,
+    "high": 0,
+    "total": 1,
+    "medium": 1
+   },
+   "recommendation_reasons": [
+    "Line 3 (OFF-140): unit price 56 vs PO 48 (+16.7%, tolerance ±5%)"
+   ]
+  }
+ },
+ "/agents": {
+  "a2a": {
+   "translation": {
+    "name": "translation_agent",
+    "description": "Translates invoice text from any language into English and returns JSON with detected_language, translated_text and a 0..1 confidence score.",
+    "version": "0.0.1",
+    "skills": [
+     {
+      "id": "translation_agent",
+      "name": "model",
+      "description": "Translates invoice text from any language into English and returns JSON with detected_language, translated_text and a 0..1 confidence score.",
+      "tags": [
+       "llm"
+      ]
+     }
+    ],
+    "error": null
+   },
+   "reporting": {
+    "name": "reporting_agent",
+    "description": "Writes a short plain-text audit summary of an invoice validation result for a finance reviewer.",
+    "version": "0.0.1",
+    "skills": [
+     {
+      "id": "reporting_agent",
+      "name": "model",
+      "description": "Writes a short plain-text audit summary of an invoice validation result for a finance reviewer.",
+      "tags": [
+       "llm"
+      ]
+     }
+    ],
+    "error": null
+   }
+  },
+  "mcp": [
+   {
+    "name": "business-validation",
+    "description": "Cross-check an invoice against the ERP (mock-erp HTTP API: PO, vendor, SKU) with the tolerances in rules.yaml; one discrepancy per mismatched field."
+   },
+   {
+    "name": "chunk-ranker",
+    "description": "Rerank retrieved chunks (vector score and query-term coverage), drop duplicates and assemble numbered context passages."
+   },
+   {
+    "name": "data-completeness-checker",
+    "description": "Check an invoice against configs/rules.yaml: required fields, types, accepted currencies, arithmetic, duplicates, and text aimed at the AI."
+   },
+   {
+    "name": "data-harvester",
+    "description": "Extract the full text of a PDF, DOCX or image invoice (direct text first, Tesseract OCR when there is no text layer) and parse header fields and line items."
+   },
+   {
+    "name": "insight-reporter",
+    "description": "Build the audit report: rule-based recommendation (approve / review / reject), discrepancy summary, an AI summary (Google ADK reporting agent over A2A) and the HTML rendering."
+   },
+   {
+    "name": "invoice-watcher",
+    "description": "List invoice files in the incoming folder that are not yet in the audit trail (identified by SHA-256 of the content). Read-only."
+   },
+   {
+    "name": "lang-bridge",
+    "description": "Detect the language of invoice text and translate it to English (via the Google ADK translation agent over A2A), with a confidence score. Results are cached."
+   },
+   {
+    "name": "rag-evaluator",
+    "description": "Score an answer with the RAG Triad: answer relevance, groundedness and context relevance (0..1) and their average."
+   },
+   {
+    "name": "response-synthesizer",
+    "description": "Answer a question using only the given context passages, with citations."
+   },
+   {
+    "name": "semantic-retriever",
+    "description": "Embed a query and return the most similar chunks from Qdrant, optionally restricted to one invoice."
+   },
+   {
+    "name": "vector-indexer",
+    "description": "Chunk an invoice's stored text and latest report (read from PostgreSQL), embed the chunks and upsert them into Qdrant."
+   }
+  ],
+  "tracing": true
+ },
+ "/system/health": {
+  "status": "ok",
+  "checks": {
+   "postgres": "ok",
+   "redis": "ok",
+   "qdrant": "ok",
+   "mock_erp": "ok"
+  },
+  "monitor": {
+   "last_scan_at": null,
+   "last_error": null
+  }
+ },
+ "questions": {
+  "Why was TOS-3107 flagged?": {
+   "route": "rag",
+   "answer": "Invoice TOS-3107 was flagged for manual review because the unit price on line 3 for the monitor arm exceeded the allowed tolerance compared to the purchase order [1].\n- Line 3 (monitor arm): unit price is 56 GBP compared to the purchase order price of 48 GBP, resulting in a 16.7% deviation which exceeds the allowed tolerance of plus or minus 5% [1, 2].",
+   "passed": true,
+   "scores": {
+    "answer_relevance": 1.0,
+    "groundedness": 1.0,
+    "context_relevance": 1.0,
+    "average": 1.0,
+    "feedback": "All metrics are perfect; the answer precisely addresses the question using fully supported context."
+   },
+   "sources": [
+    {
+     "ref": 1,
+     "invoice_id": "eac483ce-9e52-4329-8f9c-6f7dcfa98877",
+     "invoice_number": "TOS-3107",
+     "vendor": "Thornbury Office Supply Ltd",
+     "po_number": "PO-2401",
+     "file_name": "INV_01_office_furniture.pdf",
+     "source_type": "report",
+     "score": 0.6183,
+     "excerpt": "Audit report for invoice TOS-3107 from Thornbury Office Supply Ltd, PO PO-2401, dated 2026-09-07, total 5126.40 GBP.\nRecommendation: Manual review (validation status partial, run 1, initial).\nReasons: Line 3 (OFF-140): unit price 56 vs PO 48 (+16.7%, tolerance ±5%)\nDiscrepancy (medium, manual_review): Line 3 (OFF-140): unit price 56 vs PO 48 (+16.7%, tolerance ±5%).\nSummary: The recommendation for invoice TOS-3107 from Thornbury Office Supply Ltd is to review the document before processing. This is due to one medium-severity discrepancy where the unit price on the item on line 3 is 56 GBP compared to the purchase order value of 48 GBP, resulting in a 16.7% deviation that exceeds the allowed tolerance of plus or minus 5%."
+    },
+    {
+     "ref": 2,
+     "invoice_id": "eac483ce-9e52-4329-8f9c-6f7dcfa98877",
+     "invoice_number": "TOS-3107",
+     "vendor": "Thornbury Office Supply Ltd",
+     "po_number": "PO-2401",
+     "file_name": "INV_01_office_furniture.pdf",
+     "source_type": "invoice",
+     "score": 0.5103,
+     "excerpt": "Thornbury Office Supply Ltd\n18 Foundry Lane, Leeds, UK\nBill to: Invoice\nAlder & Finch Ltd Invoice No: TOS-3107\nUnit 4, Mill Quay Invoice Date: 7 September 2026\nBristol BS1 9XX PO Number: PO-2401\nItem Code Description Qty Unit Price Total\nOFF-110 Mesh office chair 12 £145.00 £1,740.00\nOFF-125 Height-adjustable desk 6 £310.00 £1,860.00\nOFF-140 Monitor arm 12 £56.00 £672.00\nSubtotal: £4,272.00\nVAT (20%): £854.40\nTotal: £5,126.40\nPayment within 30 days.\nSynthetic sample. The companies and the transaction are invented."
+    },
+    {
+     "ref": 3,
+     "invoice_id": "abc9eceb-301d-41ed-8595-f929d9ba6b42",
+     "invoice_number": "HL-1186",
+     "vendor": "Harbour Lane Catering",
+     "po_number": "PO-2405",
+     "file_name": "INV_05_catering_scan.png",
+     "source_type": "report",
+     "score": 0.4654,
+     "excerpt": "Discrepancy (medium, manual_review): Total 284.40 is above the 248.85 the PO allows, including price tolerance and tax.\nSummary: I recommend that invoice HL-1186 from Harbour Lane Catering be sent for manual review before payment. The main reasons for this recommendation are that the currency is missing from the invoice, the tax is stated without a rate so it cannot be verified, and the total amount exceeds the allowed purchase order limit. Specifically, the invoice total is 284.40 against an expected amount of 248.85. Additionally, the item codes on line 1 and line 2 are missing."
+    },
+    {
+     "ref": 4,
+     "invoice_id": "5158d9ef-a444-4bae-afc8-1515c3c0f8d1",
+     "invoice_number": "BW-20931",
+     "vendor": "Brückner Werkzeuge GmbH",
+     "po_number": "PO-2404",
+     "file_name": "INV_04_werkzeuge_de.pdf",
+     "source_type": "report",
+     "score": 0.4644,
+     "excerpt": "Audit report for invoice BW-20931 from Brückner Werkzeuge GmbH, PO PO-2404, dated 2026-09-28, total 2631.33 EUR.\nRecommendation: Manual review (validation status partial, run 1, initial).\nReasons: This invoice was translated by AI, so a person should check the translation\nTranslated from de with confidence 0.99.\nSummary: I recommend a review of invoice BW-20931 from Brückner Werkzeuge GmbH dated September 28, 2026, with a total amount of EUR 2,631.33. The recommendation is due to the invoice being translated by AI, which requires a person to check the translation. There are no discrepancies or missing fields noted in the validation data."
+    },
+    {
+     "ref": 5,
+     "invoice_id": "13a7e06d-79fa-40e1-9dc5-1e9303bae576",
+     "invoice_number": "PSG-40277",
+     "vendor": "Pinecrest Safety Gear LLC",
+     "po_number": "PO-2408",
+     "file_name": "INV_08_safety_gear.pdf",
+     "source_type": "report",
+     "score": 0.4636,
+     "excerpt": "Audit report for invoice PSG-40277 from Pinecrest Safety Gear LLC, PO PO-2408, dated 2026-10-26, total 2610.90 USD.\nRecommendation: Reject (validation status failed, run 1, initial).\nReasons: Line 1 (SAF-810): unit price 8.90 vs PO 4.9000 (+81.6%, tolerance ±5%, reject limit +50%)\nDiscrepancy (high, reject): Line 1 (SAF-810): unit price 8.90 vs PO 4.9000 (+81.6%, tolerance ±5%, reject limit +50%).\nDiscrepancy (medium, manual_review): Subtotal 2417.50 is above the 1698.38 the PO allows, including price tolerance.\nDiscrepancy (medium, manual_review): Total 2610.90 is above the 1834.24 the PO allows, including price tolerance and tax."
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "query": "Why was TOS-3107 flagged?",
+     "scores": {
+      "answer_relevance": 1.0,
+      "groundedness": 1.0,
+      "context_relevance": 1.0,
+      "average": 1.0,
+      "feedback": "All metrics are perfect; the answer precisely addresses the question using fully supported context."
+     }
+    }
+   ],
+   "cached": false
+  },
+  "How many invoices were rejected?": {
+   "route": "sql",
+   "intent": "count_invoices",
+   "filters": {
+    "vendor": null,
+    "recommendation": "reject",
+    "processing_status": null,
+    "currency": null,
+    "date_from": null,
+    "date_to": null,
+    "invoice_number": null,
+    "group_by": null
+   },
+   "answer": "Invoices: 1",
+   "rows": [
+    {
+     "invoices": 1
+    }
+   ],
+   "notes": [],
+   "passed": true,
+   "scores": null,
+   "attempts": [],
+   "sources": [],
+   "cached": false
+  },
+  "What did Brückner Werkzeuge invoice?": {
+   "route": "rag",
+   "answer": "Brückner Werkzeuge invoiced for tools and related equipment totaling 2,631.33 € under purchase order PO-2404 [1], [2].\n- 8 units of cordless drill 18 V at 164.90 € per unit, amounting to 1,319.20 € [1]\n- 8 units of 19-piece drill bit set at 39.50 € per unit, amounting to 316.00 € [1]\n- 8 units of tool case at 72.00 € per unit, amounting to 576.00 € [1]\n- Subtotal of 2,211.20 €, plus 19% VAT amounting to 420.13 € [1]",
+   "passed": true,
+   "scores": {
+    "answer_relevance": 1.0,
+    "groundedness": 1.0,
+    "context_relevance": 1.0,
+    "average": 1.0,
+    "feedback": "The answer accurately and comprehensively details the Brückner Werkzeuge invoice using the provided context."
+   },
+   "sources": [
+    {
+     "ref": 1,
+     "invoice_id": "5158d9ef-a444-4bae-afc8-1515c3c0f8d1",
+     "invoice_number": "BW-20931",
+     "vendor": "Brückner Werkzeuge GmbH",
+     "po_number": "PO-2404",
+     "file_name": "INV_04_werkzeuge_de.pdf",
+     "source_type": "invoice",
+     "score": 0.8356,
+     "excerpt": "Brückner Werkzeuge GmbH\nLindenhof 12, Kassel, Deutschland\nCustomer: Invoice\nAlder & Finch Ltd Invoice number: BW-20931\nUnit 4, Mill Quay Invoice date: 28.09.2026\nBristol BS1 9XX Purchase order number: PO-2404\nItem-No Description Quantity Unit price Total\nWZG-410 Akku-Bohrschrauber 18 V 8 164,90 € 1.319,20 €\nWZG-425 Bohrersatz 19-teilig 8 39,50 € 316,00 €\nWZG-430 Werkzeugkoffer 8 72,00 € 576,00 €\nSubtotal: 2.211,20 €\nVAT (19%): 420,13 €\nTotal amount: 2.631,33 €\nPayable within 14 days.\nSynthetic sample. Companies and transaction are fictional."
+    },
+    {
+     "ref": 2,
+     "invoice_id": "5158d9ef-a444-4bae-afc8-1515c3c0f8d1",
+     "invoice_number": "BW-20931",
+     "vendor": "Brückner Werkzeuge GmbH",
+     "po_number": "PO-2404",
+     "file_name": "INV_04_werkzeuge_de.pdf",
+     "source_type": "report",
+     "score": 0.7507,
+     "excerpt": "Audit report for invoice BW-20931 from Brückner Werkzeuge GmbH, PO PO-2404, dated 2026-09-28, total 2631.33 EUR.\nRecommendation: Manual review (validation status partial, run 1, initial).\nReasons: This invoice was translated by AI, so a person should check the translation\nTranslated from de with confidence 0.99.\nSummary: I recommend a review of invoice BW-20931 from Brückner Werkzeuge GmbH dated September 28, 2026, with a total amount of EUR 2,631.33. The recommendation is due to the invoice being translated by AI, which requires a person to check the translation. There are no discrepancies or missing fields noted in the validation data."
+    },
+    {
+     "ref": 3,
+     "invoice_id": "13a7e06d-79fa-40e1-9dc5-1e9303bae576",
+     "invoice_number": "PSG-40277",
+     "vendor": "Pinecrest Safety Gear LLC",
+     "po_number": "PO-2408",
+     "file_name": "INV_08_safety_gear.pdf",
+     "source_type": "invoice",
+     "score": 0.4416,
+     "excerpt": "Pinecrest Safety Gear LLC\n760 Mill Road, Dayton, USA\nBill to: Invoice\nAlder & Finch Ltd Invoice No: PSG-40277\nUnit 4, Mill Quay Invoice Date: 26 October 2026\nBristol BS1 9XX PO Number: PO-2408\nItem Code Description Qty Unit Price Total\nSAF-810 Cut-resistant gloves, pair 200 $8.90 $1,780.00\nSAF-825 Safety goggles 50 $12.75 $637.50\nSubtotal: $2,417.50\nTax (8%): $193.40\nTotal: $2,610.90\nNet 30.\nSynthetic sample. The companies and the transaction are invented."
+    },
+    {
+     "ref": 4,
+     "invoice_id": "eac483ce-9e52-4329-8f9c-6f7dcfa98877",
+     "invoice_number": "TOS-3107",
+     "vendor": "Thornbury Office Supply Ltd",
+     "po_number": "PO-2401",
+     "file_name": "INV_01_office_furniture.pdf",
+     "source_type": "invoice",
+     "score": 0.4395,
+     "excerpt": "Thornbury Office Supply Ltd\n18 Foundry Lane, Leeds, UK\nBill to: Invoice\nAlder & Finch Ltd Invoice No: TOS-3107\nUnit 4, Mill Quay Invoice Date: 7 September 2026\nBristol BS1 9XX PO Number: PO-2401\nItem Code Description Qty Unit Price Total\nOFF-110 Mesh office chair 12 £145.00 £1,740.00\nOFF-125 Height-adjustable desk 6 £310.00 £1,860.00\nOFF-140 Monitor arm 12 £56.00 £672.00\nSubtotal: £4,272.00\nVAT (20%): £854.40\nTotal: £5,126.40\nPayment within 30 days.\nSynthetic sample. The companies and the transaction are invented."
+    },
+    {
+     "ref": 5,
+     "invoice_id": "eabac43b-4bcd-4285-803b-5dbe013dfc5d",
+     "invoice_number": "CR-88214",
+     "vendor": "Cedar Ridge Electronics Inc.",
+     "po_number": "PO-2402",
+     "file_name": "INV_10_network_equipment_scan.pdf",
+     "source_type": "invoice",
+     "score": 0.4316,
+     "excerpt": "Cedar Ridge Electronics Inc.\n2210 Alpine Street, Boulder, USA\nes\nShip to: Invoice\nAlder & Finch Ltd Invoice #: CR-88214\nUnit 4, Mill Quay Date: 14 September 2026\nBristol BS1 9XX PO: PO-2402\nItem Price Quantity Amount\noe  ————\n24-port network switch $289.00 4 $1,156.00\nCat6 patch cable, blue $4.25 60 $255.00\nSubtotal: $1,411.00\nTax (8%): $112.88\nTotal Amount Due: $1,523.88\nThank you for your order.\nSynthetic sample. The companies and the transaction are invented."
+    }
+   ],
+   "attempts": [
+    {
+     "attempt": 1,
+     "query": "What did Brückner Werkzeuge invoice?",
+     "scores": {
+      "answer_relevance": 1.0,
+      "groundedness": 1.0,
+      "context_relevance": 1.0,
+      "average": 1.0,
+      "feedback": "The answer accurately and comprehensively details the Brückner Werkzeuge invoice using the provided context."
+     }
+    }
+   ],
+   "cached": false
+  },
+  "Total invoiced per currency": {
+   "route": "sql",
+   "intent": "sum_totals",
+   "filters": {
+    "vendor": null,
+    "recommendation": null,
+    "processing_status": null,
+    "currency": null,
+    "date_from": null,
+    "date_to": null,
+    "invoice_number": null,
+    "group_by": "currency"
+   },
+   "answer": "| currency | invoices | total |\n|---|---|---|\n| EUR | 2 | 3744.53 |\n| GBP | 2 | 8522.40 |\n| INR | 1 | 115758.00 |\n| USD | 4 | 7022.04 |\n|  | 1 |  |",
+   "rows": [
+    {
+     "currency": "EUR",
+     "invoices": 2,
+     "total": "3744.53"
+    },
+    {
+     "currency": "GBP",
+     "invoices": 2,
+     "total": "8522.40"
+    },
+    {
+     "currency": "INR",
+     "invoices": 1,
+     "total": "115758.00"
+    },
+    {
+     "currency": "USD",
+     "invoices": 4,
+     "total": "7022.04"
+    },
+    {
+     "currency": null,
+     "invoices": 1,
+     "total": null
+    }
+   ],
+   "notes": [
+    "These are amounts vendors billed, not revenue. They include flagged and rejected invoices.",
+    "Invoices with no currency on record: 1. They may be in different currencies, so they aren't added up. Correct the currency on their review pages to include them."
+   ],
+   "passed": true,
+   "scores": null,
+   "attempts": [],
+   "sources": [],
+   "cached": false
+  }
+ }
+}

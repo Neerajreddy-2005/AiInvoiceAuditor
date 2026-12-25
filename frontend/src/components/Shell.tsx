@@ -39,7 +39,7 @@ function ThemeSwitch() {
   );
 }
 
-export function Shell({ email, children }: { email: string; children: ReactNode }) {
+export function Shell({ email, onLeaveDemo, children }: { email: string; onLeaveDemo?: () => void; children: ReactNode }) {
   const { pathname } = useLocation();
   return (
     <>
@@ -53,11 +53,19 @@ export function Shell({ email, children }: { email: string; children: ReactNode 
         <div className="topbar-end">
           <span className="who" title={email}>{email}</span>
           <ThemeSwitch />
-          <button className="icon-button" onClick={() => supabase.auth.signOut()} aria-label="Sign out" title="Sign out">
-            <LogOut size={18} />
-          </button>
+          {!onLeaveDemo && (
+            <button className="icon-button" onClick={() => supabase.auth.signOut()} aria-label="Sign out" title="Sign out">
+              <LogOut size={18} />
+            </button>
+          )}
         </div>
       </header>
+      {onLeaveDemo && (
+        <aside className="demo-bar small" aria-label="About this demo">
+          <p><strong>Demo.</strong> Real results the system recorded for 10 made-up invoices. Your decisions stay in this browser. Uploads, corrections and re-checks need the live system.</p>
+          <button className="button quiet" onClick={onLeaveDemo}>Leave the demo</button>
+        </aside>
+      )}
       <main key={pathname} className="enter">{children}</main>
     </>
   );

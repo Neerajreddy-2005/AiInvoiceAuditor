@@ -6,6 +6,7 @@ import { UploadButton } from "../components/UploadButton";
 import { VendorPicker } from "../components/VendorPicker";
 import { useNavigate } from "react-router-dom";
 import { api } from "../lib/api";
+import { isDemo } from "../lib/demo";
 import { fieldLabel, money, shortDate, STATUS_LABEL, VERDICT_LABEL } from "../lib/format";
 import type { InvoiceDetail, InvoiceRow, Verdict } from "../lib/types";
 
@@ -157,7 +158,7 @@ export function Invoices() {
             <input ref={searchBox} type="search" placeholder="Search number, vendor or file  ( / )" value={search} onChange={(e) => setSearch(e.target.value)} />
           </label>
           <VendorPicker vendors={summary.vendorRows} value={vendor} onChange={setVendor} />
-          <UploadButton />
+          {!isDemo() && <UploadButton />}
           {filtered && <button className="button quiet" onClick={() => { setVerdict(null); setVendor(""); setSearch(""); }}>Clear filters</button>}
           <span className="muted small push">{shown.length} of {rows?.length ?? 0} · <kbd>J</kbd> <kbd>K</kbd> to move, <kbd>Enter</kbd> to open</span>
         </div>

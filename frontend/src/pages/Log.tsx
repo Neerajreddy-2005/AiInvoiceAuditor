@@ -3,6 +3,7 @@ import { RefreshCw, RotateCw, ScanLine } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api";
+import { isDemo } from "../lib/demo";
 import { dateTime, STATUS_LABEL } from "../lib/format";
 import type { AgentsInfo } from "../lib/types";
 import { useInvoices } from "./Invoices";
@@ -56,8 +57,8 @@ export default function Log() {
       <section className="field brand compact section-log"><div className="field-inner"><h1 className="display">Processing log</h1></div></section>
       <section className="page">
         <div className="filters">
-          <button className="button primary" disabled={action.isPending} onClick={() => action.mutate({ path: "/process/scan", done: "Scan requested. New files appear here within seconds." })}><ScanLine size={16} aria-hidden="true" /> Scan incoming folder</button>
-          <button className="button" disabled={action.isPending} title="Rebuilds the question index from the audit database. No invoice is re-read." onClick={() => action.mutate({ path: "/rag/reindex", done: "Search index rebuild started." })}><RotateCw size={16} aria-hidden="true" /> Rebuild search index</button>
+          <button className="button primary" disabled={action.isPending || isDemo()} onClick={() => action.mutate({ path: "/process/scan", done: "Scan requested. New files appear here within seconds." })}><ScanLine size={16} aria-hidden="true" /> Scan incoming folder</button>
+          <button className="button" disabled={action.isPending || isDemo()} title="Rebuilds the question index from the audit database. No invoice is re-read." onClick={() => action.mutate({ path: "/rag/reindex", done: "Search index rebuild started." })}><RotateCw size={16} aria-hidden="true" /> Rebuild search index</button>
           <button className="button quiet" onClick={() => refetch()}><RefreshCw size={16} aria-hidden="true" className={isFetching ? "spin" : ""} /> Refresh</button>
           <span className="small push" role="status">{note}</span>
         </div>

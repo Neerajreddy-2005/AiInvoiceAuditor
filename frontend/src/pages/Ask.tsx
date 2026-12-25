@@ -4,6 +4,7 @@ import { type FormEvent, Fragment, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link } from "react-router-dom";
 import { slowApi } from "../lib/api";
+import { isDemo } from "../lib/demo";
 import type { Answer, Source } from "../lib/types";
 import { useInvoices } from "./Invoices";
 
@@ -176,7 +177,7 @@ export default function Ask() {
         <div className="field-inner"><h1 className="display">Ask about your invoices</h1></div>
       </section>
       <section className="page ask">
-        {messages.length === 0 && (
+        {(messages.length === 0 || isDemo()) && (
           <div className="examples">
             <p className="muted">Answers come with their sources and a quality score, so you can check them.</p>
             {EXAMPLES.map((e) => <button key={e} className="button quiet" onClick={() => send(e)}>{e}</button>)}

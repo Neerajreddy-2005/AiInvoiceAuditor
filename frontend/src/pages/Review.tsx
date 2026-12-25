@@ -3,6 +3,7 @@ import { Check, ChevronLeft, ChevronRight, Download, Flag, Pencil, RotateCw, X }
 import { type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, slowApi } from "../lib/api";
+import { isDemo } from "../lib/demo";
 import { dateTime, fieldLabel, LANGUAGES, money, plain, STATUS_LABEL, VERDICT_HELP, VERDICT_LABEL } from "../lib/format";
 import type { Discrepancy, Feedback, Invoice, InvoiceDetail, Verdict } from "../lib/types";
 import { useInvoices } from "./Invoices";
@@ -54,9 +55,9 @@ function Editable({ id, field, line, value, shown, correction, flagged }: {
     );
   }
   return (
-    <button className={`figure ${flagged ? `flag-${flagged.severity}` : ""}`} onClick={open} title={`Correct ${label}`}>
+    <button className={`figure ${flagged ? `flag-${flagged.severity}` : ""}`} onClick={open} disabled={isDemo()} title={isDemo() ? undefined : `Correct ${label}`}>
       {correction ? <><s>{shown}</s> <ins>{display(field, correction.corrected_value)}</ins></> : shown}
-      <Pencil size={12} className="pencil" aria-hidden="true" />
+      {!isDemo() && <Pencil size={12} className="pencil" aria-hidden="true" />}
     </button>
   );
 }
@@ -313,7 +314,7 @@ export default function Review({ reviewer }: { reviewer: string }) {
                 <RotateCw size={16} aria-hidden="true" className={revalidate.isPending ? "spin" : ""} /> {revalidate.isPending ? "Re-checking against the ERP…" : "Re-check now"}
               </button>
             </div>
-          ) : (
+          ) : !isDemo() && (
             // Rules and the ERP change too, so a re-check is useful even with no corrections waiting.
             <div className="recheck">
               <p className="muted small">Checks this invoice again with the current rules and ERP data.{derived.decision ? " This reopens your decision." : ""}</p>
@@ -358,7 +359,7 @@ export default function Review({ reviewer }: { reviewer: string }) {
             </section>
 
             <section aria-labelledby="details">
-              <header className="section-head"><h2 id="details">Invoice details</h2><span className="muted small">Click a value to correct it</span></header>
+              <header className="section-head"><h2 id="details">Invoice details</h2>{!isDemo() && <span className="muted small">Click a value to correct it</span>}</header>
               <dl className="details">
                 {HEADER_FIELDS.map((f) => {
                   const value = inv[f];

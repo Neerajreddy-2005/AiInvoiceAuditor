@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from "react";
 import { supabase } from "../lib/supabase";
 
-export function SignIn() {
+export function SignIn({ onDemo }: { onDemo: () => void }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -45,6 +45,8 @@ export function SignIn() {
           {error && <p className="error" role="alert">{error}</p>}
           <button className="button primary wide" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
           <p className="muted small">Accounts are created by your administrator.</p>
+          <button type="button" className="button wide" onClick={onDemo}>Try the demo</button>
+          <p className="muted small">No account needed. Shows recorded results for 10 made-up invoices.</p>
         </form>
       </section>
     </div>
